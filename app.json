@@ -24,7 +24,13 @@
     "plugins": [
       "expo-router",
       "expo-asset",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "De app gebruikt je camera om de QR-codes van de rondleiding te scannen."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
