@@ -17,7 +17,7 @@ export function RoundIconButton({icon, label, onPress, backgroundColor, iconColo
             style={[styles.button, {backgroundColor}]}
             accessibilityRole="button"
             accessibilityLabel={label}
-            accessibilityState={selected !== undefined ? {selected} : undefined}
+            aria-selected={selected}
             hitSlop={8}
         >
             <Icon name={icon} size={22} color={iconColor} />

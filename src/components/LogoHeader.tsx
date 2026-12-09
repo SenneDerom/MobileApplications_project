@@ -15,7 +15,9 @@ export function LogoHeader({height = 200}: LogoHeaderProps) {
                 source={require("../../public/icons/logo_ucll.png")}
                 style={[styles.logo, {height, width: height * LOGO_ASPECT_RATIO}]}
                 resizeMode="contain"
-                accessibilityLabel="UCLL logo"
+                accessible
+                accessibilityRole="image"
+                accessibilityLabel="Logo van UCLL"
             />
         </View>
     );

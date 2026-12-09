@@ -8,7 +8,14 @@ type ScanButtonProps = {
 
 export function ScanButton({onPress}: ScanButtonProps) {
     return (
-        <Pressable onPress={onPress} style={styles.button} accessibilityRole="button" accessibilityLabel="Scan QR-code">
+        <Pressable
+            onPress={onPress}
+            style={styles.button}
+            // A tab like its neighbours in the footer: a button is not allowed inside a tablist.
+            accessibilityRole="tab"
+            aria-selected={false}
+            accessibilityLabel="Scan QR-code"
+        >
             <Icon name="qr-code-outline" size={28} color={COLORS.onPrimary} />
         </Pressable>
     );

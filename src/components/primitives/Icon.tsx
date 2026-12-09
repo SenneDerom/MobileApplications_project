@@ -10,7 +10,18 @@ interface IconProps {
 }
 
 export function Icon({ name, size = 24, color }: IconProps) {
-  return <Ionicons name={name} size={size} color={color} style={styles.base} />;
+  // Icons are decorative: the text next to them or the parent's accessibilityLabel says what they mean.
+  // Hide them, otherwise screen readers read the icon font glyph.
+  return (
+    <Ionicons
+      name={name}
+      size={size}
+      color={color}
+      style={styles.base}
+      accessible={false}
+      aria-hidden
+    />
+  );
 }
 
 const styles = StyleSheet.create({

@@ -27,7 +27,7 @@ export function ScannerTopBar({title, onClose, showTorch, torchOn, onToggleTorch
             {showTorch ? (
                 <RoundIconButton
                     icon={torchOn ? "flash" : "flash-outline"}
-                    label={torchOn ? "Zaklamp uit" : "Zaklamp aan"}
+                    label="Zaklamp"
                     onPress={onToggleTorch}
                     backgroundColor={COLORS.scannerButton}
                     iconColor={COLORS.onPrimary}

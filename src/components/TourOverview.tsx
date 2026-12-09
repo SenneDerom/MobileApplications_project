@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet} from "react-native";
+import {ScrollView, StyleSheet, View} from "react-native";
 import {PageHeader} from "@/components/PageHeader";
 import {TourProgressCard} from "@/components/TourProgressCard";
 import {TourStopCard} from "@/components/TourStopCard";
@@ -18,9 +18,11 @@ export function TourOverview({title, intro, stops, remainingMinutes}: TourOvervi
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             <PageHeader title={title} intro={intro} />
             <TourProgressCard visited={visited} total={stops.length} remainingMinutes={remainingMinutes} />
-            {stops.map((stop, index) => (
-                <TourStopCard key={stop.id} number={index + 1} stop={stop} />
-            ))}
+            <View style={styles.list} role="list">
+                {stops.map((stop, index) => (
+                    <TourStopCard key={stop.id} number={index + 1} stop={stop} />
+                ))}
+            </View>
         </ScrollView>
     );
 }
@@ -28,6 +30,9 @@ export function TourOverview({title, intro, stops, remainingMinutes}: TourOvervi
 const styles = StyleSheet.create({
     scroll: {
         flex: 1,
+    },
+    list: {
+        gap: 12,
     },
     content: {
         gap: 12,

@@ -15,7 +15,9 @@ export function ProgressBar({value, max, label}: ProgressBarProps) {
             style={styles.track}
             accessibilityRole="progressbar"
             accessibilityLabel={label}
-            accessibilityValue={{min: 0, max, now: value}}
+            aria-valuemin={0}
+            aria-valuemax={max}
+            aria-valuenow={value}
         >
             <View style={[styles.fill, {width: `${percentage}%`}]} />
         </View>
