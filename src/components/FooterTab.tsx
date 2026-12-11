@@ -17,7 +17,7 @@ export function FooterTab({label, icon, isActive = false, onPress}: FooterTabPro
             onPress={onPress}
             style={styles.tab}
             accessibilityRole="tab"
-            accessibilityState={{selected: isActive}}
+            aria-selected={isActive}
             accessibilityLabel={label}
         >
             <Icon name={icon} size={26} color={color} />

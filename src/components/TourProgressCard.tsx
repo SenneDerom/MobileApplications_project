@@ -17,7 +17,7 @@ export function TourProgressCard({visited, total, remainingMinutes}: TourProgres
             <View style={styles.row}>
                 <Text style={styles.title}>{progressLabel}</Text>
                 {remainingMinutes !== undefined && (
-                    <View style={styles.time} accessibilityLabel={`Nog ongeveer ${remainingMinutes} minuten`}>
+                    <View style={styles.time} accessible accessibilityLabel={`Nog ongeveer ${remainingMinutes} minuten`}>
                         <Icon name="time-outline" size={16} color={COLORS.onCardMuted} />
                         <Text style={styles.timeText}>± {remainingMinutes} min</Text>
                     </View>

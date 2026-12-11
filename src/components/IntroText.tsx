@@ -9,7 +9,7 @@ type IntroTextProps = {
 export function IntroText({title, body}: IntroTextProps) {
     return (
         <View style={styles.content}>
-            <Text style={styles.title}>{title}</Text>
+            <Text style={styles.title} accessibilityRole="header">{title}</Text>
             <Text style={styles.body}>{body}</Text>
         </View>
     );

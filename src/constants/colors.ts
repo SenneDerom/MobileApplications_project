@@ -1,5 +1,6 @@
 export const COLORS = {
     primary: "#E30147",
+    primarySoft: "#FDE6EE",
     onPrimary: "#FFFFFF",
     onPrimaryMuted: "rgba(255, 255, 255, 0.85)",
     card: "#FFFFFF",
@@ -10,4 +11,7 @@ export const COLORS = {
     success: "#1E8E5A",
     progressTrack: "rgba(0, 39, 87, 0.12)",
     badgeBorder: "rgba(0, 39, 87, 0.25)",
+    scanner: "#1E1E1E",
+    scannerButton: "rgba(255, 255, 255, 0.25)",
+    pageBackground: "#F6F4F5",
 };

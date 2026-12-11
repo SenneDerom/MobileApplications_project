@@ -1,4 +1,4 @@
-import {ScrollView, Text, StyleSheet} from "react-native";
+import {ScrollView, Text, StyleSheet, View} from "react-native";
 import {ExplanationStep} from "@/components/ExplanationStep";
 import {COLORS} from "@/constants/colors";
 
@@ -18,12 +18,14 @@ type StepListProps = {
 export function StepList({title, intro, steps, footer, children}: StepListProps) {
     return (
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-            <Text style={styles.title}>{title}</Text>
+            <Text style={styles.title} accessibilityRole="header">{title}</Text>
             {intro !== undefined && <Text style={styles.intro}>{intro}</Text>}
 
-            {steps.map((step, index) => (
-                <ExplanationStep key={step.title} number={index + 1} title={step.title} description={step.description} />
-            ))}
+            <View style={styles.list} role="list">
+                {steps.map((step, index) => (
+                    <ExplanationStep key={step.title} number={index + 1} title={step.title} description={step.description} />
+                ))}
+            </View>
 
             {footer !== undefined && <Text style={styles.footer}>{footer}</Text>}
 
@@ -42,6 +44,9 @@ const styles = StyleSheet.create({
         gap: 12,
         paddingTop: 40,
         paddingBottom: 24,
+    },
+    list: {
+        gap: 12,
     },
     title: {
         color: COLORS.onPrimary,

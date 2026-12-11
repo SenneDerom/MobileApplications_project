@@ -5,3 +5,7 @@ export interface Step {
   location: string;
   visited: boolean;
 }
+
+export interface StepInfo extends Step {
+  information: string | null;
+}

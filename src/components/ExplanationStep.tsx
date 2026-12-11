@@ -9,8 +9,15 @@ type ExplanationStepProps = {
 
 export function ExplanationStep({number, title, description}: ExplanationStepProps) {
     return (
-        <View style={styles.card}>
-            <View style={styles.badge}>
+        // iOS and Android read the card as one element with this label. On the web the label is not
+        // read, so the number is hidden and the list announces the position ("1 van 4") instead.
+        <View
+            style={styles.card}
+            role="listitem"
+            accessible
+            accessibilityLabel={`Stap ${number}: ${title}. ${description}`}
+        >
+            <View style={styles.badge} aria-hidden>
                 <Text style={styles.badgeText}>{number}</Text>
             </View>
             <View style={styles.textContainer}>

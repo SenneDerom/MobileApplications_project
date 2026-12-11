@@ -10,14 +10,24 @@ type TourStopCardProps = {
 
 export function TourStopCard({number, stop}: TourStopCardProps) {
     const subtitle = stop.visited ? "Bezocht" : stop.location;
+    // Some stops (restaurant, coffee lounge) have no location.
+    const label = [
+        `Stop ${number}: ${stop.title}`,
+        stop.location ? `lokaal ${stop.location}` : null,
+        stop.visited ? "bezocht" : "nog niet bezocht",
+    ].filter((part) => part !== null).join(", ");
 
     return (
         <View
             style={styles.card}
+            role="listitem"
             accessible
-            accessibilityLabel={`Stop ${number}: ${stop.title}. ${subtitle}`}
+            accessibilityLabel={label}
         >
-            <TourStopBadge number={number} visited={stop.visited} />
+            {/* On the web the label is not read; the list announces the position instead. */}
+            <View aria-hidden>
+                <TourStopBadge number={number} visited={stop.visited} />
+            </View>
             <View style={styles.textContainer}>
                 <Text style={styles.title}>{stop.title}</Text>
                 <Text style={styles.subtitle}>{subtitle}</Text>
