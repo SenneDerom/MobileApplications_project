@@ -2,7 +2,7 @@ import {useState} from "react";
 import {Redirect, router} from "expo-router";
 import {AuthLayout} from "@/components/AuthLayout";
 import {Button} from "@/components/Button";
-import {StatusMessage} from "@/components/StatusMessage";
+import {FormError} from "@/components/FormError";
 import {TextField} from "@/components/TextField";
 import {TextLink} from "@/components/TextLink";
 import {COLORS} from "@/constants/colors";
@@ -61,7 +61,7 @@ export default function LoginScreen() {
                 onSubmitEditing={() => void handleLogin()}
                 testID="password-input"
             />
-            {error !== null && <StatusMessage message={error} />}
+            {error !== null && <FormError message={error} />}
             <Button
                 label="Inloggen"
                 onPress={() => void handleLogin()}

@@ -1,4 +1,6 @@
-import {StyleSheet, Text, TextInput, View, type TextInputProps} from "react-native";
+import {useState} from "react";
+import {Pressable, StyleSheet, Text, TextInput, View, type TextInputProps} from "react-native";
+import {Icon} from "@/components/primitives/Icon";
 import {COLORS} from "@/constants/colors";
 
 type TextFieldProps = {
@@ -16,19 +18,36 @@ type TextFieldProps = {
     testID?: string;
 }
 
-// Labeled text input on a white card.
-export function TextField({label, autoCapitalize = "none", ...inputProps}: TextFieldProps) {
+// Labeled text input on a white card. Password fields get an eye button to show the password.
+export function TextField({label, autoCapitalize = "none", secureTextEntry = false, testID, ...inputProps}: TextFieldProps) {
+    const [visible, setVisible] = useState(false);
+
     return (
         <View style={styles.field}>
             <Text style={styles.label}>{label}</Text>
-            <TextInput
-                {...inputProps}
-                autoCapitalize={autoCapitalize}
-                autoCorrect={false}
-                placeholderTextColor={COLORS.onCardMuted}
-                style={styles.input}
-                accessibilityLabel={label}
-            />
+            <View style={styles.inputRow}>
+                <TextInput
+                    {...inputProps}
+                    secureTextEntry={secureTextEntry && !visible}
+                    autoCapitalize={autoCapitalize}
+                    autoCorrect={false}
+                    placeholderTextColor={COLORS.onCardMuted}
+                    style={styles.input}
+                    accessibilityLabel={label}
+                    testID={testID}
+                />
+                {secureTextEntry && (
+                    <Pressable
+                        onPress={() => setVisible((v) => !v)}
+                        style={styles.eyeButton}
+                        accessibilityRole="button"
+                        accessibilityLabel={visible ? "Verberg wachtwoord" : "Toon wachtwoord"}
+                        testID={testID !== undefined ? `${testID}-toggle` : undefined}
+                    >
+                        <Icon name={visible ? "eye-off-outline" : "eye-outline"} size={22} color={COLORS.onCardMuted} />
+                    </Pressable>
+                )}
+            </View>
         </View>
     );
 }
@@ -42,14 +61,26 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontFamily: "WorkSans_600SemiBold",
     },
-    input: {
+    inputRow: {
+        flexDirection: "row",
+        alignItems: "center",
         minHeight: 48,
-        paddingHorizontal: 16,
         borderRadius: 14,
         borderWidth: 1,
         borderColor: COLORS.badgeBorder,
+    },
+    input: {
+        flex: 1,
+        minHeight: 48,
+        paddingHorizontal: 16,
         color: COLORS.onCard,
         fontSize: 15,
         fontFamily: "WorkSans_400Regular",
+    },
+    eyeButton: {
+        width: 48,
+        minHeight: 48,
+        alignItems: "center",
+        justifyContent: "center",
     },
 });
