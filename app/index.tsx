@@ -17,7 +17,7 @@ export default function LandingScreen() {
             />
 
             <ButtonGroup>
-                <Button label="Start de rondleiding" />
+                <Button label="Start de rondleiding" onPress={() => router.push("/tour")} />
                 <Button
                     onPress={() => router.push("/explanation")}
                     label="Bekijk de uitleg"

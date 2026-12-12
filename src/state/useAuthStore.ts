@@ -1,29 +1,69 @@
 import { create } from 'zustand';
-import { login as loginService, logout as logoutService } from '../services/authService';
+import {
+  getCurrentUser,
+  login as loginService,
+  logout as logoutService,
+  onAuthChange,
+  register as registerService,
+} from '../services/authService';
 import type { User } from '../types/User';
 
 interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
+  // True once the saved session has been checked at app start.
+  isInitialized: boolean;
   isLoading: boolean;
+  initialize: () => Promise<void>;
+  register: (name: string, email: string, password: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
+let initializeStarted = false;
+
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isAuthenticated: false,
+  isInitialized: false,
   isLoading: false,
+
+  initialize: async () => {
+    if (initializeStarted) return;
+    initializeStarted = true;
+
+    try {
+      const user = await getCurrentUser();
+      set({ user, isAuthenticated: user !== null });
+    } catch (error) {
+      console.error(error);
+    }
+    set({ isInitialized: true });
+
+    // Keeps the store in sync when the token refreshes or the session ends.
+    onAuthChange((user) => set({ user, isAuthenticated: user !== null }));
+  },
+
+  register: async (name, email, password) => {
+    set({ isLoading: true });
+    try {
+      const user = await registerService(name, email, password);
+      set({ user, isAuthenticated: true });
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+
   login: async (email, password) => {
     set({ isLoading: true });
     try {
       const user = await loginService(email, password);
-      set({ user, isAuthenticated: true, isLoading: false });
-    } catch (error) {
+      set({ user, isAuthenticated: true });
+    } finally {
       set({ isLoading: false });
-      throw error;
     }
   },
+
   logout: async () => {
     await logoutService();
     set({ user: null, isAuthenticated: false });

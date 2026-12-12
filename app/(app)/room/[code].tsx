@@ -6,7 +6,7 @@ import {Footer} from "@/components/Footer";
 import {RoundIconButton} from "@/components/RoundIconButton";
 import {Icon} from "@/components/primitives/Icon";
 import {COLORS} from "@/constants/colors";
-import {getStepByCode} from "@/services/stepService";
+import {getStepByCode, markStepVisited} from "@/services/stepService";
 import type {StepInfo} from "@/types/Step";
 
 type LoadState =
@@ -37,6 +37,13 @@ export default function RoomScreen() {
             cancelled = true;
         };
     }, [code]);
+
+    // Save the scan for the logged-in user, so the tour overview shows it as visited.
+    const stepId = state.status === "loaded" ? state.step.id : null;
+    useEffect(() => {
+        if (stepId === null) return;
+        markStepVisited(stepId).catch((err: unknown) => console.error(err));
+    }, [stepId]);
 
     function goBack() {
         if (router.canGoBack()) {
