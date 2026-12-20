@@ -20,7 +20,7 @@ describe('Login screen', () => {
     cy.get('[data-testid="name-input"]').should('exist');
   });
 
-  it('logs in with valid credentials and opens the tour', () => {
+  it('logs in with valid credentials and opens the explanation', () => {
     // Replace with a test account from your Supabase project before running this test
     const testEmail = 'test@example.com';
     const testPassword = 'password123';
@@ -29,7 +29,7 @@ describe('Login screen', () => {
     cy.get('[data-testid="password-input"]').type(testPassword);
     cy.get('[data-testid="login-button"]').click();
 
-    cy.url().should('include', '/tour');
+    cy.url().should('include', '/explanation');
   });
 });
 

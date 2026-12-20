@@ -27,7 +27,7 @@ export default function RegisterScreen() {
     const isLoading = useAuthStore((state) => state.isLoading);
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-    if (isAuthenticated) return <Redirect href="/tour" />;
+    if (isAuthenticated) return <Redirect href="/explanation" />;
 
     async function handleRegister() {
         const invalid = validate(name, email, password);
@@ -36,7 +36,7 @@ export default function RegisterScreen() {
 
         try {
             await register(name, email, password);
-            router.replace("/tour");
+            router.replace("/explanation");
         } catch (err: unknown) {
             setError(authErrorMessage(err));
         }

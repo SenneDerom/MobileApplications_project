@@ -17,7 +17,7 @@ export default function LoginScreen() {
     const isLoading = useAuthStore((state) => state.isLoading);
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-    if (isAuthenticated) return <Redirect href="/tour" />;
+    if (isAuthenticated) return <Redirect href="/explanation" />;
 
     async function handleLogin() {
         setError(null);
@@ -27,7 +27,7 @@ export default function LoginScreen() {
         }
         try {
             await login(email, password);
-            router.replace("/tour");
+            router.replace("/explanation");
         } catch (err: unknown) {
             setError(authErrorMessage(err));
         }
