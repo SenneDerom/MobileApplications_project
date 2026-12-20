@@ -1,8 +1,8 @@
-import {ActivityIndicator} from "react-native";
-import {router} from "expo-router";
+import {Redirect, router} from "expo-router";
 import {Button} from "@/components/Button";
 import {ButtonGroup} from "@/components/ButtonGroup";
 import {IntroText} from "@/components/IntroText";
+import {LoadingScreen} from "@/components/LoadingScreen";
 import {LogoHeader} from "@/components/LogoHeader";
 import {PageContainer} from "@/components/PageContainer";
 import {COLORS} from "@/constants/colors";
@@ -11,6 +11,12 @@ import {useAuthStore} from "@/state/useAuthStore";
 export default function LandingScreen() {
     const isInitialized = useAuthStore((state) => state.isInitialized);
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+
+    // Until the saved session is checked, show only the loading screen,
+    // so a logged-in visitor never sees the welcome page.
+    if (!isInitialized) return <LoadingScreen />;
+    // A visitor with a saved session skips the welcome page.
+    if (isAuthenticated) return <Redirect href="/explanation" />;
 
     return (
         <PageContainer>
@@ -22,24 +28,15 @@ export default function LandingScreen() {
             />
 
             <ButtonGroup>
-                {!isInitialized ? (
-                    // Wait for the saved session, so the buttons don't switch after a moment.
-                    <ActivityIndicator size="large" color={COLORS.onPrimary} accessibilityLabel="Laden" />
-                ) : isAuthenticated ? (
-                    <Button label="Start de rondleiding" onPress={() => router.push("/tour")} />
-                ) : (
-                    <>
-                        <Button label="Registreren" onPress={() => router.push("/register")} testID="landing-register-button" />
-                        <Button
-                            label="Inloggen"
-                            onPress={() => router.push("/login")}
-                            textColor={COLORS.onPrimary}
-                            backgroundColor={COLORS.primary}
-                            borderColor={COLORS.onPrimary}
-                            testID="landing-login-button"
-                        />
-                    </>
-                )}
+                <Button label="Registreren" onPress={() => router.push("/register")} testID="landing-register-button" />
+                <Button
+                    label="Inloggen"
+                    onPress={() => router.push("/login")}
+                    textColor={COLORS.onPrimary}
+                    backgroundColor={COLORS.primary}
+                    borderColor={COLORS.onPrimary}
+                    testID="landing-login-button"
+                />
             </ButtonGroup>
         </PageContainer>
     );
