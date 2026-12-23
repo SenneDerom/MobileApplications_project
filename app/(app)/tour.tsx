@@ -1,6 +1,6 @@
-import {useEffect, useState} from "react";
-import {ActivityIndicator, StyleSheet, Text, View} from "react-native";
-import {router} from "expo-router";
+import {useCallback, useEffect, useState} from "react";
+import {ActivityIndicator, AppState, StyleSheet, Text, View} from "react-native";
+import {router, useFocusEffect} from "expo-router";
 import {AccountBar} from "@/components/AccountBar";
 import {Footer} from "@/components/Footer";
 import {PageContainer} from "@/components/PageContainer";
@@ -19,12 +19,17 @@ export default function TourScreen() {
     const [error, setError] = useState<string | null>(null);
     const user = useAuthStore((state) => state.user);
 
-    useEffect(() => {
+    // Loads the steps and this user's progress from the server. Old data stays on screen
+    // while reloading.
+    const load = useCallback(() => {
         let cancelled = false;
 
         getSteps()
             .then((steps) => {
-                if (!cancelled) setStops(steps);
+                if (!cancelled) {
+                    setStops(steps);
+                    setError(null);
+                }
             })
             .catch((err: unknown) => {
                 console.error(err);
@@ -35,6 +40,17 @@ export default function TourScreen() {
             cancelled = true;
         };
     }, []);
+
+    // Sync: reload every time the screen gets focus, for example after scanning a room.
+    useFocusEffect(load);
+
+    // Sync: reload when the app comes back to the foreground, so progress from another device shows up.
+    useEffect(() => {
+        const subscription = AppState.addEventListener("change", (state) => {
+            if (state === "active") load();
+        });
+        return () => subscription.remove();
+    }, [load]);
 
     return (
         <PageContainer footer={<Footer activeTab="tour" />}>
