@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import {
   changePassword as changePasswordService,
+  deleteAccount as deleteAccountService,
   getCurrentUser,
   login as loginService,
   logout as logoutService,
@@ -22,6 +23,7 @@ interface AuthState {
   logout: () => Promise<void>;
   updateName: (name: string) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 let initializeStarted = false;
@@ -81,5 +83,10 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   changePassword: async (currentPassword, newPassword) => {
     await changePasswordService(currentPassword, newPassword);
+  },
+
+  deleteAccount: async () => {
+    await deleteAccountService();
+    set({ user: null, isAuthenticated: false });
   },
 }));

@@ -2,6 +2,7 @@ import {useState} from "react";
 import {router} from "expo-router";
 import {Button} from "@/components/Button";
 import {CameraAccessSetting} from "@/components/CameraAccessSetting";
+import {DeleteAccountSetting} from "@/components/DeleteAccountSetting";
 import {FormError} from "@/components/FormError";
 import {FormSuccess} from "@/components/FormSuccess";
 import {SettingsPage} from "@/components/SettingsPage";
@@ -24,6 +25,7 @@ export default function AccountScreen() {
     const updateName = useAuthStore((state) => state.updateName);
     const changePassword = useAuthStore((state) => state.changePassword);
     const logout = useAuthStore((state) => state.logout);
+    const deleteAccount = useAuthStore((state) => state.deleteAccount);
 
     const [name, setName] = useState(user?.name ?? "");
     const [nameFeedback, setNameFeedback] = useState<Feedback>(null);
@@ -33,6 +35,9 @@ export default function AccountScreen() {
     const [newPassword, setNewPassword] = useState("");
     const [passwordFeedback, setPasswordFeedback] = useState<Feedback>(null);
     const [savingPassword, setSavingPassword] = useState(false);
+
+    const [deleteError, setDeleteError] = useState<string | null>(null);
+    const [deleting, setDeleting] = useState(false);
 
     async function handleSaveName() {
         const invalid = validateName(name);
@@ -75,6 +80,18 @@ export default function AccountScreen() {
     async function handleLogout() {
         await logout();
         router.replace("/");
+    }
+
+    async function handleDelete() {
+        setDeleting(true);
+        setDeleteError(null);
+        try {
+            await deleteAccount();
+            router.replace("/");
+        } catch (err: unknown) {
+            setDeleteError(authErrorMessage(err));
+            setDeleting(false);
+        }
     }
 
     return (
@@ -143,6 +160,10 @@ export default function AccountScreen() {
                     textColor={COLORS.primary}
                     testID="logout-button"
                 />
+            </SettingsSection>
+
+            <SettingsSection title="Account verwijderen" description="Je account en je voortgang worden definitief verwijderd. Dit kan je niet ongedaan maken.">
+                <DeleteAccountSetting onDelete={() => void handleDelete()} isDeleting={deleting} error={deleteError} />
             </SettingsSection>
         </SettingsPage>
     );
