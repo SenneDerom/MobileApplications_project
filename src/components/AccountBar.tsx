@@ -1,22 +1,26 @@
-import {Pressable, StyleSheet, Text, View} from "react-native";
+import {Pressable, StyleSheet, Text} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
 import {COLORS} from "@/constants/colors";
 
 type AccountBarProps = {
     name: string;
-    onLogout: () => void;
+    onPress: () => void;
 }
 
-// Shows who is logged in, with a logout button.
-export function AccountBar({name, onLogout}: AccountBarProps) {
+// Shows who is logged in; tapping it opens the account and settings page.
+export function AccountBar({name, onPress}: AccountBarProps) {
     return (
-        <View style={styles.bar}>
-            <Icon name="person-circle-outline" size={22} color={COLORS.onPrimary} />
+        <Pressable
+            onPress={onPress}
+            style={styles.bar}
+            accessibilityRole="button"
+            accessibilityLabel={`Account en instellingen van ${name}`}
+            testID="account-button"
+        >
+            <Icon name="person-circle-outline" size={24} color={COLORS.onPrimary} />
             <Text style={styles.name} numberOfLines={1}>{name}</Text>
-            <Pressable onPress={onLogout} style={styles.logout} accessibilityRole="button" testID="logout-button">
-                <Text style={styles.logoutLabel}>Uitloggen</Text>
-            </Pressable>
-        </View>
+            <Icon name="settings-outline" size={22} color={COLORS.onPrimary} />
+        </Pressable>
     );
 }
 
@@ -25,6 +29,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
+        minHeight: 44,
         paddingTop: 12,
     },
     name: {
@@ -32,15 +37,5 @@ const styles = StyleSheet.create({
         color: COLORS.onPrimary,
         fontSize: 15,
         fontFamily: "WorkSans_600SemiBold",
-    },
-    logout: {
-        minHeight: 44,
-        justifyContent: "center",
-    },
-    logoutLabel: {
-        color: COLORS.onPrimary,
-        fontSize: 15,
-        fontFamily: "WorkSans_600SemiBold",
-        textDecorationLine: "underline",
     },
 });

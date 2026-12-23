@@ -18,12 +18,6 @@ export default function TourScreen() {
     const [stops, setStops] = useState<TourStop[] | null>(null);
     const [error, setError] = useState<string | null>(null);
     const user = useAuthStore((state) => state.user);
-    const logout = useAuthStore((state) => state.logout);
-
-    async function handleLogout() {
-        await logout();
-        router.replace("/");
-    }
 
     useEffect(() => {
         let cancelled = false;
@@ -44,7 +38,7 @@ export default function TourScreen() {
 
     return (
         <PageContainer footer={<Footer activeTab="tour" />}>
-            {user !== null && <AccountBar name={user.name || user.email} onLogout={() => void handleLogout()} />}
+            {user !== null && <AccountBar name={user.name || user.email} onPress={() => router.push("/account")} />}
             {stops !== null ? (
                 <TourOverview title={TITLE} intro={INTRO} stops={stops} />
             ) : (

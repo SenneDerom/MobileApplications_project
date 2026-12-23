@@ -1,10 +1,12 @@
 import { create } from 'zustand';
 import {
+  changePassword as changePasswordService,
   getCurrentUser,
   login as loginService,
   logout as logoutService,
   onAuthChange,
   register as registerService,
+  updateName as updateNameService,
 } from '../services/authService';
 import type { User } from '../types/User';
 
@@ -18,6 +20,8 @@ interface AuthState {
   register: (name: string, email: string, password: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  updateName: (name: string) => Promise<void>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
 }
 
 let initializeStarted = false;
@@ -40,7 +44,8 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
     set({ isInitialized: true });
 
-    // Keeps the store in sync when the token refreshes or the session ends.
+    // Keeps the store in sync when the token refreshes, the profile changes or the session ends
+    // (for example after a logout on another device).
     onAuthChange((user) => set({ user, isAuthenticated: user !== null }));
   },
 
@@ -67,5 +72,14 @@ export const useAuthStore = create<AuthState>((set) => ({
   logout: async () => {
     await logoutService();
     set({ user: null, isAuthenticated: false });
+  },
+
+  updateName: async (name) => {
+    const user = await updateNameService(name);
+    set({ user });
+  },
+
+  changePassword: async (currentPassword, newPassword) => {
+    await changePasswordService(currentPassword, newPassword);
   },
 }));

@@ -9,6 +9,7 @@ export const COLORS = {
     footer: "#FFFFFF",
     footerInactive: "#555555",
     success: "#1E8E5A",
+    successBackground: "#E6F4EC",
     progressTrack: "rgba(0, 39, 87, 0.12)",
     badgeBorder: "rgba(0, 39, 87, 0.25)",
     scanner: "#1E1E1E",

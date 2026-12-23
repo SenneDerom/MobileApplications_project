@@ -16,10 +16,13 @@ const ERROR_MESSAGES: Record<string, string> = {
   user_already_exists: 'Er bestaat al een account met dit e-mailadres. Log in.',
   email_exists: 'Er bestaat al een account met dit e-mailadres. Log in.',
   weak_password: 'Kies een sterker wachtwoord van minstens 8 tekens.',
+  same_password: 'Je nieuwe wachtwoord moet verschillen van je huidige wachtwoord.',
   email_address_invalid: 'Dit e-mailadres is ongeldig.',
   validation_failed: 'Controleer je e-mailadres en wachtwoord.',
   over_request_rate_limit: 'Te veel pogingen. Wacht even en probeer opnieuw.',
   over_email_send_rate_limit: 'Te veel pogingen. Wacht even en probeer opnieuw.',
+  wrong_current_password: 'Je huidige wachtwoord is fout.',
+  session_missing: 'Je bent niet meer ingelogd. Log opnieuw in.',
 };
 
 const GENERIC_ERROR = 'Er ging iets mis. Controleer je internetverbinding en probeer opnieuw.';
@@ -76,7 +79,29 @@ export async function getCurrentUser(): Promise<User | null> {
   return data.session !== null ? toUser(data.session.user) : null;
 }
 
-// Calls the listener on every login, logout and token refresh.
+// Saves the new name on the Supabase user, so it is the same on every device.
+export async function updateName(name: string): Promise<User> {
+  const { data, error } = await supabase.auth.updateUser({ data: { full_name: name.trim() } });
+  if (error) throw toError(error);
+  return toUser(data.user);
+}
+
+// Checks the current password first, so someone with an unlocked phone cannot take over the account.
+export async function changePassword(currentPassword: string, newPassword: string): Promise<void> {
+  const { data: sessionData } = await supabase.auth.getSession();
+  const email = sessionData.session?.user.email;
+  if (email === undefined) throw new Error(ERROR_MESSAGES.session_missing);
+
+  const { error: checkError } = await supabase.auth.signInWithPassword({ email, password: currentPassword });
+  if (checkError) {
+    throw checkError.code === 'invalid_credentials' ? new Error(ERROR_MESSAGES.wrong_current_password) : toError(checkError);
+  }
+
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  if (error) throw toError(error);
+}
+
+// Calls the listener on every login, logout, token refresh and profile update.
 export function onAuthChange(listener: (user: User | null) => void): () => void {
   const { data } = supabase.auth.onAuthStateChange((_event, session) => {
     listener(session !== null ? toUser(session.user) : null);

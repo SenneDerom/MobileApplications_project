@@ -1,9 +1,11 @@
 import {router} from "expo-router";
+import {AccountBar} from "@/components/AccountBar";
 import {Button} from "@/components/Button";
 import {ButtonGroup} from "@/components/ButtonGroup";
 import {Footer} from "@/components/Footer";
 import {PageContainer} from "@/components/PageContainer";
 import {StepList} from "@/components/StepList";
+import {useAuthStore} from "@/state/useAuthStore";
 
 const STEPS = [
     {
@@ -25,8 +27,11 @@ const STEPS = [
 ];
 
 export default function ExplanationScreen() {
+    const user = useAuthStore((state) => state.user);
+
     return (
         <PageContainer footer={<Footer activeTab="explanation" />}>
+            {user !== null && <AccountBar name={user.name || user.email} onPress={() => router.push("/account")} />}
             <StepList
                 title="Hoe werkt het?"
                 intro="Ontdek de campus op je eigen tempo in vier eenvoudige stappen."
