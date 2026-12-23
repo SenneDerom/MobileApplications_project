@@ -15,7 +15,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   invalid_credentials: 'E-mailadres of wachtwoord is fout.',
   user_already_exists: 'Er bestaat al een account met dit e-mailadres. Log in.',
   email_exists: 'Er bestaat al een account met dit e-mailadres. Log in.',
-  weak_password: 'Kies een sterker wachtwoord van minstens 6 tekens.',
+  weak_password: 'Kies een sterker wachtwoord van minstens 8 tekens.',
   email_address_invalid: 'Dit e-mailadres is ongeldig.',
   validation_failed: 'Controleer je e-mailadres en wachtwoord.',
   over_request_rate_limit: 'Te veel pogingen. Wacht even en probeer opnieuw.',
@@ -28,7 +28,8 @@ function toError(error: AuthError): Error {
   return new Error((error.code !== undefined && ERROR_MESSAGES[error.code]) || GENERIC_ERROR);
 }
 
-// Turns any thrown value into a message for the user.
+// Turns any thrown value into a message for the user. Unknown errors never reach the screen,
+// so no technical details leak to the user.
 export function authErrorMessage(error: unknown): string {
   return error instanceof Error && Object.values(ERROR_MESSAGES).includes(error.message)
     ? error.message

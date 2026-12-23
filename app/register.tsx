@@ -8,14 +8,15 @@ import {TextLink} from "@/components/TextLink";
 import {COLORS} from "@/constants/colors";
 import {authErrorMessage} from "@/services/authService";
 import {useAuthStore} from "@/state/useAuthStore";
-
-const MIN_PASSWORD_LENGTH = 6;
+import {
+    MIN_PASSWORD_LENGTH,
+    validateEmail,
+    validateName,
+    validatePassword,
+} from "@/utils/validation";
 
 function validate(name: string, email: string, password: string): string | null {
-    if (name.trim() === "") return "Vul je volledige naam in.";
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return "Vul een geldig e-mailadres in.";
-    if (password.length < MIN_PASSWORD_LENGTH) return `Je wachtwoord moet minstens ${MIN_PASSWORD_LENGTH} tekens lang zijn.`;
-    return null;
+    return validateName(name) ?? validateEmail(email) ?? validatePassword(password);
 }
 
 export default function RegisterScreen() {
