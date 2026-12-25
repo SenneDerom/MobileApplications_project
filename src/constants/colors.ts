@@ -14,4 +14,7 @@ export const COLORS = {
     scanner: "#1E1E1E",
     scannerButton: "rgba(255, 255, 255, 0.25)",
     pageBackground: "#F6F4F5",
+    // Darker shade of the brand red, readable on errorBackground (contrast about 6:1).
+    error: "#B3003A",
+    errorBackground: "#FDE6EE",
 };

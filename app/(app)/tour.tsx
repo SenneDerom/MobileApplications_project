@@ -1,11 +1,14 @@
 import {useEffect, useState} from "react";
 import {ActivityIndicator, StyleSheet, Text, View} from "react-native";
+import {router} from "expo-router";
+import {AccountBar} from "@/components/AccountBar";
 import {Footer} from "@/components/Footer";
 import {PageContainer} from "@/components/PageContainer";
 import {PageHeader} from "@/components/PageHeader";
 import {TourOverview} from "@/components/TourOverview";
 import {COLORS} from "@/constants/colors";
 import {getSteps} from "@/services/stepService";
+import {useAuthStore} from "@/state/useAuthStore";
 import type {TourStop} from "@/types/TourStop";
 
 const TITLE = "Rondleiding";
@@ -14,6 +17,13 @@ const INTRO = "Volg de rode QR-borden over de campus. Scan bij elke stop om meer
 export default function TourScreen() {
     const [stops, setStops] = useState<TourStop[] | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const user = useAuthStore((state) => state.user);
+    const logout = useAuthStore((state) => state.logout);
+
+    async function handleLogout() {
+        await logout();
+        router.replace("/");
+    }
 
     useEffect(() => {
         let cancelled = false;
@@ -34,6 +44,7 @@ export default function TourScreen() {
 
     return (
         <PageContainer footer={<Footer activeTab="tour" />}>
+            {user !== null && <AccountBar name={user.name || user.email} onLogout={() => void handleLogout()} />}
             {stops !== null ? (
                 <TourOverview title={TITLE} intro={INTRO} stops={stops} />
             ) : (

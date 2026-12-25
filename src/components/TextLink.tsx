@@ -1,0 +1,31 @@
+import {Pressable, StyleSheet, Text} from "react-native";
+import {COLORS} from "@/constants/colors";
+
+type TextLinkProps = {
+    label: string;
+    onPress: () => void;
+    testID?: string;
+}
+
+// Underlined link on the red background.
+export function TextLink({label, onPress, testID}: TextLinkProps) {
+    return (
+        <Pressable onPress={onPress} style={styles.link} accessibilityRole="link" testID={testID}>
+            <Text style={styles.label}>{label}</Text>
+        </Pressable>
+    );
+}
+
+const styles = StyleSheet.create({
+    link: {
+        minHeight: 44,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    label: {
+        color: COLORS.onPrimary,
+        fontSize: 15,
+        fontFamily: "WorkSans_600SemiBold",
+        textDecorationLine: "underline",
+    },
+});

@@ -1,3 +1,4 @@
+import {router} from "expo-router";
 import {Button} from "@/components/Button";
 import {ButtonGroup} from "@/components/ButtonGroup";
 import {Footer} from "@/components/Footer";
@@ -33,7 +34,7 @@ export default function ExplanationScreen() {
                 footer="Veel plezier!"
             >
                 <ButtonGroup>
-                    <Button label="Start de rondleiding" />
+                    <Button label="Start de rondleiding" onPress={() => router.push("/tour")} />
                 </ButtonGroup>
             </StepList>
         </PageContainer>
