@@ -2,16 +2,17 @@ import {ScrollView, StyleSheet, View} from "react-native";
 import {PageHeader} from "@/components/PageHeader";
 import {TourProgressCard} from "@/components/TourProgressCard";
 import {TourStopCard} from "@/components/TourStopCard";
-import type {TourStop} from "@/types/TourStop";
+import type {Step} from "@/types/Step";
 
 type TourOverviewProps = {
     title: string;
     intro: string;
-    stops: TourStop[];
+    stops: Step[];
     remainingMinutes?: number;
+    onOpenStop?: (qrCode: string) => void;
 }
 
-export function TourOverview({title, intro, stops, remainingMinutes}: TourOverviewProps) {
+export function TourOverview({title, intro, stops, remainingMinutes, onOpenStop}: TourOverviewProps) {
     const visited = stops.filter((stop) => stop.visited).length;
 
     return (
@@ -20,7 +21,12 @@ export function TourOverview({title, intro, stops, remainingMinutes}: TourOvervi
             <TourProgressCard visited={visited} total={stops.length} remainingMinutes={remainingMinutes} />
             <View style={styles.list} role="list">
                 {stops.map((stop, index) => (
-                    <TourStopCard key={stop.id} number={index + 1} stop={stop} />
+                    <TourStopCard
+                        key={stop.id}
+                        number={index + 1}
+                        stop={stop}
+                        onPress={onOpenStop !== undefined ? () => onOpenStop(stop.qr_code) : undefined}
+                    />
                 ))}
             </View>
         </ScrollView>

@@ -1,14 +1,15 @@
-import {View, Text, StyleSheet} from "react-native";
+import {Pressable, View, Text, StyleSheet} from "react-native";
 import {TourStopBadge} from "@/components/TourStopBadge";
 import {COLORS} from "@/constants/colors";
-import type {TourStop} from "@/types/TourStop";
+import type {Step} from "@/types/Step";
 
 type TourStopCardProps = {
     number: number;
-    stop: TourStop;
+    stop: Step;
+    onPress?: () => void;
 }
 
-export function TourStopCard({number, stop}: TourStopCardProps) {
+export function TourStopCard({number, stop, onPress}: TourStopCardProps) {
     const subtitle = stop.visited ? "Bezocht" : stop.location;
     // Some stops (restaurant, coffee lounge) have no location.
     const label = [
@@ -17,14 +18,8 @@ export function TourStopCard({number, stop}: TourStopCardProps) {
         stop.visited ? "bezocht" : "nog niet bezocht",
     ].filter((part) => part !== null).join(", ");
 
-    return (
-        <View
-            style={styles.card}
-            role="listitem"
-            accessible
-            accessibilityLabel={label}
-        >
-            {/* On the web the label is not read; the list announces the position instead. */}
+    const content = (
+        <>
             <View aria-hidden>
                 <TourStopBadge number={number} visited={stop.visited} />
             </View>
@@ -32,6 +27,34 @@ export function TourStopCard({number, stop}: TourStopCardProps) {
                 <Text style={styles.title}>{stop.title}</Text>
                 <Text style={styles.subtitle}>{subtitle}</Text>
             </View>
+        </>
+    );
+
+    if (onPress !== undefined) {
+        return (
+            <View role="listitem">
+                <Pressable
+                    style={styles.card}
+                    onPress={onPress}
+                    accessibilityRole="button"
+                    accessibilityLabel={label}
+                    testID={`tour-stop-${stop.id}`}
+                >
+                    {content}
+                </Pressable>
+            </View>
+        );
+    }
+
+    return (
+        <View
+            style={styles.card}
+            role="listitem"
+            accessible
+            accessibilityLabel={label}
+            testID={`tour-stop-${stop.id}`}
+        >
+            {content}
         </View>
     );
 }
