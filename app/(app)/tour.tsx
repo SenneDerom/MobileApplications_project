@@ -1,6 +1,6 @@
-import {useEffect, useState} from "react";
+import {useCallback, useState} from "react";
 import {ActivityIndicator, StyleSheet, Text, View} from "react-native";
-import {router, useLocalSearchParams} from "expo-router";
+import {router, useFocusEffect, useLocalSearchParams} from "expo-router";
 import {AccountBar} from "@/components/AccountBar";
 import {Button} from "@/components/Button";
 import {Footer} from "@/components/Footer";
@@ -30,7 +30,9 @@ export default function TourScreen() {
         router.replace("/");
     }
 
-    useEffect(() => {
+    // This screen stays open behind the scanner and the stop pages. Load the progress each time
+    // the visitor comes back, otherwise the overview misses the stop that was just scanned.
+    useFocusEffect(useCallback(() => {
         if (pendingProgressError) return;
 
         let cancelled = false;
@@ -48,7 +50,7 @@ export default function TourScreen() {
         return () => {
             cancelled = true;
         };
-    }, [pendingProgressError, retryCount]);
+    }, [pendingProgressError, retryCount]));
 
     function retryProgress() {
         setStops(null);
