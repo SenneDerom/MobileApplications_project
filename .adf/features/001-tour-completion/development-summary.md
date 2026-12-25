@@ -36,5 +36,57 @@ None.
 
 ### Known gaps
 
-- Story_002 must implement `/tour-completed` and its database guard.
 - Check the save, retry, and final-completion action manually on a phone, especially after a network interruption.
+
+## Story_002: View the completed tour
+
+### Changed files
+
+- `app/(app)/tour-completed.tsx`
+  - Loads saved progress and shows the completion page only when every database stop is visited; redirects incomplete visitors or sends load failures to the overview retry state.
+- `app/(app)/tour.tsx`
+  - Shows a retryable Dutch progress error, marks a complete tour, and makes its existing stops openable for rereading.
+- `app/(app)/scan.tsx`
+  - Checks saved progress before showing scan controls and replaces the scanner with “Rondleiding is voltooid” after completion.
+- `src/components/TourCompletedPage.tsx`
+  - Renders the centered branded completion message and database-derived counts with heading and status accessibility.
+- `src/components/TourOverview.tsx`
+  - Passes QR codes through to stop cards when a complete tour enables rereading.
+- `src/components/TourStopCard.tsx`
+  - Provides accessible button behavior for rereadable stops while retaining list-item behavior otherwise.
+- `.adf/features/001-tour-completion/feature.md`
+  - Marks Story_002 as Developed.
+- `.adf/features/001-tour-completion/development-summary.md`
+  - Records this story, its acceptance mapping, assumptions, and checks.
+
+### Acceptance criteria
+
+| Acceptance criterion | Implementation |
+| --- | --- |
+| AC-004: Completion message and counts after all stops are visited | `/tour-completed` loads `getSteps()` and passes the saved visited count and total to the centered completion component. |
+| AC-005: No buttons, links, or footer navigation on the completion page | `TourCompletedPage` contains only the check mark, heading, and count inside `PageContainer`, with no footer. |
+| AC-006: Redirect unauthenticated or incomplete visitors | The `(app)` layout redirects unauthenticated users to login; the completion route replaces incomplete users with `/tour`. |
+| AC-007: Reread existing stops and block scanning | The completed overview opens existing stop QR codes directly; the scanner displays “Rondleiding is voltooid” without camera or manual scan controls. |
+| AC-008: Check progress before showing content or controls; show retry on failure | Completion and scanner screens wait for `getSteps()`; failures route to the overview with a Dutch error and “Opnieuw proberen” action. |
+| AC-009: Announce completion and counts accessibly | The completion title is a heading; the following count text has a dynamic accessibility label and live-region announcement. |
+
+### Technical assumptions
+
+- `getSteps()` is the authoritative saved progress source and already returns database counts with per-user visit state; the existing app-group layout is the login guard.
+- A tour with zero database stops is not treated as complete.
+- No schema or service changes are needed.
+
+### SQL
+
+None.
+
+### Check results
+
+- `npx tsc --noEmit`: Reports only the documented `@storybook/react` resolution errors in `*.stories.tsx`; no errors in the changed application files.
+- `npx expo export -p web`: Passed and included `/tour-completed`. Expo reported the existing missing `./assets/favicon.png` warning.
+- `git diff --check`: Passed.
+
+### Known gaps
+
+- Check the completion page and screen-reader reading order on a phone.
+- Check incomplete/deep-link redirects, progress-load retry, stop rereading, and that scanning stays blocked after completion on iOS and Android.
