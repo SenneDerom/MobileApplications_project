@@ -1,9 +1,10 @@
-import {useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {ActivityIndicator, Linking, Platform} from "react-native";
 import {router} from "expo-router";
 import {useCameraPermissions} from "expo-camera";
 import {Button} from "@/components/Button";
 import {CameraPermissionPrompt} from "@/components/CameraPermissionPrompt";
+import {LoadingScreen} from "@/components/LoadingScreen";
 import {ManualCodeInput} from "@/components/ManualCodeInput";
 import {ScanFrame} from "@/components/ScanFrame";
 import {ScanHint} from "@/components/ScanHint";
@@ -12,7 +13,7 @@ import {ScannerCamera} from "@/components/ScannerCamera";
 import {ScannerLayout} from "@/components/ScannerLayout";
 import {ScannerTopBar} from "@/components/ScannerTopBar";
 import {COLORS} from "@/constants/colors";
-import {getStepByCode} from "@/services/stepService";
+import {getStepByCode, getSteps} from "@/services/stepService";
 
 const UNKNOWN_CODE = "Deze QR-code hoort niet bij de rondleiding. Zoek een rood bord met een QR-code.";
 const LOAD_ERROR = "De stop kon niet geladen worden. Controleer je internetverbinding en probeer opnieuw.";
@@ -23,6 +24,7 @@ const TORCH_SUPPORTED = Platform.OS !== "web";
 
 export default function ScanScreen() {
     const [permission, requestPermission] = useCameraPermissions();
+    const [progress, setProgress] = useState<"loading" | "ready" | "complete">("loading");
     const [torchOn, setTorchOn] = useState(false);
     const [checking, setChecking] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -32,6 +34,25 @@ export default function ScanScreen() {
     // The camera reports the same code many times per second. This ref blocks new scans
     // while a code is being checked, before the state update has rendered.
     const busy = useRef(false);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        getSteps()
+            .then((steps) => {
+                if (cancelled) return;
+                const complete = steps.length > 0 && steps.every((step) => step.visited);
+                setProgress(complete ? "complete" : "ready");
+            })
+            .catch((err: unknown) => {
+                console.error(err);
+                if (!cancelled) router.replace("/tour?progressError=1" as never);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     async function openStep(code: string, fromCamera: boolean) {
         if (busy.current || code.trim() === "") return;
@@ -79,6 +100,32 @@ export default function ScanScreen() {
     }
 
     const granted = permission?.granted === true;
+
+    if (progress === "loading") return <LoadingScreen />;
+
+    if (progress === "complete") {
+        return (
+            <ScannerLayout
+                topBar={
+                    <ScannerTopBar
+                        title="Rondleiding"
+                        onClose={close}
+                        showTorch={false}
+                        torchOn={false}
+                        onToggleTorch={() => undefined}
+                    />
+                }
+                sheet={
+                    <ScanSheet
+                        title="Rondleiding is voltooid"
+                        body="Je kunt de bezochte stops opnieuw bekijken via de rondleiding."
+                    />
+                }
+            >
+                <></>
+            </ScannerLayout>
+        );
+    }
 
     return (
         <ScannerLayout
