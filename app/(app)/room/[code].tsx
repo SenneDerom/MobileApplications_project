@@ -83,10 +83,13 @@ export default function RoomScreen() {
 
     const step = state.status === "loaded" ? state.step : null;
 
+    // Without a loaded stop there is no visit to save, so scanning stays possible.
+    const actionState: RoomVisitState = step !== null ? visitState : {status: "incomplete"};
+
     function handleNext() {
-        if (visitState.status === "complete") {
+        if (actionState.status === "complete") {
             router.replace("/tour-completed" as never);
-        } else if (visitState.status !== "saving") {
+        } else if (actionState.status !== "saving") {
             router.replace("/scan");
         }
     }
@@ -94,7 +97,7 @@ export default function RoomScreen() {
     return (
         <DetailPageContainer
             header={<RoomHero onBack={goBack} scanned={step !== null} />}
-            action={<RoomVisitActions state={visitState} onNext={handleNext} onRetry={retryVisit} />}
+            action={<RoomVisitActions state={actionState} onNext={handleNext} onRetry={retryVisit} />}
             footer={<Footer activeTab="tour" />}
         >
             {state.status === "loading" && (
