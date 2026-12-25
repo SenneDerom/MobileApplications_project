@@ -1,7 +1,7 @@
 # Feature: Rondleiding voltooid
 
 - Feature ID: `001-tour-completion`
-- Status: Draft <!-- Draft or Approved. Only the user approves. -->
+- Status: Approved <!-- Draft or Approved. Only the user approves. -->
 
 ## Goal
 
@@ -25,7 +25,7 @@ Logged-in visitors can clearly see when they have completed the campus tour. The
 
 | Story | Title | Depends on | Status |
 | --- | --- | --- | --- |
-| Story_001 | Finish the tour after the last visit | None | ToDo |
+| Story_001 | Finish the tour after the last visit | None | Developed |
 | Story_002 | View the completed tour | Story_001 | ToDo |
 
 ### Story_001: Finish the tour after the last visit
