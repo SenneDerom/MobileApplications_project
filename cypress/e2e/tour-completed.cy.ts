@@ -147,6 +147,36 @@ describe('001-tour-completion Story_002', () => {
     cy.contains('Informatie over stop 1.').should('be.visible');
   });
 
+  it('Story_002 AC-007: updates the tour overview after the last stop is scanned', () => {
+    let visitedCount = 15;
+    cy.intercept('GET', '**/rest/v1/steps**', (request) => {
+      const rows = stepRows(visitedCount);
+      request.reply({
+        statusCode: 200,
+        body: request.url.includes('information')
+          ? { ...rows[15], information: 'Informatie over de laatste stop.' }
+          : rows,
+      });
+    });
+    cy.intercept('POST', '**/rest/v1/step_visits**', (request) => {
+      visitedCount = 16;
+      request.reply({ statusCode: 201, body: [] });
+    });
+
+    cy.visit('/tour');
+    cy.contains('15 van 16 stops bezocht').should('be.visible');
+    cy.get('[role="tab"][aria-label="Scan QR-code"]').click();
+    cy.contains('Code manueel invoeren').click();
+    cy.get('[aria-label="Code van de stop"]').type('stop-16');
+    cy.get('[aria-label="Open stop"]').click();
+    cy.contains('Rondleiding afronden').should('be.visible');
+    cy.get('[aria-label="Terug"]').click();
+
+    cy.location('pathname').should('eq', '/tour');
+    cy.contains('16 van 16 stops bezocht').should('be.visible');
+    cy.contains('Rondleiding is voltooid. Je kunt de bezochte stops opnieuw bekijken.').should('be.visible');
+  });
+
   it('Story_002 AC-007, AC-008: hides scanner controls until 16/16 progress is confirmed, then blocks scanning', () => {
     stubProgress(16, 500);
 
