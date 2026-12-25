@@ -1,0 +1,101 @@
+# Test Plan: Campus Connect
+
+The bundle of validation criteria for all features. Results are in
+`.adf/features/{feature-id}/test-results.md`.
+
+## 1. Validation criteria
+
+### 001-tour-completion: Rondleiding voltooid
+
+#### Story_001: Finish the tour after the last visit
+
+- Criterion: 001-tour-completion, Story_001 AC-001
+- Start: Logged in, on the room page for an already visited stop; 15 of 16 stops are confirmed visited.
+
+1. Wait until the opened stop and saved progress have loaded.
+2. Check the room information and the available action.
+3. Expected: The stop information remains visible and the action says “Scan volgende QR-code”; “Rondleiding afronden” is not available.
+
+Checked by: `tour-completion.cy.ts` (stubbed Supabase data, 15/16 visited)
+
+- Criterion: 001-tour-completion, Story_001 AC-002
+- Start: Logged in, on the room page for the last unvisited stop; its visit save succeeds and the database confirms 16/16 stops visited.
+
+1. Wait until the stop information is visible and progress saving has finished.
+2. Check the available action.
+3. Expected: The action says “Rondleiding afronden” and “Scan volgende QR-code” is not available.
+
+Checked by: `tour-completion.cy.ts` (stubbed Supabase data, 16/16 visited)
+
+- Criterion: 001-tour-completion, Story_001 AC-003
+- Start: Logged in, on a stop page where saving the visit initially returns an error.
+
+1. Check that the stop information remains readable after the failed save.
+2. Check the Dutch error and choose “Opnieuw proberen”.
+3. Expected: No completion action is available while the save fails; after retry succeeds and the database confirms all 16 visits, “Rondleiding afronden” becomes available.
+
+Checked by: `tour-completion.cy.ts` (stubbed Supabase responses)
+
+- Criterion: 001-tour-completion, Story_001 edge case — unavailable stop
+- Start: Logged in, on the room route for an unknown stop code or a stop whose data request fails.
+
+1. Check the not-found or load-error message.
+2. Choose “Scan volgende QR-code”.
+3. Expected: The app opens the QR-code screen and offers “Code manueel invoeren”.
+
+Checked by: `tour-completion.cy.ts` (stubbed Supabase responses)
+
+### Existing pages smoke checks
+
+- Start: Logged out for public pages; use a stubbed authenticated session for protected pages. Repeat at 375 x 667, 430 x 932, and 768 x 1024.
+
+1. Open `/`; expected: “Welkom op Campus Connect” and the “Registreren” and “Inloggen” actions are visible.
+2. Open `/login`; expected: “Inloggen”, the email and password fields, and the login action are visible.
+3. Open `/register`; expected: “Account maken”, the name, email and password fields, and the registration action are visible.
+4. Open `/explanation`; expected: “Hoe werkt het?”, all four tour instructions, and “Start de rondleiding” are visible.
+5. Open `/tour` with stubbed stop data; expected: “Rondleiding”, progress and the returned stop names are visible.
+6. Open `/scan`; expected: “Scan QR-code”, the QR-code scanning hint, and “Code manueel invoeren” are visible.
+7. Open `/room/{code}` with stubbed stop data; expected: the stop title, its information and a next/completion action are visible.
+
+Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
+
+## 2. Smoke test
+
+| Page | Information that must load |
+| --- | --- |
+| `/` | “Welkom op Campus Connect”; registration and login actions |
+| `/login` | Login title, email and password fields, login action |
+| `/register` | Account title, name/email/password fields, registration action |
+| `/explanation` | Four tour instructions and start-tour action |
+| `/tour` | Tour title, stubbed progress and stop names |
+| `/scan` | Scanner title, QR-code scanning hint and manual-code action |
+| `/room/{code}` | Stubbed stop title, information and next/completion action |
+
+Run the smoke checks at 375 x 667, 430 x 932, and 768 x 1024.
+
+## 3. Platform checks
+
+Critical path: log in, open a stop, confirm its visit is saved, and use the next-stop or completion action. Cypress does not verify camera behavior or native platforms.
+
+| Platform | Device and OS version | Type | Critical path | Checked on |
+| --- | --- | --- | --- | --- |
+| iOS phone | Not provided | Physical device | Open | |
+| iPad | Not provided | Physical device | Open | |
+| Android | Not provided | Physical device or emulator | Open | |
+
+Device availability is unknown; native verification remains an open risk.
+
+| Check on each platform | Result |
+| --- | --- |
+| Camera permission: allow, refuse, and refuse permanently | Open |
+| Scanning a real QR code and the torch | Open |
+| Offline, slow connection, and switching between Wi-Fi and mobile data | Open |
+| App to background and back, and full restart: still logged in and saved visit retained | Open |
+| Small phone, large phone, tablet and enlarged system text | Open |
+| Android: back button | Open |
+| iOS: swipe back | Open |
+| Room progress: interrupt the save, retry, then confirm the saved completion action | Open |
+
+## 4. User test
+
+Story_002 is not complete, so a user test for the finished-tour experience is not scheduled yet.
