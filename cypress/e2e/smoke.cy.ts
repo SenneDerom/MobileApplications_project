@@ -32,23 +32,17 @@ function installStubbedSession() {
   });
 }
 
-function stubSteps() {
-  const stops = [
-    {
-      id: 1,
-      qr_code: 'smoke-stop-1',
-      title: 'Smoke stop 1',
-      location: 'D 026',
-      step_visits: [{ step_id: 1 }],
-    },
-    {
-      id: 2,
-      qr_code: 'smoke-stop-2',
-      title: 'Smoke stop 2',
-      location: 'D 027',
-      step_visits: [],
-    },
-  ];
+function stubSteps(visitedCount = 1, total = 2) {
+  const stops = Array.from({ length: total }, (_, index) => {
+    const id = index + 1;
+    return {
+      id,
+      qr_code: `smoke-stop-${id}`,
+      title: `Smoke stop ${id}`,
+      location: `D ${id}`,
+      step_visits: id <= visitedCount ? [{ step_id: id }] : [],
+    };
+  });
 
   cy.intercept('GET', '**/rest/v1/steps**', (request) => {
     if (request.url.includes('information')) {
@@ -123,6 +117,12 @@ describe('Campus Connect smoke test', () => {
       cy.contains('Smoke stop 1').should('be.visible');
       cy.contains('Informatie over smoke stop 1.').should('be.visible');
       cy.contains('Scan volgende QR-code').should('be.visible');
+
+      stubSteps(16, 16);
+      cy.visit('/tour-completed');
+      cy.contains('Proficiat, rondleiding voltooid!').should('be.visible');
+      cy.contains('16/16 stops bezocht').should('be.visible');
+      cy.get('button, a, [role="tablist"]').should('not.exist');
     });
   });
 });

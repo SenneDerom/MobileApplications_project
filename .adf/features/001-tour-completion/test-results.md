@@ -13,12 +13,12 @@ Date: 2026-12-25
 | E2E smoke | 3 | 0 | 0 | 0 |
 | Platform | 0 | 0 | 0 | 8 open checks |
 
-- `npx tsc --noEmit`: only the known `@storybook/react` module-resolution errors in Storybook stories; no Story_001 app errors observed.
+- `npx tsc --noEmit`: reports only the documented `@storybook/react` resolution errors in Storybook stories; no Story_001 app errors observed.
 - `npx tsc --noEmit -p cypress/tsconfig.json --moduleResolution node`: passed.
-- `npx cypress run --spec "cypress/e2e/tour-completion.cy.ts" --config baseUrl=http://localhost:8082`: 5 passed in default Electron.
-- `npx cypress run --browser chrome --spec "cypress/e2e/smoke.cy.ts" --config baseUrl=http://localhost:8082`: 3 passed at 375 x 667, 430 x 932, and 768 x 1024.
-- `npm run cypress:run -- --config baseUrl=http://localhost:8082`: completed all three specs in default Electron. Overall: 10 passed, 3 failed; `login.cy.ts` had 2 passed and 3 failed, while smoke passed 3/3 and Story_001 passed 5/5.
-- Exploratory Chrome 159 multi-spec runs aborted between specs with `* is not a valid URL`. This did not affect the default Electron full-suite run.
+- `npx cypress run --spec "cypress/e2e/tour-completion.cy.ts"`: 5 passed in Electron.
+- `npm run cypress:run`: 19 passed across all four E2E specs, including smoke at 375 x 667, 430 x 932, and 768 x 1024.
+- `npx cypress run --component`: blocked because Cypress component testing is not configured; setup needs approval.
+- `git diff --check`: passed.
 
 ### Acceptance criteria
 
@@ -34,14 +34,58 @@ All stop counts and saves above were stubbed in Cypress; these checks do not pro
 
 ### Defects and existing failures
 
-- Existing login validation E2E failure: open `/login`, click “Inloggen” with empty fields. Expected “Vul je e-mailadres en wachtwoord in.”; actual: no error appears in Chrome E2E. Probable file: `app/login.tsx`. This test was present before Story_001.
-- Existing registration-link E2E failure in Electron: click “Nog geen account? Registreer”. Expected `/register`; actual: remains on `/login`. The same test passed in the earlier Chrome run, suggesting an Electron/React Native Web interaction issue. Probable test area: `cypress/e2e/login.cy.ts`.
-- Existing login E2E failure: the default Electron run cannot type because Cypress reports the email input as disabled; in the earlier Chrome run typing worked, but the hard-coded `test@example.com` / `password123` account returned HTTP 400. The project context already records this placeholder-account limitation. Probable file: `cypress/e2e/login.cy.ts`.
+- None. A pre-existing stop-load test stub was narrowed to fail only the stop-information request, allowing its scanner progress request to succeed; the complete suite now passes.
 
 ### Manual platform checks and remaining risks
 
 Open on physical iOS phone, iPad, and Android device/emulator: camera permission allow/refuse/permanent refusal; real QR scan and torch; offline/slow/network switch; background/return and full restart with saved progress; small/large/tablet screens and enlarged text; Android back and iOS swipe back; interrupt the visit save and retry. Device availability was not provided. Cypress checks were run in Chrome and Electron.
 
-The component suite is not configured. Per the component-test setup rule, setup/config changes and component tests are blocked pending approval. Story_002 is still `ToDo`, so its user test is not scheduled.
+The component suite is not configured. Per the component-test setup rule, setup/config changes and component tests are blocked pending approval.
 
 No Story_001 acceptance criterion failed. Story_001 is `Done`; platform checks and component setup remain open but are not acceptance criteria.
+
+## Story_002: View the completed tour
+
+Date: 2026-12-25
+
+### Commands and totals
+
+| Kind | Passed | Failed | Blocked | Manual |
+| --- | ---: | ---: | ---: | ---: |
+| Cypress component | 0 | 0 | 1 (component setup needs approval) | 0 |
+| E2E validation | 6 | 0 | 0 | 0 |
+| E2E smoke | 3 | 0 | 0 | 0 |
+| Platform/user checks | 0 | 0 | 0 | 2 open story-specific checks |
+
+- `npx tsc --noEmit`: reports only the documented `@storybook/react` module-resolution errors in Storybook stories; no Story_002 app errors observed.
+- `npx tsc --noEmit -p cypress/tsconfig.json --moduleResolution node`: passed.
+- `npx cypress run --spec "cypress/e2e/tour-completed.cy.ts"`: 6 passed in Electron.
+- `npm run cypress:run`: 19 passed across login, smoke, Story_002, and Story_001 E2E specs.
+- `npx cypress run --component`: blocked because `cypress.config.js` has no component configuration. Per setup instructions, no config changes were made without approval.
+- `git diff --check`: passed.
+
+### Acceptance criteria
+
+| Criterion | Test | Result |
+| --- | --- | --- |
+| AC-004: Completion page shows the ordered message and database-derived visited/total counts | `Story_002 AC-004, AC-005, AC-009` — stubbed 16/16 visits; checks red background, centered white check circle with red check, and ordered white title/count | Pass |
+| AC-005: Completion page has no buttons, links, or footer navigation | `Story_002 AC-004, AC-005, AC-009` — stubbed 16/16 visits | Pass |
+| AC-006: Unauthenticated visitors go to login; 15/16 visitors go to the tour overview | `Story_002 AC-006` — no session, then stubbed 15/16 visits | Pass |
+| AC-007: Completed visitors can reread stops and cannot scan | `Story_002 AC-007` and `Story_002 AC-007, AC-008` — stubbed 16/16 visits; existing stop opened and scan controls absent | Pass |
+| AC-008: Loading hides content/controls and progress errors offer retry | `Story_002 AC-007, AC-008` and `Story_002 AC-008` — delayed and failed/recovered stubbed progress requests | Pass |
+| AC-009: Screen reader announces heading, completion status, and counts in order | Browser checks confirm heading role, ordered DOM content, and dynamic `aria-label`; physical screen-reader check remains open | Manual |
+
+The 15/16 and 16/16 data, progress responses, and saved visit responses were stubbed. These tests do not prove the live Supabase project works.
+
+### Defects
+
+None.
+
+### Manual checks and remaining risks
+
+- Use a screen reader to verify the title, completion status, and count are announced in meaningful order.
+- On available iOS and Android devices, check completed-tour deep links, stop rereading, scan blocking, and layout. Device models/OS versions and availability were not provided.
+- Camera, native-platform, network interruption, background/restart, and screen-size checks remain open in the test plan.
+- Cypress component tests remain blocked pending approval to configure component testing.
+
+Story_002 remains `Developed` because AC-009 still needs manual screen-reader confirmation. All other acceptance criteria passed in browser tests using stubbed Supabase responses.

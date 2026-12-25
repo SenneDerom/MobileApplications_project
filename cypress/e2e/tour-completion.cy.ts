@@ -144,9 +144,15 @@ describe('001-tour-completion Story_001', () => {
   });
 
   it('Story_001 edge: opens the scanner when the stop cannot be loaded', () => {
-    cy.intercept('GET', '**/rest/v1/steps**', {
-      statusCode: 500,
-      body: { message: 'Stubbed step load failure' },
+    cy.intercept('GET', '**/rest/v1/steps**', (request) => {
+      if (request.url.includes('information')) {
+        request.reply({
+          statusCode: 500,
+          body: { message: 'Stubbed step load failure' },
+        });
+        return;
+      }
+      request.reply({ statusCode: 200, body: [] });
     });
 
     cy.visit('/room/stop-16');

@@ -45,6 +45,60 @@ Checked by: `tour-completion.cy.ts` (stubbed Supabase responses)
 
 Checked by: `tour-completion.cy.ts` (stubbed Supabase responses)
 
+### 001-tour-completion Story_002: View the completed tour
+
+- Criterion: 001-tour-completion, Story_002 AC-004
+- Start: Logged in, with all 16 of 16 stops confirmed visited.
+
+1. Open `/tour-completed`.
+2. Wait for saved progress to load.
+3. Expected: A centred red page shows a white circle with a red check mark, “Proficiat, rondleiding voltooid!”, and “16/16 stops bezocht” in that order.
+
+Checked by: `tour-completed.cy.ts` (stubbed Supabase data, 16/16 visited)
+
+- Criterion: 001-tour-completion, Story_002 AC-005
+- Start: Logged in, with all 16 stops visited, on `/tour-completed`.
+
+1. Inspect the available page controls.
+2. Expected: The page has no buttons, links, or footer navigation.
+
+Checked by: `tour-completed.cy.ts` (stubbed Supabase data, 16/16 visited)
+
+- Criterion: 001-tour-completion, Story_002 AC-006
+- Start: Either logged out, or logged in with 15 of 16 stops visited.
+
+1. Open `/tour-completed`.
+2. Expected: A logged-out visitor is redirected to `/login`; a visitor with 15/16 visits is redirected to `/tour`, sees the 15/16 progress, and never sees the completion message.
+
+Checked by: `tour-completed.cy.ts` (stubbed session and Supabase data, 15/16 visited)
+
+- Criterion: 001-tour-completion, Story_002 AC-007
+- Start: Logged in, with all 16 stops visited.
+
+1. Open `/tour` and select an existing stop.
+2. Open `/scan`.
+3. Expected: Existing stops can be reread; the scanner instead shows “Rondleiding is voltooid” and no scanning controls.
+
+Checked by: `tour-completed.cy.ts` (stubbed Supabase data, 16/16 visited)
+
+- Criterion: 001-tour-completion, Story_002 AC-008
+- Start: Logged in, opening the completion page or scanner with saved progress still loading; also check a progress-load failure.
+
+1. Delay the progress response and inspect the screen before it completes.
+2. Fail a progress request, then choose “Opnieuw proberen” on the tour overview.
+3. Expected: Neither completion content nor scan controls appear before progress is confirmed; after an error the completion page remains hidden, a Dutch error and retry action appear, and retry loads the stops.
+
+Checked by: `tour-completed.cy.ts` (stubbed delayed, failed, and recovered Supabase responses)
+
+- Criterion: 001-tour-completion, Story_002 AC-009
+- Start: Logged in, with all 16 stops visited, on `/tour-completed`.
+
+1. Inspect the completion title and visited-count announcement.
+2. Use a screen reader to read the page from top to bottom.
+3. Expected: The title is announced as a heading, then the completion status and dynamic counts are announced in meaningful order.
+
+Checked by: `tour-completed.cy.ts` for browser accessibility semantics; screen-reader check is manual
+
 ### Existing pages smoke checks
 
 - Start: Logged out for public pages; use a stubbed authenticated session for protected pages. Repeat at 375 x 667, 430 x 932, and 768 x 1024.
@@ -56,6 +110,7 @@ Checked by: `tour-completion.cy.ts` (stubbed Supabase responses)
 5. Open `/tour` with stubbed stop data; expected: “Rondleiding”, progress and the returned stop names are visible.
 6. Open `/scan`; expected: “Scan QR-code”, the QR-code scanning hint, and “Code manueel invoeren” are visible.
 7. Open `/room/{code}` with stubbed stop data; expected: the stop title, its information and a next/completion action are visible.
+8. Open `/tour-completed` with stubbed 16/16 visited stop data; expected: completion message and “16/16 stops bezocht” are visible without navigation controls.
 
 Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 
@@ -70,6 +125,7 @@ Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 | `/tour` | Tour title, stubbed progress and stop names |
 | `/scan` | Scanner title, QR-code scanning hint and manual-code action |
 | `/room/{code}` | Stubbed stop title, information and next/completion action |
+| `/tour-completed` | Completion message and stubbed 16/16 count, without navigation controls |
 
 Run the smoke checks at 375 x 667, 430 x 932, and 768 x 1024.
 
@@ -95,6 +151,8 @@ Device availability is unknown; native verification remains an open risk.
 | Android: back button | Open |
 | iOS: swipe back | Open |
 | Room progress: interrupt the save, retry, then confirm the saved completion action | Open |
+| Completed-tour deep link, stop rereading, and scan-block message | Open |
+| Completion screen reading order with a screen reader | Open |
 
 ## 4. User test
 
