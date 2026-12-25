@@ -84,10 +84,11 @@ Rules that already apply:
 | Types of the tests | `npx tsc --noEmit -p cypress/tsconfig.json --moduleResolution node` |
 | Web build | `npx expo export -p web` |
 | End-to-end tests | `npm run web` in one terminal, then `npm run cypress:run` in another |
+| Component tests, after the setup | `npx cypress run --component` |
 
 Known issues:
 
 - `npx tsc --noEmit` reports `Cannot find module '@storybook/react'` in every `*.stories.tsx` file. Ignore exactly that error. Every other error counts.
 - The test "logs in with valid credentials" in `cypress/e2e/login.cy.ts` uses a placeholder account and fails until a real test account is set up.
-- There are no unit tests.
+- Unit tests are Cypress component tests. They are not set up yet; the `test` agent does this once, with approval.
 - The camera cannot be tested in Cypress. Use the manual code input instead, and check the camera on a phone.
