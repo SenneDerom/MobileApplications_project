@@ -88,7 +88,7 @@ export default function RoomScreen() {
 
     function handleNext() {
         if (actionState.status === "complete") {
-            router.replace("/tour-completed" as never);
+            router.replace("/tour-completed");
         } else if (actionState.status !== "saving") {
             router.replace("/scan");
         }

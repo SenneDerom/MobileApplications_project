@@ -27,7 +27,7 @@ export default function TourCompletedScreen() {
             })
             .catch((error: unknown) => {
                 console.error(error);
-                if (!cancelled) router.replace("/tour?progressError=1" as never);
+                if (!cancelled) router.replace("/tour?progressError=1");
             });
 
         return () => {

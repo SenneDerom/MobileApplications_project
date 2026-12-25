@@ -46,7 +46,7 @@ export default function ScanScreen() {
             })
             .catch((err: unknown) => {
                 console.error(err);
-                if (!cancelled) router.replace("/tour?progressError=1" as never);
+                if (!cancelled) router.replace("/tour?progressError=1");
             });
 
         return () => {
