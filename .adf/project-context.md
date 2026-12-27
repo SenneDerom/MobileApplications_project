@@ -21,6 +21,7 @@ Every agent reads this file first. Update it when the scope, stack or convention
 | `/tour` | `app/(app)/tour.tsx` | Yes | All stops and the progress of the visitor |
 | `/scan` | `app/(app)/scan.tsx` | Yes | Scan a QR code, or type the code by hand |
 | `/room/[code]` | `app/(app)/room/[code].tsx` | Yes | Information about one stop. Opening it marks the stop as visited |
+| `/account` | `app/(app)/account.tsx` | Yes | Delete the account and its progress. Opened from the name on `/tour` |
 | `/tour-completed` | `app/(app)/tour-completed.tsx` | Yes | End of the tour, only when all stops are visited |
 
 `app/(app)/details/[id].tsx` and `src/services/itemService.ts` are leftovers of the starter project.
@@ -57,6 +58,7 @@ Rules that already apply:
 
 - `steps`: `id`, `code`, `title`, `location`, `information`. `code` is the text in the QR code.
 - `step_visits`: `user_id`, `step_id`. Row-level security limits each user to their own visits.
+- `delete_own_account()`: database function that deletes the logged-in user. Their visits are deleted with it (cascade).
 - The schema is managed in Supabase. This repository has no migrations.
 
 ## Conventions

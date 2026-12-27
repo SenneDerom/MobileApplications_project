@@ -70,6 +70,7 @@ Screens:
 | `/tour` | `app/(app)/tour.tsx` | All stops and the progress of the visitor (login needed) |
 | `/scan` | `app/(app)/scan.tsx` | Scan a QR code or type the code by hand (login needed) |
 | `/room/[code]` | `app/(app)/room/[code].tsx` | Information about one stop (login needed) |
+| `/account` | `app/(app)/account.tsx` | Delete your account and progress (login needed) |
 | `/tour-completed` | `app/(app)/tour-completed.tsx` | End of the tour, when all stops are visited (login needed) |
 
 📄 **App idea:** see [IDEA.md](IDEA.md) for the target audience, roadmap and competitors.
@@ -184,6 +185,7 @@ public/               # Static web assets (icons, manifest, service worker)
 - [x] Room pages
 - [x] Progress per visitor and tour completion page
 - [x] Reopening visited stops
+- [x] Account deletion
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
