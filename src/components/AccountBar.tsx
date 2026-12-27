@@ -4,15 +4,25 @@ import {COLORS} from "@/constants/colors";
 
 type AccountBarProps = {
     name: string;
+    onOpenAccount: () => void;
     onLogout: () => void;
 }
 
-// Shows who is logged in, with a logout button.
-export function AccountBar({name, onLogout}: AccountBarProps) {
+// Shows who is logged in. The name opens the account page; next to it is a logout button.
+export function AccountBar({name, onOpenAccount, onLogout}: AccountBarProps) {
     return (
         <View style={styles.bar}>
-            <Icon name="person-circle-outline" size={22} color={COLORS.onPrimary} />
-            <Text style={styles.name} numberOfLines={1}>{name}</Text>
+            <Pressable
+                onPress={onOpenAccount}
+                style={styles.account}
+                accessibilityRole="button"
+                accessibilityLabel={`Account van ${name}`}
+                testID="account-button"
+            >
+                <Icon name="person-circle-outline" size={22} color={COLORS.onPrimary} />
+                <Text style={styles.name} numberOfLines={1}>{name}</Text>
+                <Icon name="chevron-forward" size={18} color={COLORS.onPrimary} />
+            </Pressable>
             <Pressable onPress={onLogout} style={styles.logout} accessibilityRole="button" accessibilityLabel="Uitloggen" testID="logout-button">
                 <Text style={styles.logoutLabel}>Uitloggen</Text>
             </Pressable>
@@ -24,11 +34,18 @@ const styles = StyleSheet.create({
     bar: {
         flexDirection: "row",
         alignItems: "center",
-        gap: 8,
+        gap: 16,
         paddingTop: 12,
     },
-    name: {
+    account: {
         flex: 1,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8,
+        minHeight: 48,
+    },
+    name: {
+        flexShrink: 1,
         color: COLORS.onPrimary,
         fontSize: 15,
         fontFamily: "WorkSans_600SemiBold",

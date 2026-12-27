@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import {
+  deleteAccount as deleteAccountService,
   getCurrentUser,
   login as loginService,
   logout as logoutService,
@@ -18,6 +19,7 @@ interface AuthState {
   register: (name: string, email: string, password: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 let initializeStarted = false;
@@ -66,6 +68,11 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   logout: async () => {
     await logoutService();
+    set({ user: null, isAuthenticated: false });
+  },
+
+  deleteAccount: async () => {
+    await deleteAccountService();
     set({ user: null, isAuthenticated: false });
   },
 }));

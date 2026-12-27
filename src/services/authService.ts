@@ -75,6 +75,17 @@ export async function getCurrentUser(): Promise<User | null> {
   return data.session !== null ? toUser(data.session.user) : null;
 }
 
+// Deletes the account and its tour progress on the server, then removes the session on this device.
+export async function deleteAccount(): Promise<void> {
+  const { error } = await supabase.rpc('delete_own_account');
+  if (error) {
+    console.error(error);
+    throw new Error(GENERIC_ERROR);
+  }
+  // The user no longer exists on the server, so only the local session is left to remove.
+  await supabase.auth.signOut({ scope: 'local' });
+}
+
 // Calls the listener on every login, logout and token refresh.
 export function onAuthChange(listener: (user: User | null) => void): () => void {
   const { data } = supabase.auth.onAuthStateChange((_event, session) => {

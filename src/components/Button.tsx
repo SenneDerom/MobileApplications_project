@@ -2,7 +2,8 @@ import {ActivityIndicator, Pressable, Text, StyleSheet} from "react-native";
 import {COLORS} from "@/constants/colors";
 
 // light: white button. primary: red button. outline: red button with a white border. soft: pale red button.
-type ButtonVariant = "light" | "primary" | "outline" | "soft";
+// neutral, danger and dangerOutline are for use on a white card.
+type ButtonVariant = "light" | "primary" | "outline" | "soft" | "neutral" | "danger" | "dangerOutline";
 
 type ButtonProps = {
     label: string;
@@ -18,6 +19,9 @@ const LABEL_COLORS: Record<ButtonVariant, string> = {
     primary: COLORS.onPrimary,
     outline: COLORS.onPrimary,
     soft: COLORS.primary,
+    neutral: COLORS.onCard,
+    danger: COLORS.onPrimary,
+    dangerOutline: COLORS.error,
 };
 
 export function Button({
@@ -74,6 +78,19 @@ const styles = StyleSheet.create({
     },
     soft: {
         backgroundColor: COLORS.primarySoft,
+    },
+    neutral: {
+        backgroundColor: COLORS.card,
+        borderWidth: 1,
+        borderColor: COLORS.badgeBorder,
+    },
+    danger: {
+        backgroundColor: COLORS.error,
+    },
+    dangerOutline: {
+        backgroundColor: COLORS.card,
+        borderWidth: 1,
+        borderColor: COLORS.error,
     },
     inactive: {
         opacity: 0.6,
