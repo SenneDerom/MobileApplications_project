@@ -26,7 +26,7 @@ Logged-in visitors can reopen any stop whose visit has been saved for them, dire
 
 | Story | Title | Depends on | Status |
 | --- | --- | --- | --- |
-| Story_001 | Reopen a visited stop during the tour | 001-tour-completion | ToDo |
+| Story_001 | Reopen a visited stop during the tour | 001-tour-completion | Developed |
 
 ### Story_001: Reopen a visited stop during the tour
 
