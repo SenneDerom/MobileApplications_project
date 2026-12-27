@@ -1,13 +1,10 @@
 import {useCallback, useState} from "react";
-import {ActivityIndicator, StyleSheet, Text, View} from "react-native";
 import {router, useFocusEffect, useLocalSearchParams} from "expo-router";
 import {AccountBar} from "@/components/AccountBar";
-import {Button} from "@/components/Button";
 import {Footer} from "@/components/Footer";
 import {PageContainer} from "@/components/PageContainer";
-import {PageHeader} from "@/components/PageHeader";
 import {TourOverview} from "@/components/TourOverview";
-import {COLORS} from "@/constants/colors";
+import {TourStatus} from "@/components/TourStatus";
 import {getSteps} from "@/services/stepService";
 import {useAuthStore} from "@/state/useAuthStore";
 import type {Step} from "@/types/Step";
@@ -75,31 +72,8 @@ export default function TourScreen() {
                     onOpenStop={(qrCode) => router.push({pathname: "/room/[code]", params: {code: qrCode}})}
                 />
             ) : (
-                <View style={styles.status}>
-                    <PageHeader title={TITLE} intro={INTRO} />
-                    {error !== null ? (
-                        <>
-                            <Text style={styles.error} accessibilityRole="alert">{error}</Text>
-                            <Button label="Opnieuw proberen" onPress={retryProgress} testID="tour-progress-retry" />
-                        </>
-                    ) : (
-                        <ActivityIndicator size="large" color={COLORS.onPrimary} accessibilityLabel="Rondleiding laden" />
-                    )}
-                </View>
+                <TourStatus title={TITLE} intro={INTRO} error={error} onRetry={retryProgress} />
             )}
         </PageContainer>
     );
 }
-
-const styles = StyleSheet.create({
-    status: {
-        gap: 24,
-        paddingTop: 40,
-    },
-    error: {
-        color: COLORS.onPrimary,
-        fontSize: 15,
-        fontFamily: "WorkSans_600SemiBold",
-        lineHeight: 22,
-    },
-});

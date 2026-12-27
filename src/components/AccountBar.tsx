@@ -13,7 +13,7 @@ export function AccountBar({name, onLogout}: AccountBarProps) {
         <View style={styles.bar}>
             <Icon name="person-circle-outline" size={22} color={COLORS.onPrimary} />
             <Text style={styles.name} numberOfLines={1}>{name}</Text>
-            <Pressable onPress={onLogout} style={styles.logout} accessibilityRole="button" testID="logout-button">
+            <Pressable onPress={onLogout} style={styles.logout} accessibilityRole="button" accessibilityLabel="Uitloggen" testID="logout-button">
                 <Text style={styles.logoutLabel}>Uitloggen</Text>
             </Pressable>
         </View>
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
         fontFamily: "WorkSans_600SemiBold",
     },
     logout: {
-        minHeight: 44,
+        minHeight: 48,
         justifyContent: "center",
     },
     logoutLabel: {

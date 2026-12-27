@@ -1,13 +1,12 @@
 import {useEffect, useState} from "react";
-import {ActivityIndicator} from "react-native";
 import {router, useLocalSearchParams} from "expo-router";
 import {DetailPageContainer} from "@/components/DetailPageContainer";
 import {Footer} from "@/components/Footer";
+import {LoadingIndicator} from "@/components/LoadingIndicator";
 import {RoomDetails} from "@/components/RoomDetails";
 import {RoomHero} from "@/components/RoomHero";
 import {RoomVisitActions, type RoomVisitState} from "@/components/RoomVisitActions";
 import {StatusMessage} from "@/components/StatusMessage";
-import {COLORS} from "@/constants/colors";
 import {getStepByCode, getSteps, markStepVisited} from "@/services/stepService";
 import type {StepInfo} from "@/types/Step";
 
@@ -101,7 +100,7 @@ export default function RoomScreen() {
             footer={<Footer activeTab="tour" />}
         >
             {state.status === "loading" && (
-                <ActivityIndicator size="large" color={COLORS.primary} accessibilityLabel="Stop laden" />
+                <LoadingIndicator label="Stop laden" onLightBackground />
             )}
             {state.status === "notFound" && (
                 <StatusMessage message="Deze stop bestaat niet. Scan de QR-code opnieuw." />

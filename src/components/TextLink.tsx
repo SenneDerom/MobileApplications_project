@@ -10,7 +10,7 @@ type TextLinkProps = {
 // Underlined link on the red background.
 export function TextLink({label, onPress, testID}: TextLinkProps) {
     return (
-        <Pressable onPress={onPress} style={styles.link} accessibilityRole="link" testID={testID}>
+        <Pressable onPress={onPress} style={styles.link} accessibilityRole="link" accessibilityLabel={label} testID={testID}>
             <Text style={styles.label}>{label}</Text>
         </Pressable>
     );
@@ -18,7 +18,7 @@ export function TextLink({label, onPress, testID}: TextLinkProps) {
 
 const styles = StyleSheet.create({
     link: {
-        minHeight: 44,
+        minHeight: 48,
         justifyContent: "center",
         alignItems: "center",
     },

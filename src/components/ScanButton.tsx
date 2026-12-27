@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         marginHorizontal: 8,
-        shadowColor: "#000000",
+        shadowColor: COLORS.shadow,
         shadowOpacity: 0.15,
         shadowRadius: 8,
         shadowOffset: {width: 0, height: 2},

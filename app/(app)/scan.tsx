@@ -1,9 +1,10 @@
 import {useEffect, useRef, useState} from "react";
-import {ActivityIndicator, Linking, Platform} from "react-native";
+import {Linking, Platform} from "react-native";
 import {router} from "expo-router";
 import {useCameraPermissions} from "expo-camera";
 import {Button} from "@/components/Button";
 import {CameraPermissionPrompt} from "@/components/CameraPermissionPrompt";
+import {LoadingIndicator} from "@/components/LoadingIndicator";
 import {LoadingScreen} from "@/components/LoadingScreen";
 import {ManualCodeInput} from "@/components/ManualCodeInput";
 import {ScanFrame} from "@/components/ScanFrame";
@@ -12,7 +13,6 @@ import {ScanSheet} from "@/components/ScanSheet";
 import {ScannerCamera} from "@/components/ScannerCamera";
 import {ScannerLayout} from "@/components/ScannerLayout";
 import {ScannerTopBar} from "@/components/ScannerTopBar";
-import {COLORS} from "@/constants/colors";
 import {getStepByCode, getSteps} from "@/services/stepService";
 
 const UNKNOWN_CODE = "Deze QR-code hoort niet bij de rondleiding. Zoek een rood bord met een QR-code.";
@@ -160,8 +160,7 @@ export default function ScanScreen() {
                     ) : (
                         <Button
                             label="Code manueel invoeren"
-                            backgroundColor={COLORS.primarySoft}
-                            textColor={COLORS.primary}
+                            variant="soft"
                             onPress={() => setManualOpen(true)}
                         />
                     )}
@@ -169,7 +168,7 @@ export default function ScanScreen() {
             }
         >
             {permission === null ? (
-                <ActivityIndicator size="large" color={COLORS.onPrimary} accessibilityLabel="Camera laden" />
+                <LoadingIndicator label="Camera laden" />
             ) : granted ? (
                 <>
                     <ScanFrame />

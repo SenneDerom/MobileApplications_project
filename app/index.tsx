@@ -5,7 +5,6 @@ import {IntroText} from "@/components/IntroText";
 import {LoadingScreen} from "@/components/LoadingScreen";
 import {LogoHeader} from "@/components/LogoHeader";
 import {PageContainer} from "@/components/PageContainer";
-import {COLORS} from "@/constants/colors";
 import {useAuthStore} from "@/state/useAuthStore";
 
 export default function LandingScreen() {
@@ -32,9 +31,7 @@ export default function LandingScreen() {
                 <Button
                     label="Inloggen"
                     onPress={() => router.push("/login")}
-                    textColor={COLORS.onPrimary}
-                    backgroundColor={COLORS.primary}
-                    borderColor={COLORS.onPrimary}
+                    variant="outline"
                     testID="landing-login-button"
                 />
             </ButtonGroup>

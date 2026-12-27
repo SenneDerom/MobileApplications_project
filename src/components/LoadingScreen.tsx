@@ -1,12 +1,12 @@
-import {ActivityIndicator, StyleSheet, View} from "react-native";
+import {StyleSheet, View} from "react-native";
+import {LoadingIndicator} from "@/components/LoadingIndicator";
 import {PageContainer} from "@/components/PageContainer";
-import {COLORS} from "@/constants/colors";
 
 export function LoadingScreen() {
     return (
         <PageContainer>
             <View style={styles.center}>
-                <ActivityIndicator size="large" color={COLORS.onPrimary} accessibilityLabel="Laden" />
+                <LoadingIndicator label="Laden" />
             </View>
         </PageContainer>
     );

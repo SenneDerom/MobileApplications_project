@@ -1,47 +1,50 @@
 import {ActivityIndicator, Pressable, Text, StyleSheet} from "react-native";
+import {COLORS} from "@/constants/colors";
+
+// light: white button. primary: red button. outline: red button with a white border. soft: pale red button.
+type ButtonVariant = "light" | "primary" | "outline" | "soft";
 
 type ButtonProps = {
     label: string;
-    backgroundColor?: string;
-    textColor?: string;
-    borderColor?: string;
+    variant?: ButtonVariant;
     onPress?: () => void;
     disabled?: boolean;
     isLoading?: boolean;
     testID?: string;
 }
 
+const LABEL_COLORS: Record<ButtonVariant, string> = {
+    light: COLORS.primary,
+    primary: COLORS.onPrimary,
+    outline: COLORS.onPrimary,
+    soft: COLORS.primary,
+};
+
 export function Button({
     label,
-    backgroundColor = "#FFFFFF",
-    textColor = "#E30147",
-    borderColor,
+    variant = "light",
     onPress,
     disabled = false,
     isLoading = false,
     testID,
 }: ButtonProps) {
     const inactive = disabled || isLoading;
+    const labelColor = LABEL_COLORS[variant];
 
     return (
         <Pressable
             onPress={onPress}
             disabled={inactive}
-            style={[
-                styles.button,
-                {backgroundColor},
-                borderColor !== undefined && {borderWidth: 1, borderColor},
-                inactive && styles.inactive,
-            ]}
+            style={[styles.button, styles[variant], inactive && styles.inactive]}
             accessibilityRole="button"
             accessibilityLabel={label}
             accessibilityState={{disabled: inactive, busy: isLoading}}
             testID={testID}
         >
             {isLoading ? (
-                <ActivityIndicator color={textColor} />
+                <ActivityIndicator color={labelColor} />
             ) : (
-                <Text style={[styles.label, {color: textColor}]}>
+                <Text style={[styles.label, {color: labelColor}]}>
                     {label}
                 </Text>
             )}
@@ -57,6 +60,20 @@ const styles = StyleSheet.create({
         borderRadius: 14,
         justifyContent: "center",
         alignItems: "center",
+    },
+    light: {
+        backgroundColor: COLORS.card,
+    },
+    primary: {
+        backgroundColor: COLORS.primary,
+    },
+    outline: {
+        backgroundColor: COLORS.primary,
+        borderWidth: 1,
+        borderColor: COLORS.onPrimary,
+    },
+    soft: {
+        backgroundColor: COLORS.primarySoft,
     },
     inactive: {
         opacity: 0.6,

@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: COLORS.card,
         backgroundColor: COLORS.card,
-        shadowColor: "#000000",
+        shadowColor: COLORS.shadow,
         shadowOpacity: 0.12,
         shadowRadius: 8,
         shadowOffset: {width: 0, height: 2},

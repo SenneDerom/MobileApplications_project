@@ -5,7 +5,6 @@ import {Button} from "@/components/Button";
 import {FormError} from "@/components/FormError";
 import {TextField} from "@/components/TextField";
 import {TextLink} from "@/components/TextLink";
-import {COLORS} from "@/constants/colors";
 import {authErrorMessage} from "@/services/authService";
 import {useAuthStore} from "@/state/useAuthStore";
 
@@ -66,8 +65,7 @@ export default function LoginScreen() {
                 label="Inloggen"
                 onPress={() => void handleLogin()}
                 isLoading={isLoading}
-                backgroundColor={COLORS.primary}
-                textColor={COLORS.onPrimary}
+                variant="primary"
                 testID="login-button"
             />
         </AuthLayout>

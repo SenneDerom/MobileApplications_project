@@ -15,8 +15,7 @@ export function CameraPermissionPrompt({canAskAgain, onPress}: CameraPermissionP
             </Text>
             <Button
                 label={canAskAgain ? "Geef toegang tot camera" : "Open instellingen"}
-                backgroundColor={COLORS.primary}
-                textColor={COLORS.onPrimary}
+                variant="primary"
                 onPress={onPress}
             />
         </View>
