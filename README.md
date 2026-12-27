@@ -63,8 +63,14 @@ Screens:
 
 | Route | File | Description |
 |-------|------|-------------|
-| `/` | `app/index.tsx` | Landing page with intro and buttons to start the tour or open the explanation |
-| `/explanation` | `app/explanation.tsx` | Klik op de "Bekijk de uitleg" knop op de landingspagina om dit scherm te berkeiken<br/>Hoe werkt het?" – step-by-step explanation of the tour, with footer navigation |
+| `/` | `app/index.tsx` | Landing page with intro and buttons to register or log in |
+| `/login` | `app/login.tsx` | Log in with email and password |
+| `/register` | `app/register.tsx` | Create an account with full name, email and password |
+| `/explanation` | `app/explanation.tsx` | "Hoe werkt het?": step-by-step explanation of the tour |
+| `/tour` | `app/(app)/tour.tsx` | All stops and the progress of the visitor (login needed) |
+| `/scan` | `app/(app)/scan.tsx` | Scan a QR code or type the code by hand (login needed) |
+| `/room/[code]` | `app/(app)/room/[code].tsx` | Information about one stop (login needed) |
+| `/tour-completed` | `app/(app)/tour-completed.tsx` | End of the tour, when all stops are visited (login needed) |
 
 📄 **App idea:** see [IDEA.md](IDEA.md) for the target audience, roadmap and competitors.
 
@@ -80,6 +86,7 @@ Screens:
 * [![TypeScript][TypeScript-badge]][TypeScript-url]
 * [![Expo Router][ExpoRouter-badge]][ExpoRouter-url]
 * [![Zustand][Zustand-badge]][Zustand-url]
+* [Supabase](https://supabase.com/)
 * [![Storybook][Storybook-badge]][Storybook-url]
 * [![Cypress][Cypress-badge]][Cypress-url]
 
@@ -105,6 +112,11 @@ Screens:
 2. Install the npm packages
    ```sh
    npm install
+   ```
+3. Create a `.env` file in the project root with the values of your Supabase project
+   ```sh
+   EXPO_PUBLIC_SUPABASE_URL=your-project-url
+   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
    ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -144,12 +156,13 @@ The app is available at https://sennederom.github.io/MobileApplications_project/
 
 ```
 app/                  # Screens & routing (expo-router, file-based)
-  (app)/              # Route group for screens that will require login
+  (app)/              # Screens that require login
 src/
   components/         # App components (Button, Footer, StepList, ...)
     primitives/       # Reusable UI primitives + Storybook stories
   constants/          # Colors and other constants
-  services/           # Data / auth services (Supabase, to be implemented)
+  lib/                # Supabase client and secure storage
+  services/           # All Supabase calls (login, stops and visits)
   state/              # Zustand stores
   types/              # TypeScript types
 cypress/              # End-to-end tests
@@ -165,9 +178,12 @@ public/               # Static web assets (icons, manifest, service worker)
 
 - [x] Landing page
 - [x] Explanation page with footer navigation
-- [ ] QR code scanning ("Start de rondleiding")
-- [ ] Programme detail pages
-- [ ] Supabase setup
+- [x] Supabase setup
+- [x] Login and registration
+- [x] QR code scanning
+- [x] Room pages
+- [x] Progress per visitor and tour completion page
+- [x] Reopening visited stops
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

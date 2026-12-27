@@ -21,6 +21,7 @@ Every agent reads this file first. Update it when the scope, stack or convention
 | `/tour` | `app/(app)/tour.tsx` | Yes | All stops and the progress of the visitor |
 | `/scan` | `app/(app)/scan.tsx` | Yes | Scan a QR code, or type the code by hand |
 | `/room/[code]` | `app/(app)/room/[code].tsx` | Yes | Information about one stop. Opening it marks the stop as visited |
+| `/tour-completed` | `app/(app)/tour-completed.tsx` | Yes | End of the tour, only when all stops are visited |
 
 `app/(app)/details/[id].tsx` and `src/services/itemService.ts` are leftovers of the starter project.
 
@@ -60,9 +61,9 @@ Rules that already apply:
 
 ## Conventions
 
-- Styles go only in components, never in files under `app/`. `tour.tsx` and `room/[code].tsx` still break this rule; do not copy that.
+- Styles go only in components, never in files under `app/`. Screens do not pass colours either: use a prop such as `variant` on `Button`.
 - Reuse an existing component before making a new one.
-- Take colours from `COLORS`. Use the Work Sans fonts.
+- Take colours from `COLORS`. Use the Work Sans fonts, which `app/_layout.tsx` loads. Load a new weight there first.
 - Text that visitors see is in Dutch, in the "je" form. Code, comments and documentation are in English.
 - Import with the `@/` alias for `src/`.
 - Handle loading, empty and error states. Show the visitor a clear Dutch message and never the raw error.

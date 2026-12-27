@@ -17,10 +17,10 @@ continue later that day.
 - [x] Landing page with intro and buttons to start the tour or read the explanation
 - [x] Explanation page ("Hoe werkt het?") with footer navigation
 - [x] Supabase database setup: have a running Supabase instance
-- [ ] Supabase setup: store the programmes and QR locations in a database
-- [ ] QR code scanning with the phone camera ("Start de rondleiding")
-- [ ] Programme pages: the information shown after scanning a QR code
-- [ ] Progress tracking: show which QR codes have already been scanned, so the tour can be
+- [x] Supabase setup: store the rooms and their QR codes in a database
+- [x] QR code scanning with the phone camera ("Start de rondleiding")
+- [x] Room pages: the information shown after scanning a QR code
+- [x] Progress tracking: show which QR codes have already been scanned, so the tour can be
       paused and continued later
 - [x] Style guide: document the colours, typography (Work Sans), spacing and how buttons,
       cards, icons and the footer look and behave (default, pressed, disabled), so every new
