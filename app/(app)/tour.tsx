@@ -63,7 +63,13 @@ export default function TourScreen() {
 
     return (
         <PageContainer footer={<Footer activeTab="tour" />}>
-            {user !== null && <AccountBar name={user.name || user.email} onLogout={() => void handleLogout()} />}
+            {user !== null && (
+                <AccountBar
+                    name={user.name || user.email}
+                    onOpenAccount={() => router.push("/account")}
+                    onLogout={() => void handleLogout()}
+                />
+            )}
             {stops !== null ? (
                 <TourOverview
                     title={TITLE}
