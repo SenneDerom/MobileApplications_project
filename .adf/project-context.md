@@ -89,6 +89,7 @@ Rules that already apply:
 Known issues:
 
 - `npx tsc --noEmit` reports `Cannot find module '@storybook/react'` in every `*.stories.tsx` file. Ignore exactly that error. Every other error counts.
-- The test "logs in with valid credentials" in `cypress/e2e/login.cy.ts` uses a placeholder account and fails until a real test account is set up.
+- The login in `cypress/e2e/login.cy.ts` is stubbed. It does not prove that login works with the real Supabase project.
+- The web pages are visible before React makes them interactive. In a Cypress test, wait for that before the first click or typing after `cy.visit`. See `waitUntilInteractive` in `cypress/e2e/login.cy.ts`.
 - Unit tests are Cypress component tests. They are not set up yet; the `test` agent does this once, with approval.
 - The camera cannot be tested in Cypress. Use the manual code input instead, and check the camera on a phone.

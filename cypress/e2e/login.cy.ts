@@ -1,6 +1,31 @@
+const stubSession = {
+  access_token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0LXVzZXIiLCJleHAiOjQxMDI0NDQ4MDB9.signature',
+  token_type: 'bearer',
+  expires_in: 3600,
+  expires_at: 4102444800,
+  refresh_token: 'stubbed-refresh-token',
+  user: {
+    id: '00000000-0000-4000-8000-000000000001',
+    aud: 'authenticated',
+    role: 'authenticated',
+    email: 'visitor@example.test',
+    user_metadata: { full_name: 'Testbezoeker' },
+  },
+};
+
+// The static HTML is visible before React attaches its event handlers. A click before that
+// moment does nothing, so wait until React has marked the element as its own.
+function waitUntilInteractive(testId: string) {
+  cy.get(`[data-testid="${testId}"]`).should(($element) => {
+    const isInteractive = Object.keys($element[0]).some((key) => key.startsWith('__react'));
+    expect(isInteractive, `${testId} is interactive`).to.equal(true);
+  });
+}
+
 describe('Login screen', () => {
   beforeEach(() => {
     cy.visit('/login');
+    waitUntilInteractive('login-button');
   });
 
   it('renders the login form', () => {
@@ -21,14 +46,17 @@ describe('Login screen', () => {
   });
 
   it('logs in with valid credentials and opens the explanation', () => {
-    // Replace with a test account from your Supabase project before running this test
-    const testEmail = 'test@example.com';
-    const testPassword = 'password123';
+    // The Supabase response is stubbed, so this test needs no real account.
+    cy.intercept('POST', '**/auth/v1/token**', { statusCode: 200, body: stubSession }).as('login');
 
-    cy.get('[data-testid="email-input"]').type(testEmail);
-    cy.get('[data-testid="password-input"]').type(testPassword);
+    cy.get('[data-testid="email-input"]').type('visitor@example.test');
+    cy.get('[data-testid="password-input"]').type('password123');
     cy.get('[data-testid="login-button"]').click();
 
+    cy.wait('@login').its('request.body').should('include', {
+      email: 'visitor@example.test',
+      password: 'password123',
+    });
     cy.url().should('include', '/explanation');
   });
 });
