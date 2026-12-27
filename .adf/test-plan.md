@@ -5,6 +5,67 @@ The bundle of validation criteria for all features. Results are in
 
 ## 1. Validation criteria
 
+### 002-reopen-visited-stops: Bezochte stops opnieuw bekijken
+
+#### Story_001: Reopen a visited stop during the tour
+
+- Criterion: 002-reopen-visited-stops, Story_001 AC-001
+- Start: Logged in, on the tour overview with 3 of 16 stops visited.
+1. Open the overview and wait until 3 of 16 visits and the stop cards are visible.
+2. Press a visited stop.
+3. Expected: The existing room page opens, regardless of the progress of the other stops.
+
+Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data, 3/16 visited)
+
+- Criterion: 002-reopen-visited-stops, Story_001 AC-002
+- Start: Logged in, on the tour overview with a saved visit for one stop.
+1. Inspect that stop card's visible arrow and accessibility properties.
+2. Expected: A right-pointing arrow is visible and assistive technology announces it as a button with the stop number, title, location when present, and "bezocht".
+
+Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data)
+
+- Criterion: 002-reopen-visited-stops, Story_001 AC-003
+- Start: Logged in, on the tour overview with an unvisited stop.
+1. Inspect the card and press it.
+2. Expected: It has no right-pointing arrow and no button role or button label, the overview stays open, and no visit is saved.
+
+Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data)
+
+- Criterion: 002-reopen-visited-stops, Story_001 AC-004
+- Start: Logged in, with 3 of 16 stops visited, after reopening a visited stop.
+1. Return with the room back button.
+2. Expected: The overview still shows 3/16 stops visited and reopening the stop does not remove the "Scan volgende QR-code" action.
+
+Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data)
+
+- Criterion: 002-reopen-visited-stops, Story_001 AC-005
+- Start: Logged in, with a stop not yet visited.
+1. Scan that stop and return to the tour overview.
+2. Expected: The newly saved visit makes that stop openable and an arrow appears on its card.
+
+Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data and saved visit)
+
+- Criterion: 002-reopen-visited-stops, Story_001 AC-006
+- Start: Logged in, with no stops visited.
+1. Inspect and press the stop cards.
+2. Expected: No stop can be opened and no right-pointing arrow is shown.
+
+Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data, 0/16 visited)
+
+- Criterion: 002-reopen-visited-stops, Story_001 AC-007
+- Start: Logged in, with all 16 stops visited.
+1. Open the tour overview and inspect every stop.
+2. Expected: Every stop remains openable and has a right-pointing arrow.
+
+Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data, 16/16 visited)
+
+- Criterion: 002-reopen-visited-stops, Story_001 AC-008
+- Start: Logged in, opening the tour overview while progress is loading or after a load failure.
+1. Delay or fail the progress request.
+2. Expected: No stop-opening action is available while loading or after failure; after failure the existing Dutch retryable error remains.
+
+Checked by: `reopen-visited-stops.cy.ts` (stubbed delayed, failed, and recovered Supabase responses)
+
 ### 001-tour-completion: Rondleiding voltooid
 
 #### Story_001: Finish the tour after the last visit

@@ -25,7 +25,7 @@ export function TourOverview({title, intro, stops, remainingMinutes, onOpenStop}
                         key={stop.id}
                         number={index + 1}
                         stop={stop}
-                        onPress={onOpenStop !== undefined ? () => onOpenStop(stop.qr_code) : undefined}
+                        onPress={stop.visited && onOpenStop !== undefined ? () => onOpenStop(stop.qr_code) : undefined}
                     />
                 ))}
             </View>

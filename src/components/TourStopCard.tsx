@@ -1,4 +1,5 @@
 import {Pressable, View, Text, StyleSheet} from "react-native";
+import {Icon} from "@/components/primitives/Icon";
 import {TourStopBadge} from "@/components/TourStopBadge";
 import {COLORS} from "@/constants/colors";
 import type {Step} from "@/types/Step";
@@ -27,6 +28,11 @@ export function TourStopCard({number, stop, onPress}: TourStopCardProps) {
                 <Text style={styles.title}>{stop.title}</Text>
                 <Text style={styles.subtitle}>{subtitle}</Text>
             </View>
+            {onPress !== undefined && (
+                <View testID={`tour-stop-arrow-${stop.id}`}>
+                    <Icon name="chevron-forward" color={COLORS.onCardMuted} />
+                </View>
+            )}
         </>
     );
 

@@ -107,6 +107,10 @@ describe('Campus Connect smoke test', () => {
       cy.contains('Rondleiding').should('be.visible');
       cy.contains('Smoke stop 1').should('be.visible');
       cy.contains('Smoke stop 2').should('be.visible');
+      cy.get('[data-testid="tour-stop-1"]').should('have.attr', 'role', 'button');
+      cy.get('[data-testid="tour-stop-arrow-1"]').should('be.visible');
+      cy.get('[data-testid="tour-stop-2"]').should('have.attr', 'role', 'listitem');
+      cy.get('[data-testid="tour-stop-arrow-2"]').should('not.exist');
 
       cy.visit('/scan');
       cy.contains('Scan QR-code').should('be.visible');
