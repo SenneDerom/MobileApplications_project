@@ -72,9 +72,7 @@ export default function TourScreen() {
                     title={TITLE}
                     intro={intro}
                     stops={stops}
-                    onOpenStop={isComplete
-                        ? (qrCode) => router.push({pathname: "/room/[code]", params: {code: qrCode}})
-                        : undefined}
+                    onOpenStop={(qrCode) => router.push({pathname: "/room/[code]", params: {code: qrCode}})}
                 />
             ) : (
                 <View style={styles.status}>
