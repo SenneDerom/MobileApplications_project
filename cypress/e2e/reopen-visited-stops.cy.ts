@@ -83,7 +83,8 @@ describe('002-reopen-visited-stops Story_001', () => {
     cy.get('[aria-label="Terug"]').click();
 
     cy.location('pathname').should('eq', '/tour');
-    cy.contains('3 van 16 stops bezocht').should('be.visible');
+    // The click scrolled the list down, so scroll back up to the progress card.
+    cy.contains('3 van 16 stops bezocht').scrollIntoView().should('be.visible');
     cy.contains('Scan volgende QR-code').should('not.exist');
   });
 
@@ -108,7 +109,8 @@ describe('002-reopen-visited-stops Story_001', () => {
     cy.get('[data-testid="tour-stop-4"]').click();
 
     cy.location('pathname').should('eq', '/tour');
-    cy.contains('3 van 16 stops bezocht').should('be.visible');
+    // The click scrolled the list down, so scroll back up to the progress card.
+    cy.contains('3 van 16 stops bezocht').scrollIntoView().should('be.visible');
   });
 
   it('Story_001 AC-005: makes a newly scanned stop openable', () => {
@@ -183,7 +185,7 @@ describe('002-reopen-visited-stops Story_001', () => {
     cy.get('[data-testid^="tour-stop-arrow-"]').should('not.exist');
 
     cy.get('[data-testid="tour-progress-retry"]').click();
-    cy.get('[aria-label="Laden"]').should('be.visible');
+    cy.get('[aria-label="Rondleiding laden"]').should('be.visible');
     cy.get('[data-testid^="tour-stop-arrow-"]').should('not.exist');
     cy.wait('@progress');
     cy.contains('3 van 16 stops bezocht').should('be.visible');
