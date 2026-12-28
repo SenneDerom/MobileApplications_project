@@ -1,6 +1,7 @@
 import {Pressable, Text, StyleSheet} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
 import {COLORS} from "@/constants/colors";
+import {MAX_FIXED_SPACE_SCALE} from "@/constants/typography";
 
 type FooterTabProps = {
     label: string;
@@ -21,7 +22,12 @@ export function FooterTab({label, icon, isActive = false, onPress}: FooterTabPro
             accessibilityLabel={label}
         >
             <Icon name={icon} size={26} color={color} />
-            <Text style={[styles.label, {color}, isActive && styles.activeLabel]}>{label}</Text>
+            <Text
+                style={[styles.label, {color}, isActive && styles.activeLabel]}
+                maxFontSizeMultiplier={MAX_FIXED_SPACE_SCALE}
+            >
+                {label}
+            </Text>
         </Pressable>
     );
 }
@@ -29,6 +35,7 @@ export function FooterTab({label, icon, isActive = false, onPress}: FooterTabPro
 const styles = StyleSheet.create({
     tab: {
         flex: 1,
+        minHeight: 48,
         alignItems: "center",
         justifyContent: "center",
         gap: 4,

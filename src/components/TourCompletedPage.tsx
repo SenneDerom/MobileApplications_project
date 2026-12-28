@@ -2,6 +2,7 @@ import {StyleSheet, Text, View} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
 import {PageContainer} from "@/components/PageContainer";
 import {COLORS} from "@/constants/colors";
+import {MAX_HEADING_SCALE} from "@/constants/typography";
 
 type TourCompletedPageProps = {
     visited: number;
@@ -10,12 +11,12 @@ type TourCompletedPageProps = {
 
 export function TourCompletedPage({visited, total}: TourCompletedPageProps) {
     return (
-        <PageContainer>
+        <PageContainer scrollable>
             <View style={styles.content}>
                 <View style={styles.checkCircle} testID="tour-completed-check">
                     <Icon name="checkmark" size={56} color={COLORS.primary} />
                 </View>
-                <Text style={styles.title} accessibilityRole="header" testID="tour-completed-title">
+                <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE} testID="tour-completed-title">
                     Proficiat, rondleiding voltooid!
                 </Text>
                 <Text
@@ -33,7 +34,8 @@ export function TourCompletedPage({visited, total}: TourCompletedPageProps) {
 
 const styles = StyleSheet.create({
     content: {
-        flex: 1,
+        flexGrow: 1,
+        paddingVertical: 24,
         alignItems: "center",
         justifyContent: "center",
         gap: 22,
@@ -54,7 +56,7 @@ const styles = StyleSheet.create({
         textAlign: "center",
     },
     count: {
-        color: COLORS.onPrimaryMuted,
+        color: COLORS.onPrimary,
         fontSize: 16,
         fontFamily: "WorkSans_400Regular",
         lineHeight: 24,

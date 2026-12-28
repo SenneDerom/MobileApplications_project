@@ -70,6 +70,9 @@ Rules that already apply:
 - Import with the `@/` alias for `src/`.
 - Handle loading, empty and error states. Show the visitor a clear Dutch message and never the raw error.
 - Give interactive elements an `accessibilityRole` and an `accessibilityLabel`. Touch targets are at least 48 high.
+- Text has a contrast of at least 4.5:1. On the red background, use only `COLORS.onPrimary`. For small red text on a light background, use `COLORS.primaryDark`.
+- The layout must work with enlarged system text: use `minHeight` instead of `height` around text, and let a page scroll (`scrollable` on `PageContainer`). Use the limits in `src/constants/typography.ts` only for titles and text in a fixed space.
+- Announce a new error with `accessibilityRole="alert"`, `accessibilityLiveRegion` and `useIosAnnouncement`.
 - Give elements that a test needs a `testID`, in the form `login-button`. On web this becomes `data-testid`.
 - Write a comment only when the reason is not clear from the code.
 

@@ -1,5 +1,6 @@
 import {StyleSheet, Text} from "react-native";
 import {COLORS} from "@/constants/colors";
+import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 
 type StatusMessageProps = {
     message: string;
@@ -7,7 +8,13 @@ type StatusMessageProps = {
 
 // Error or info message on a light background.
 export function StatusMessage({message}: StatusMessageProps) {
-    return <Text style={styles.message} accessibilityRole="alert">{message}</Text>;
+    useIosAnnouncement(message);
+
+    return (
+        <Text style={styles.message} accessibilityRole="alert" accessibilityLiveRegion="assertive">
+            {message}
+        </Text>
+    );
 }
 
 const styles = StyleSheet.create({

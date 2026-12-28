@@ -1,6 +1,7 @@
 import {ScrollView, Text, StyleSheet, View} from "react-native";
 import {ExplanationStep} from "@/components/ExplanationStep";
 import {COLORS} from "@/constants/colors";
+import {MAX_HEADING_SCALE} from "@/constants/typography";
 
 type Step = {
     title: string;
@@ -18,7 +19,7 @@ type StepListProps = {
 export function StepList({title, intro, steps, footer, children}: StepListProps) {
     return (
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-            <Text style={styles.title} accessibilityRole="header">{title}</Text>
+            <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE}>{title}</Text>
             {intro !== undefined && <Text style={styles.intro}>{intro}</Text>}
 
             <View style={styles.list} role="list">
@@ -56,7 +57,7 @@ const styles = StyleSheet.create({
         textAlign: "center",
     },
     intro: {
-        color: COLORS.onPrimaryMuted,
+        color: COLORS.onPrimary,
         fontSize: 15,
         fontFamily: "WorkSans_400Regular",
         lineHeight: 22,

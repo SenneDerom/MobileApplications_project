@@ -7,18 +7,18 @@ type RoundIconButtonProps = {
     onPress: () => void;
     backgroundColor: string;
     iconColor: string;
-    selected?: boolean;
+    // Set this for a button that turns something on and off.
+    checked?: boolean;
 }
 
-export function RoundIconButton({icon, label, onPress, backgroundColor, iconColor, selected}: RoundIconButtonProps) {
+export function RoundIconButton({icon, label, onPress, backgroundColor, iconColor, checked}: RoundIconButtonProps) {
     return (
         <Pressable
             onPress={onPress}
             style={[styles.button, {backgroundColor}]}
-            accessibilityRole="button"
+            accessibilityRole={checked === undefined ? "button" : "switch"}
             accessibilityLabel={label}
-            aria-selected={selected}
-            hitSlop={8}
+            aria-checked={checked}
         >
             <Icon name={icon} size={22} color={iconColor} />
         </Pressable>
@@ -27,9 +27,9 @@ export function RoundIconButton({icon, label, onPress, backgroundColor, iconColo
 
 const styles = StyleSheet.create({
     button: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
+        width: 48,
+        height: 48,
+        borderRadius: 24,
         justifyContent: "center",
         alignItems: "center",
     },

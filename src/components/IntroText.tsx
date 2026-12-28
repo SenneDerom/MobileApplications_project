@@ -1,5 +1,6 @@
 import {View, Text, StyleSheet} from "react-native";
 import {COLORS} from "@/constants/colors";
+import {MAX_HEADING_SCALE} from "@/constants/typography";
 
 type IntroTextProps = {
     title: string;
@@ -9,7 +10,7 @@ type IntroTextProps = {
 export function IntroText({title, body}: IntroTextProps) {
     return (
         <View style={styles.content}>
-            <Text style={styles.title} accessibilityRole="header">{title}</Text>
+            <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE}>{title}</Text>
             <Text style={styles.body}>{body}</Text>
         </View>
     );
@@ -17,10 +18,10 @@ export function IntroText({title, body}: IntroTextProps) {
 
 const styles = StyleSheet.create({
     content: {
-        flex: 1,
+        flexGrow: 1,
         alignItems: "center",
         justifyContent: "center",
-        paddingBottom: 50,
+        paddingVertical: 24,
     },
     title: {
         color: COLORS.onPrimary,

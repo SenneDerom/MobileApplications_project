@@ -23,6 +23,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     label: {
+        textAlign: "center",
         color: COLORS.onPrimary,
         fontSize: 15,
         fontFamily: "WorkSans_600SemiBold",

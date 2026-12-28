@@ -1,5 +1,6 @@
 import {View, Text, StyleSheet} from "react-native";
 import {COLORS} from "@/constants/colors";
+import {MAX_FIXED_SPACE_SCALE} from "@/constants/typography";
 
 type ExplanationStepProps = {
     number: number;
@@ -18,7 +19,7 @@ export function ExplanationStep({number, title, description}: ExplanationStepPro
             accessibilityLabel={`Stap ${number}: ${title}. ${description}`}
         >
             <View style={styles.badge} aria-hidden>
-                <Text style={styles.badgeText}>{number}</Text>
+                <Text style={styles.badgeText} maxFontSizeMultiplier={MAX_FIXED_SPACE_SCALE}>{number}</Text>
             </View>
             <View style={styles.textContainer}>
                 <Text style={styles.title}>{title}</Text>

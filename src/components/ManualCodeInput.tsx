@@ -48,11 +48,12 @@ const styles = StyleSheet.create({
     },
     input: {
         flex: 1,
+        minWidth: 0,
         minHeight: 48,
         paddingHorizontal: 16,
         borderRadius: 14,
         borderWidth: 1,
-        borderColor: COLORS.badgeBorder,
+        borderColor: COLORS.inputBorder,
         color: COLORS.onCard,
         fontSize: 15,
         fontFamily: "WorkSans_400Regular",

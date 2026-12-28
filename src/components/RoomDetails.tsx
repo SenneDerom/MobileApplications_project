@@ -1,5 +1,6 @@
 import {StyleSheet, Text} from "react-native";
 import {COLORS} from "@/constants/colors";
+import {MAX_HEADING_SCALE} from "@/constants/typography";
 
 type RoomDetailsProps = {
     title: string;
@@ -12,7 +13,7 @@ export function RoomDetails({title, location, information}: RoomDetailsProps) {
         <>
             {/* Restaurant and coffee lounge have no location in the database. */}
             {location ? <Text style={styles.eyebrow}>Lokaal {location}</Text> : null}
-            <Text style={styles.title} accessibilityRole="header">{title}</Text>
+            <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE}>{title}</Text>
             {information ? <Text style={styles.information}>{information}</Text> : null}
         </>
     );
@@ -20,7 +21,7 @@ export function RoomDetails({title, location, information}: RoomDetailsProps) {
 
 const styles = StyleSheet.create({
     eyebrow: {
-        color: COLORS.primary,
+        color: COLORS.primaryDark,
         fontSize: 12,
         fontFamily: "WorkSans_700Bold",
         letterSpacing: 1,

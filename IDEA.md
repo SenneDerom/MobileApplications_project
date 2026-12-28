@@ -25,7 +25,7 @@ continue later that day.
 - [x] Style guide: document the colours, typography (Work Sans), spacing and how buttons,
       cards, icons and the footer look and behave (default, pressed, disabled), so every new
       page follows the same patterns
-- [ ] Accessibility pass: screen reader labels and roles on all interactive elements, enough
+- [x] Accessibility pass: screen reader labels and roles on all interactive elements, enough
       colour contrast on the red background, and check that the layout still works with
       enlarged system text
 - [ ] User testing: let a few real users (parents and fellow students) try the tour, note the pain

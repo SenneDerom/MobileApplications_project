@@ -1,4 +1,4 @@
-import {KeyboardAvoidingView, Platform, StyleSheet, View} from "react-native";
+import {KeyboardAvoidingView, Platform, ScrollView, StyleSheet} from "react-native";
 import {COLORS} from "@/constants/colors";
 
 type ScannerLayoutProps = {
@@ -17,9 +17,9 @@ export function ScannerLayout({camera, topBar, children, sheet}: ScannerLayoutPr
         >
             {camera}
             {topBar}
-            <View style={styles.middle}>
+            <ScrollView style={styles.middle} contentContainerStyle={styles.middleContent}>
                 {children}
-            </View>
+            </ScrollView>
             {sheet}
         </KeyboardAvoidingView>
     );
@@ -32,6 +32,9 @@ const styles = StyleSheet.create({
     },
     middle: {
         flex: 1,
+    },
+    middleContent: {
+        flexGrow: 1,
         alignItems: "center",
         justifyContent: "center",
         gap: 24,

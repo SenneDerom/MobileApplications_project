@@ -67,10 +67,11 @@ const styles = StyleSheet.create({
         minHeight: 48,
         borderRadius: 14,
         borderWidth: 1,
-        borderColor: COLORS.badgeBorder,
+        borderColor: COLORS.inputBorder,
     },
     input: {
         flex: 1,
+        minWidth: 0,
         minHeight: 48,
         paddingHorizontal: 16,
         color: COLORS.onCard,

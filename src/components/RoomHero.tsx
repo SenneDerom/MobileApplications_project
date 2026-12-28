@@ -22,7 +22,7 @@ export function RoomHero({onBack, scanned}: RoomHeroProps) {
                 iconColor={COLORS.onCard}
             />
             <View style={styles.icon}>
-                <Icon name="business-outline" size={40} color={COLORS.onPrimaryMuted} />
+                <Icon name="business-outline" size={40} color={COLORS.onPrimary} />
             </View>
             {scanned && (
                 <View style={styles.badge}>

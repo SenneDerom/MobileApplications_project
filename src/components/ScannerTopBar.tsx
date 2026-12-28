@@ -31,7 +31,7 @@ export function ScannerTopBar({title, onClose, showTorch, torchOn, onToggleTorch
                     onPress={onToggleTorch}
                     backgroundColor={COLORS.scannerButton}
                     iconColor={COLORS.onPrimary}
-                    selected={torchOn}
+                    checked={torchOn}
                 />
             ) : (
                 <View style={styles.spacer} />
@@ -48,12 +48,14 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     title: {
+        flexShrink: 1,
+        textAlign: "center",
         color: COLORS.onPrimary,
         fontSize: 16,
         fontFamily: "WorkSans_600SemiBold",
     },
     // Keeps the title centred when the torch button is hidden.
     spacer: {
-        width: 40,
+        width: 48,
     },
 });

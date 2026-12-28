@@ -1,5 +1,8 @@
 import {ActivityIndicator, Pressable, StyleSheet, Text, View} from "react-native";
 import {COLORS} from "@/constants/colors";
+import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
+
+const SAVE_ERROR = "Je voortgang kon niet worden opgeslagen. Controleer je internetverbinding en probeer opnieuw.";
 
 export type RoomVisitState =
     | {status: "saving"}
@@ -14,11 +17,13 @@ type RoomVisitActionsProps = {
 }
 
 export function RoomVisitActions({state, onNext, onRetry}: RoomVisitActionsProps) {
+    useIosAnnouncement(state.status === "error" ? SAVE_ERROR : null);
+
     if (state.status === "error") {
         return (
-            <View style={styles.error} accessibilityRole="alert">
-                <Text style={styles.errorText}>
-                    Je voortgang kon niet worden opgeslagen. Controleer je internetverbinding en probeer opnieuw.
+            <View style={styles.error}>
+                <Text style={styles.errorText} accessibilityRole="alert" accessibilityLiveRegion="assertive">
+                    {SAVE_ERROR}
                 </Text>
                 <Pressable
                     onPress={onRetry}
@@ -41,6 +46,7 @@ export function RoomVisitActions({state, onNext, onRetry}: RoomVisitActionsProps
             style={[styles.nextButton, state.status === "saving" && styles.nextButtonSaving]}
             disabled={state.status === "saving"}
             accessibilityRole="button"
+            accessibilityState={{disabled: state.status === "saving", busy: state.status === "saving"}}
             accessibilityLabel={complete ? "Rondleiding afronden" : "Scan volgende QR-code"}
             testID={complete ? "finish-tour-button" : "scan-next-button"}
         >
@@ -67,6 +73,8 @@ const styles = StyleSheet.create({
     },
     retryButton: {
         minHeight: 48,
+        paddingHorizontal: 24,
+        paddingVertical: 12,
         borderRadius: 14,
         borderWidth: 1,
         borderColor: COLORS.primary,
@@ -74,12 +82,15 @@ const styles = StyleSheet.create({
         alignItems: "center",
     },
     retryLabel: {
+        textAlign: "center",
         color: COLORS.primary,
         fontSize: 15,
         fontFamily: "WorkSans_600SemiBold",
     },
     nextButton: {
         minHeight: 52,
+        paddingHorizontal: 24,
+        paddingVertical: 12,
         borderRadius: 14,
         justifyContent: "center",
         alignItems: "center",
@@ -89,6 +100,7 @@ const styles = StyleSheet.create({
         opacity: 0.6,
     },
     nextLabel: {
+        textAlign: "center",
         color: COLORS.onPrimary,
         fontSize: 16,
         fontFamily: "WorkSans_600SemiBold",

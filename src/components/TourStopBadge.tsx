@@ -1,6 +1,7 @@
 import {View, Text, StyleSheet} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
 import {COLORS} from "@/constants/colors";
+import {MAX_FIXED_SPACE_SCALE} from "@/constants/typography";
 
 type TourStopBadgeProps = {
     number: number;
@@ -18,7 +19,7 @@ export function TourStopBadge({number, visited}: TourStopBadgeProps) {
 
     return (
         <View style={[styles.badge, styles.notVisited]}>
-            <Text style={styles.number}>{number}</Text>
+            <Text style={styles.number} maxFontSizeMultiplier={MAX_FIXED_SPACE_SCALE}>{number}</Text>
         </View>
     );
 }

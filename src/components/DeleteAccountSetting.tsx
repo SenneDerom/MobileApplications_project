@@ -3,6 +3,7 @@ import {StyleSheet, Text} from "react-native";
 import {Button} from "@/components/Button";
 import {FormError} from "@/components/FormError";
 import {COLORS} from "@/constants/colors";
+import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 
 type DeleteAccountSettingProps = {
     onDelete: () => void;
@@ -15,12 +16,14 @@ type DeleteAccountSettingProps = {
 export function DeleteAccountSetting({onDelete, isDeleting, error}: DeleteAccountSettingProps) {
     const [confirming, setConfirming] = useState(false);
 
+    useIosAnnouncement(confirming ? "Weet je het zeker?" : null);
+
     return (
         <>
             {error !== null && <FormError message={error} />}
             {confirming ? (
                 <>
-                    <Text style={styles.warning} accessibilityRole="alert">Weet je het zeker?</Text>
+                    <Text style={styles.warning} accessibilityRole="alert" accessibilityLiveRegion="polite">Weet je het zeker?</Text>
                     <Button
                         label="Ja, verwijder mijn account"
                         onPress={onDelete}

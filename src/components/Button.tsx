@@ -18,7 +18,7 @@ const LABEL_COLORS: Record<ButtonVariant, string> = {
     light: COLORS.primary,
     primary: COLORS.onPrimary,
     outline: COLORS.onPrimary,
-    soft: COLORS.primary,
+    soft: COLORS.primaryDark,
     neutral: COLORS.onCard,
     danger: COLORS.onPrimary,
     dangerOutline: COLORS.error,
@@ -61,6 +61,7 @@ const styles = StyleSheet.create({
         width: "100%",
         minHeight: 48,
         paddingHorizontal: 24,
+        paddingVertical: 12,
         borderRadius: 14,
         justifyContent: "center",
         alignItems: "center",
@@ -82,7 +83,7 @@ const styles = StyleSheet.create({
     neutral: {
         backgroundColor: COLORS.card,
         borderWidth: 1,
-        borderColor: COLORS.badgeBorder,
+        borderColor: COLORS.inputBorder,
     },
     danger: {
         backgroundColor: COLORS.error,
@@ -96,6 +97,7 @@ const styles = StyleSheet.create({
         opacity: 0.6,
     },
     label: {
+        textAlign: "center",
         fontSize: 15,
         fontFamily: "WorkSans_600SemiBold",
         lineHeight: 22,

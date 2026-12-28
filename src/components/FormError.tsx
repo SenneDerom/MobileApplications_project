@@ -1,6 +1,7 @@
 import {StyleSheet, Text, View} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
 import {COLORS} from "@/constants/colors";
+import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 
 type FormErrorProps = {
     message: string;
@@ -8,6 +9,8 @@ type FormErrorProps = {
 
 // Error box in a form: tinted background, red side bar and a warning icon.
 export function FormError({message}: FormErrorProps) {
+    useIosAnnouncement(message);
+
     return (
         <View style={styles.box} accessibilityRole="alert" accessibilityLiveRegion="assertive">
             <Icon name="alert-circle" size={20} color={COLORS.error} />
