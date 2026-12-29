@@ -109,6 +109,7 @@ describe('002-reopen-visited-stops Story_001', () => {
     cy.get('[data-testid="tour-stop-4"]').click();
 
     cy.location('pathname').should('eq', '/tour');
+    cy.get('@saveVisit.all').should('have.length', 0);
     // The click scrolled the list down, so scroll back up to the progress card.
     cy.contains('3 van 16 stops bezocht').scrollIntoView().should('be.visible');
   });

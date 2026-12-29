@@ -28,6 +28,7 @@ Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data)
 - Start: Logged in, on the tour overview with an unvisited stop.
 1. Inspect the card and press it.
 2. Expected: It has no right-pointing arrow and no button role or button label, the overview stays open, and no visit is saved.
+3. Confirm that no POST request to `step_visits` is sent.
 
 Checked by: `reopen-visited-stops.cy.ts` (stubbed Supabase data)
 
@@ -169,9 +170,10 @@ Checked by: `tour-completed.cy.ts` for browser accessibility semantics; screen-r
 3. Open `/register`; expected: “Account maken”, the name, email and password fields, and the registration action are visible.
 4. Open `/explanation`; expected: “Hoe werkt het?”, all four tour instructions, and “Start de rondleiding” are visible.
 5. Open `/tour` with stubbed stop data; expected: “Rondleiding”, progress and the returned stop names are visible.
-6. Open `/scan`; expected: “Scan QR-code”, the QR-code scanning hint, and “Code manueel invoeren” are visible.
-7. Open `/room/{code}` with stubbed stop data; expected: the stop title, its information and a next/completion action are visible.
-8. Open `/tour-completed` with stubbed 16/16 visited stop data; expected: completion message and “16/16 stops bezocht” are visible without navigation controls.
+6. Open `/account`; expected: “Account”, the logged-in email and the account-deletion action are visible.
+7. Open `/scan`; expected: “Scan QR-code”, the QR-code scanning hint, and “Code manueel invoeren” are visible.
+8. Open `/room/{code}` with stubbed stop data; expected: the stop title, its information and a next/completion action are visible.
+9. Open `/tour-completed` with stubbed 16/16 visited stop data; expected: completion message and “16/16 stops bezocht” are visible without navigation controls.
 
 Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 
@@ -184,6 +186,7 @@ Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 | `/register` | Account title, name/email/password fields, registration action |
 | `/explanation` | Four tour instructions and start-tour action |
 | `/tour` | Tour title, stubbed progress and stop names |
+| `/account` | Account title, logged-in email and account-deletion action |
 | `/scan` | Scanner title, QR-code scanning hint and manual-code action |
 | `/room/{code}` | Stubbed stop title, information and next/completion action |
 | `/tour-completed` | Completion message and stubbed 16/16 count, without navigation controls |

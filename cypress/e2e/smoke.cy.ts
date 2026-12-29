@@ -112,6 +112,12 @@ describe('Campus Connect smoke test', () => {
       cy.get('[data-testid="tour-stop-2"]').should('have.attr', 'role', 'listitem');
       cy.get('[data-testid="tour-stop-arrow-2"]').should('not.exist');
 
+      cy.visit('/account');
+      cy.contains('Account').should('be.visible');
+      cy.contains('Ingelogd als visitor@example.test').should('be.visible');
+      cy.contains('Account verwijderen').should('be.visible');
+      cy.get('[data-testid="delete-account-button"]').should('be.visible');
+
       cy.visit('/scan');
       cy.contains('Scan QR-code').should('be.visible');
       cy.contains('Zoek het rode bord met de QR-code').should('be.visible');
