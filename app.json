@@ -14,7 +14,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./public/icons/icon-512.png",
         "backgroundColor": "#E30147"
-      }
+      },
+      "package": "com.anonymous.ucllmobilestarter"
     },
     "web": {
       "bundler": "metro",
@@ -28,7 +29,9 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "De app gebruikt je camera om de QR-codes van de rondleiding te scannen."
+          "cameraPermission": "De app gebruikt je camera om de QR-codes van de rondleiding te scannen.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
         }
       ]
     ],
