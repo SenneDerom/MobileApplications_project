@@ -1,0 +1,15 @@
+/* The app loads these fonts in app/_layout.tsx. Storybook does not run that file. */
+@font-face {
+  font-family: 'WorkSans_400Regular';
+  src: url('../node_modules/@expo-google-fonts/work-sans/400Regular/WorkSans_400Regular.ttf');
+}
+
+@font-face {
+  font-family: 'WorkSans_600SemiBold';
+  src: url('../node_modules/@expo-google-fonts/work-sans/600SemiBold/WorkSans_600SemiBold.ttf');
+}
+
+@font-face {
+  font-family: 'WorkSans_700Bold';
+  src: url('../node_modules/@expo-google-fonts/work-sans/700Bold/WorkSans_700Bold.ttf');
+}
