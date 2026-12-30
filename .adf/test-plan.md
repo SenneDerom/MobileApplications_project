@@ -76,6 +76,85 @@ Checked by: Manual platform check; browser layout/E2E smoke coverage at 375 x 66
 
 Checked by: `settings.cy.ts`
 
+#### Story_002: Change my password
+
+- Criterion: 003-settings, Story_002 AC-010
+- Start: Logged in, on `/account`.
+1. Open the “Wachtwoord wijzigen” section.
+2. Expected: The section contains “Huidig wachtwoord” and “Nieuw wachtwoord” fields.
+
+Checked by: `settings.cy.ts` (stubbed authenticated session)
+
+- Criterion: 003-settings, Story_002 AC-011
+- Start: Logged in, on `/account`.
+1. Enter the correct current password and a different new password of at least 6 characters.
+2. Press “Wachtwoord wijzigen” and inspect the button while the stubbed verification and update are in progress.
+3. Expected: The button shows a busy/loading state and cannot be pressed again; after success both fields are empty and “Je wachtwoord is gewijzigd.” appears.
+
+Checked by: `settings.cy.ts` (stubbed Supabase verification and update)
+
+- Criterion: 003-settings, Story_002 AC-012
+- Start: Logged in, on `/account`.
+1. Enter an incorrect current password and a valid new password.
+2. Press “Wachtwoord wijzigen”.
+3. Expected: “Je huidige wachtwoord is fout.” appears and no password update request is sent.
+
+Checked by: `settings.cy.ts` (stubbed failed Supabase verification)
+
+- Criterion: 003-settings, Story_002 AC-013
+- Start: Logged in, on `/account`.
+1. Enter a new password shorter than 6 characters.
+2. Press “Wachtwoord wijzigen”.
+3. Expected: “Je wachtwoord moet minstens 6 tekens lang zijn.” appears and no verification or update request is sent.
+
+Checked by: `settings.cy.ts` (stubbed authenticated session)
+
+- Criterion: 003-settings, Story_002 AC-014
+- Start: Logged in, on `/account`.
+1. Enter the same value in “Huidig wachtwoord” and “Nieuw wachtwoord”.
+2. Press “Wachtwoord wijzigen”.
+3. Expected: “Kies een ander wachtwoord dan je huidige.” appears and no verification or update request is sent.
+
+Checked by: `settings.cy.ts` (stubbed authenticated session)
+
+- Criterion: 003-settings, Story_002 AC-015
+- Start: Logged in, on `/account`.
+1. Stub successful current-password verification and a failed password update.
+2. Press “Wachtwoord wijzigen” and wait for the failed update.
+3. Expected: A Dutch error appears and the old password remains working in the stubbed login.
+
+Checked by: `settings.cy.ts` (stubbed Supabase verification and update failure)
+
+- Criterion: 003-settings, Story_002 AC-016
+- Start: Stubbed session with a known old password.
+1. Change the password successfully.
+2. Stub logout and login with the new password, then stub login with the old password.
+3. Expected: The visitor remains logged in after the change; the stub accepts the new password and rejects the old password.
+
+Checked by: `settings.cy.ts` (stubbed auth; not real Supabase)
+
+- Criterion: 003-settings, Story_002 AC-017
+- Start: Logged in, on `/account`.
+1. Cause a password validation or update error, then cause a successful password change.
+2. Inspect the success/error message semantics.
+3. Expected: The `StatusMessage` announces each message with assertive live-region semantics.
+
+Checked by: `settings.cy.ts` browser semantics and `StatusMessage` component coverage; physical screen-reader confirmation is manual
+
+- Criterion: 003-settings, Story_002 AC-018
+- Start: Logged in, on `/account` with enlarged system text or the software keyboard open.
+1. Focus and edit both password fields.
+2. Expected: The page remains scrollable and usable, and the keyboard does not cover the field in use.
+
+Checked by: Manual platform check; browser layout/E2E smoke coverage at 375 x 667 and enlarged text is Manual
+
+- Criterion: 003-settings, Story_002 AC-019
+- Start: Logged out.
+1. Open `/account`.
+2. Expected: The visitor is redirected to `/login`.
+
+Checked by: `settings.cy.ts`
+
 ### 002-reopen-visited-stops: Bezochte stops opnieuw bekijken
 
 #### Story_001: Reopen a visited stop during the tour
@@ -258,7 +337,7 @@ Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 | `/register` | Account title, name/email/password fields, registration action |
 | `/explanation` | Four tour instructions and start-tour action |
 | `/tour` | Tour title, stubbed progress and stop names |
-| `/account` | Account title, logged-in email and account-deletion action |
+| `/account` | Settings title, logged-in email, profile and password fields, ordered settings sections and account-deletion action |
 | `/scan` | Scanner title, QR-code scanning hint and manual-code action |
 | `/room/{code}` | Stubbed stop title, information and next/completion action |
 | `/tour-completed` | Completion message and stubbed 16/16 count, without navigation controls |
@@ -292,6 +371,8 @@ Device availability is unknown; native verification remains an open risk.
 | Completion screen reading order with a screen reader | Open |
 | Story_001: settings name field with enlarged text and the keyboard open | Open |
 | Story_001: profile name remains visible after restart; focus and activation keep the page usable | Open |
+| Story_002: password fields with enlarged text and the keyboard open | Open |
+| Story_002: successful password change remains logged in and rejects the old password | Open |
 
 ## 4. User test
 

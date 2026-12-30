@@ -65,7 +65,7 @@ describe('Account deletion', () => {
 
     cy.location('pathname').should('eq', '/account');
     cy.contains('Ingelogd als visitor@example.test').should('be.visible');
-    cy.get('[data-testid="delete-account-button"]').should('be.visible');
+    cy.get('[data-testid="delete-account-button"]').scrollIntoView().should('be.visible');
   });
 
   it('asks for confirmation and deletes nothing when the visitor cancels', () => {

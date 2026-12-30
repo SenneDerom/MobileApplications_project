@@ -113,10 +113,15 @@ describe('Campus Connect smoke test', () => {
       cy.get('[data-testid="tour-stop-arrow-2"]').should('not.exist');
 
       cy.visit('/account');
-      cy.contains('Account').should('be.visible');
-      cy.contains('Ingelogd als visitor@example.test').should('be.visible');
-      cy.contains('Account verwijderen').should('be.visible');
-      cy.get('[data-testid="delete-account-button"]').should('be.visible');
+      cy.contains('Instellingen').scrollIntoView().should('be.visible');
+      cy.contains('Ingelogd als visitor@example.test').scrollIntoView().should('be.visible');
+      cy.contains('Profiel').scrollIntoView().should('be.visible');
+      cy.contains('Wachtwoord wijzigen').scrollIntoView().should('be.visible');
+      cy.get('[data-testid="profile-name-input"]').scrollIntoView().should('be.visible');
+      cy.get('[data-testid="current-password-input"]').scrollIntoView().should('be.visible');
+      cy.get('[data-testid="new-password-input"]').scrollIntoView().should('be.visible');
+      cy.contains('Account verwijderen').scrollIntoView().should('be.visible');
+      cy.get('[data-testid="delete-account-button"]').scrollIntoView().should('be.visible');
 
       cy.visit('/scan');
       cy.contains('Scan QR-code').should('be.visible');
