@@ -105,7 +105,7 @@ Screens:
 ### Prerequisites
 
 * [Node.js](https://nodejs.org/) (LTS) with npm
-* *Optional, to run the app on a phone:* Android Studio with the Android SDK for `npm run android`, or the [Expo Go](https://expo.dev/go) version for SDK 52
+* *Optional, to run the app on a phone:* Android Studio with the Android SDK and Java 17 or 21 for `npm run android` (see [Android build](#android-build)), or the [Expo Go](https://expo.dev/go) version for SDK 52
 
 ### Installation
 
@@ -143,6 +143,25 @@ Screens:
 | `npm run cypress:run` | Runs the Cypress end-to-end tests headless |
 
 > Cypress tests run against `http://localhost:8081`, so start the web server (`npm run web`) first.
+
+### Android build
+
+`npm run android` needs Java 17 or 21. With a newer version, such as Java 25, the build stops with
+`Error resolving plugin [id: 'com.facebook.react.settings']`.
+
+On Windows, choose the Java version and the Android SDK in PowerShell before you build. Change the paths if yours are different:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+npm run android
+```
+
+These settings only apply to that terminal window.
+
+Also on Windows: clone the project into a short folder, such as `C:\ma`. In a long folder path, files of the native build can pass the Windows limit of 260 characters.
+
+### Web build
 
 **Production web build:**
 ```sh
