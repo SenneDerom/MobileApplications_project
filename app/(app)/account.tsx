@@ -6,8 +6,10 @@ import {SettingsPage} from "@/components/SettingsPage";
 import {SettingsSection} from "@/components/SettingsSection";
 import {StatusMessage} from "@/components/StatusMessage";
 import {TextField} from "@/components/TextField";
+import {VibrationSetting} from "@/components/VibrationSetting";
 import {authErrorMessage} from "@/services/authService";
 import {useAuthStore} from "@/state/useAuthStore";
+import {getVibrationEnabled, saveVibrationEnabled} from "@/lib/vibrationPreference";
 
 export default function AccountScreen() {
     const user = useAuthStore((state) => state.user);
@@ -23,10 +25,54 @@ export default function AccountScreen() {
     const [savingPassword, setSavingPassword] = useState(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
     const [deleting, setDeleting] = useState(false);
+    const [vibrationEnabled, setVibrationEnabled] = useState(true);
+    const [vibrationReady, setVibrationReady] = useState(false);
+    const [savingVibration, setSavingVibration] = useState(false);
+    const [vibrationMessage, setVibrationMessage] = useState<string | null>(null);
 
     useEffect(() => {
         setName((currentName) => currentName.trim().length === 0 ? (user?.name ?? "") : currentName);
     }, [user?.name]);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        getVibrationEnabled()
+            .then((enabled) => {
+                if (cancelled) return;
+                setVibrationEnabled(enabled);
+                setVibrationReady(true);
+            })
+            .catch((err: unknown) => {
+                console.error("Could not load the vibration preference.", err);
+                if (cancelled) return;
+                setVibrationMessage("Je trillingsinstelling kon niet worden geladen.");
+                setVibrationReady(true);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    async function handleVibrationChange(enabled: boolean) {
+        if (!vibrationReady || savingVibration) return;
+
+        const previousValue = vibrationEnabled;
+        setVibrationEnabled(enabled);
+        setSavingVibration(true);
+        setVibrationMessage(null);
+
+        try {
+            await saveVibrationEnabled(enabled);
+        } catch (err: unknown) {
+            console.error("Could not save the vibration preference.", err);
+            setVibrationEnabled(previousValue);
+            setVibrationMessage("Je trillingsinstelling kon niet worden opgeslagen.");
+        } finally {
+            setSavingVibration(false);
+        }
+    }
 
     async function handleSaveName() {
         if (name.trim().length === 0) {
@@ -136,7 +182,14 @@ export default function AccountScreen() {
                     testID="password-change-button"
                 />
             </SettingsSection>
-            <SettingsSection title="App" />
+            <SettingsSection title="App">
+                <VibrationSetting
+                    enabled={vibrationEnabled}
+                    disabled={!vibrationReady || savingVibration}
+                    onChange={(enabled) => void handleVibrationChange(enabled)}
+                />
+                {vibrationMessage !== null && <StatusMessage message={vibrationMessage} />}
+            </SettingsSection>
             <SettingsSection
                 title="Account verwijderen"
                 description="Je account en je voortgang worden definitief verwijderd. Dit kan je niet ongedaan maken."
