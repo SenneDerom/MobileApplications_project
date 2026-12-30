@@ -9,10 +9,23 @@ const VISITS_TABLE = 'step_visits';
 const STEP_COLUMNS = 'id, qr_code:code, title, location, step_visits(step_id)';
 const STEP_INFO_COLUMNS = 'id, qr_code:code, title, location, information, step_visits(step_id)';
 
-type StepRow = Omit<Step, 'visited'> & { step_visits: { step_id: number }[] };
+type StepRow = {
+  id: number;
+  qr_code: string;
+  title: string;
+  location: string | null;
+  step_visits: { step_id: number }[];
+};
 
-function withVisited<T extends StepRow>({ step_visits, ...step }: T): Omit<T, 'step_visits'> & { visited: boolean } {
-  return { ...step, visited: step_visits.length > 0 };
+// The database uses null for an empty value. The app uses undefined, so convert it here.
+function toStep(row: StepRow): Step {
+  return {
+    id: row.id,
+    qr_code: row.qr_code,
+    title: row.title,
+    location: row.location ?? undefined,
+    visited: row.step_visits.length > 0,
+  };
 }
 
 export async function getSteps(): Promise<Step[]> {
@@ -25,7 +38,7 @@ export async function getSteps(): Promise<Step[]> {
     throw new Error(`Could not load steps: ${error.message}`);
   }
 
-  return data.map(withVisited);
+  return data.map(toStep);
 }
 
 // Escapes the LIKE wildcards, so "aula_D026" only matches itself.
@@ -33,9 +46,9 @@ function escapeLike(value: string): string {
   return value.replace(/[\\%_]/g, '\\$&');
 }
 
-// Returns null when no step has this code. The match ignores case and surrounding spaces,
+// Returns undefined when no step has this code. The match ignores case and surrounding spaces,
 // so a code typed in by hand also works.
-export async function getStepByCode(code: string): Promise<StepInfo | null> {
+export async function getStepByCode(code: string): Promise<StepInfo | undefined> {
   const { data, error } = await supabase
     .from(STEPS_TABLE)
     .select(STEP_INFO_COLUMNS)
@@ -46,7 +59,8 @@ export async function getStepByCode(code: string): Promise<StepInfo | null> {
     throw new Error(`Could not load step: ${error.message}`);
   }
 
-  return data === null ? null : withVisited(data);
+  if (data === null) return undefined;
+  return { ...toStep(data), information: data.information ?? undefined };
 }
 
 // Saves that the logged-in user scanned this step. Scanning it again changes nothing.

@@ -96,9 +96,9 @@ export async function logout(): Promise<void> {
 }
 
 // Restores the session saved on the device, if any.
-export async function getCurrentUser(): Promise<User | null> {
+export async function getCurrentUser(): Promise<User | undefined> {
   const { data } = await supabase.auth.getSession();
-  return data.session !== null ? toUser(data.session.user) : null;
+  return data.session !== null ? toUser(data.session.user) : undefined;
 }
 
 // Deletes the account and its tour progress on the server, then removes the session on this device.
@@ -113,9 +113,9 @@ export async function deleteAccount(): Promise<void> {
 }
 
 // Calls the listener on every login, logout and token refresh.
-export function onAuthChange(listener: (user: User | null) => void): () => void {
+export function onAuthChange(listener: (user: User | undefined) => void): () => void {
   const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-    listener(session !== null ? toUser(session.user) : null);
+    listener(session !== null ? toUser(session.user) : undefined);
   });
   return () => data.subscription.unsubscribe();
 }

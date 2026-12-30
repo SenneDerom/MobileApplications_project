@@ -9,7 +9,7 @@ import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 type TourStatusProps = {
     title: string;
     intro: string;
-    error: string | null;
+    error?: string;
     onRetry: () => void;
 }
 
@@ -20,7 +20,7 @@ export function TourStatus({title, intro, error, onRetry}: TourStatusProps) {
     return (
         <ScrollView contentContainerStyle={styles.status} showsVerticalScrollIndicator={false}>
             <PageHeader title={title} intro={intro} />
-            {error !== null ? (
+            {error !== undefined ? (
                 <>
                     <Text weight="medium" style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="assertive">{error}</Text>
                     <Button label="Opnieuw proberen" onPress={onRetry} testID="tour-progress-retry" />

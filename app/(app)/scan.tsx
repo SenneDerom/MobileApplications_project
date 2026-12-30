@@ -39,7 +39,7 @@ export default function ScanScreen() {
     const [progress, setProgress] = useState<"loading" | "ready" | "complete">("loading");
     const [torchOn, setTorchOn] = useState(false);
     const [checking, setChecking] = useState(false);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<string>();
     const [manualOpen, setManualOpen] = useState(false);
     const [manualCode, setManualCode] = useState("");
 
@@ -70,11 +70,11 @@ export default function ScanScreen() {
         if (busy.current || code.trim() === "") return;
         busy.current = true;
         setChecking(true);
-        setError(null);
+        setError(undefined);
 
         try {
             const step = await getStepByCode(code);
-            if (step !== null) {
+            if (step !== undefined) {
                 if (fromCamera) {
                     try {
                         if (await getVibrationEnabled()) vibrateBriefly();

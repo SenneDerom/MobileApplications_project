@@ -11,7 +11,7 @@ import {useAuthStore} from "@/state/useAuthStore";
 export default function LoginScreen() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<string>();
     const login = useAuthStore((state) => state.login);
     const isLoading = useAuthStore((state) => state.isLoading);
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -19,7 +19,7 @@ export default function LoginScreen() {
     if (isAuthenticated) return <Redirect href="/explanation" />;
 
     async function handleLogin() {
-        setError(null);
+        setError(undefined);
         if (email.trim() === "" || password === "") {
             setError("Vul je e-mailadres en wachtwoord in.");
             return;
@@ -60,7 +60,7 @@ export default function LoginScreen() {
                 onSubmitEditing={() => void handleLogin()}
                 testID="password-input"
             />
-            {error !== null && <FormError message={error} />}
+            {error !== undefined && <FormError message={error} />}
             <Button
                 label="Inloggen"
                 onPress={() => void handleLogin()}

@@ -15,8 +15,8 @@ const PROGRESS_ERROR = "De voortgang kon niet gecontroleerd worden. Probeer het 
 
 export default function TourScreen() {
     const {progressError} = useLocalSearchParams<{progressError?: string}>();
-    const [stops, setStops] = useState<Step[] | null>(null);
-    const [error, setError] = useState<string | null>(progressError === "1" ? PROGRESS_ERROR : null);
+    const [stops, setStops] = useState<Step[]>();
+    const [error, setError] = useState<string | undefined>(progressError === "1" ? PROGRESS_ERROR : undefined);
     const [pendingProgressError, setPendingProgressError] = useState(progressError === "1");
     const [retryCount, setRetryCount] = useState(0);
     const user = useAuthStore((state) => state.user);
@@ -33,7 +33,7 @@ export default function TourScreen() {
         if (pendingProgressError) return;
 
         let cancelled = false;
-        setError(null);
+        setError(undefined);
 
         getSteps()
             .then((steps) => {
@@ -50,27 +50,27 @@ export default function TourScreen() {
     }, [pendingProgressError, retryCount]));
 
     function retryProgress() {
-        setStops(null);
-        setError(null);
+        setStops(undefined);
+        setError(undefined);
         setPendingProgressError(false);
         setRetryCount((count) => count + 1);
     }
 
-    const isComplete = stops !== null && stops.length > 0 && stops.every((stop) => stop.visited);
+    const isComplete = stops !== undefined && stops.length > 0 && stops.every((stop) => stop.visited);
     const intro = isComplete
         ? "Rondleiding is voltooid. Je kunt de bezochte stops opnieuw bekijken."
         : INTRO;
 
     return (
         <PageContainer footer={<Footer activeTab="tour" />}>
-            {user !== null && (
+            {user !== undefined && (
                 <AccountBar
                     name={user.name || user.email}
                     onOpenAccount={() => router.push("/account")}
                     onLogout={() => void handleLogout()}
                 />
             )}
-            {stops !== null ? (
+            {stops !== undefined ? (
                 <TourOverview
                     title={TITLE}
                     intro={intro}

@@ -23,18 +23,18 @@ export default function AccountScreen() {
     const updateProfileName = useAuthStore((state) => state.updateProfileName);
     const changePassword = useAuthStore((state) => state.changePassword);
     const [name, setName] = useState(user?.name ?? "");
-    const [profileMessage, setProfileMessage] = useState<SettingsFeedback | null>(null);
+    const [profileMessage, setProfileMessage] = useState<SettingsFeedback>();
     const [savingName, setSavingName] = useState(false);
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
-    const [passwordMessage, setPasswordMessage] = useState<SettingsFeedback | null>(null);
+    const [passwordMessage, setPasswordMessage] = useState<SettingsFeedback>();
     const [savingPassword, setSavingPassword] = useState(false);
-    const [deleteError, setDeleteError] = useState<string | null>(null);
+    const [deleteError, setDeleteError] = useState<string>();
     const [deleting, setDeleting] = useState(false);
     const [vibrationEnabled, setVibrationEnabled] = useState(true);
     const [vibrationReady, setVibrationReady] = useState(false);
     const [savingVibration, setSavingVibration] = useState(false);
-    const [vibrationMessage, setVibrationMessage] = useState<string | null>(null);
+    const [vibrationMessage, setVibrationMessage] = useState<string>();
 
     useEffect(() => {
         setName((currentName) => currentName.trim().length === 0 ? (user?.name ?? "") : currentName);
@@ -67,7 +67,7 @@ export default function AccountScreen() {
         const previousValue = vibrationEnabled;
         setVibrationEnabled(enabled);
         setSavingVibration(true);
-        setVibrationMessage(null);
+        setVibrationMessage(undefined);
 
         try {
             await saveVibrationEnabled(enabled);
@@ -87,7 +87,7 @@ export default function AccountScreen() {
         }
 
         setSavingName(true);
-        setProfileMessage(null);
+        setProfileMessage(undefined);
         try {
             await updateProfileName(name);
             setName(name.trim());
@@ -110,7 +110,7 @@ export default function AccountScreen() {
         }
 
         setSavingPassword(true);
-        setPasswordMessage(null);
+        setPasswordMessage(undefined);
         try {
             await changePassword(currentPassword, newPassword);
             setCurrentPassword("");
@@ -125,7 +125,7 @@ export default function AccountScreen() {
 
     async function handleDelete() {
         setDeleting(true);
-        setDeleteError(null);
+        setDeleteError(undefined);
         try {
             await deleteAccount();
             router.replace("/");
@@ -156,7 +156,7 @@ export default function AccountScreen() {
                     onSubmitEditing={() => void handleSaveName()}
                     testID="profile-name-input"
                 />
-                {profileMessage !== null && (profileMessage.type === "error"
+                {profileMessage !== undefined && (profileMessage.type === "error"
                     ? <FormError message={profileMessage.message} />
                     : <StatusMessage message={profileMessage.message} />)}
                 <Button
@@ -189,7 +189,7 @@ export default function AccountScreen() {
                     onSubmitEditing={() => void handleChangePassword()}
                     testID="new-password-input"
                 />
-                {passwordMessage !== null && (passwordMessage.type === "error"
+                {passwordMessage !== undefined && (passwordMessage.type === "error"
                     ? <FormError message={passwordMessage.message} />
                     : <StatusMessage message={passwordMessage.message} />)}
                 <Button
@@ -206,7 +206,7 @@ export default function AccountScreen() {
                     disabled={!vibrationReady || savingVibration}
                     onChange={(enabled) => void handleVibrationChange(enabled)}
                 />
-                {vibrationMessage !== null && <FormError message={vibrationMessage} />}
+                {vibrationMessage !== undefined && <FormError message={vibrationMessage} />}
             </SettingsSection>
             <SettingsSection
                 title="Account verwijderen"

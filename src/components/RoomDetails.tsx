@@ -5,17 +5,17 @@ import {MAX_HEADING_SCALE} from "@/constants/typography";
 
 type RoomDetailsProps = {
     title: string;
-    location?: string | null;
-    information?: string | null;
+    location?: string;
+    information?: string;
 }
 
 export function RoomDetails({title, location, information}: RoomDetailsProps) {
     return (
         <>
             {/* Restaurant and coffee lounge have no location in the database. */}
-            {location ? <Text weight="bold" style={styles.eyebrow}>Lokaal {location}</Text> : null}
+            {location !== undefined && <Text weight="bold" style={styles.eyebrow}>Lokaal {location}</Text>}
             <Text weight="bold" style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE}>{title}</Text>
-            {information ? <Text style={styles.information}>{information}</Text> : null}
+            {information !== undefined && <Text style={styles.information}>{information}</Text>}
         </>
     );
 }

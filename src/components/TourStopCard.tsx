@@ -16,9 +16,9 @@ export function TourStopCard({number, stop, onPress}: TourStopCardProps) {
     // Some stops (restaurant, coffee lounge) have no location.
     const label = [
         `Stop ${number}: ${stop.title}`,
-        stop.location ? `lokaal ${stop.location}` : null,
+        stop.location ? `lokaal ${stop.location}` : undefined,
         stop.visited ? "bezocht" : "nog niet bezocht",
-    ].filter((part) => part !== null).join(", ");
+    ].filter((part) => part !== undefined).join(", ");
 
     const content = (
         <>
@@ -27,7 +27,7 @@ export function TourStopCard({number, stop, onPress}: TourStopCardProps) {
             </View>
             <View style={styles.textContainer}>
                 <Text weight="medium" style={styles.title}>{stop.title}</Text>
-                {subtitle !== null && <Text style={styles.subtitle}>{subtitle}</Text>}
+                {subtitle !== undefined && <Text style={styles.subtitle}>{subtitle}</Text>}
             </View>
             {onPress !== undefined && (
                 <View testID={`tour-stop-arrow-${stop.id}`}>

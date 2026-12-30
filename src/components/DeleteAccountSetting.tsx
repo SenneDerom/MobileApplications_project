@@ -9,7 +9,7 @@ import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 type DeleteAccountSettingProps = {
     onDelete: () => void;
     isDeleting: boolean;
-    error: string | null;
+    error?: string;
 }
 
 // Two-step delete: the first tap asks for confirmation, the second deletes.
@@ -17,11 +17,11 @@ type DeleteAccountSettingProps = {
 export function DeleteAccountSetting({onDelete, isDeleting, error}: DeleteAccountSettingProps) {
     const [confirming, setConfirming] = useState(false);
 
-    useIosAnnouncement(confirming ? "Weet je het zeker?" : null);
+    useIosAnnouncement(confirming ? "Weet je het zeker?" : undefined);
 
     return (
         <>
-            {error !== null && <FormError message={error} />}
+            {error !== undefined && <FormError message={error} />}
             {confirming ? (
                 <>
                     <Text weight="medium" style={styles.warning} accessibilityRole="alert" accessibilityLiveRegion="polite">Weet je het zeker?</Text>

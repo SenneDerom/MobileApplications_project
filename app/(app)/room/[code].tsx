@@ -28,7 +28,7 @@ export default function RoomScreen() {
 
         getStepByCode(code ?? "")
             .then((step) => {
-                if (!cancelled) setState(step !== null ? {status: "loaded", step} : {status: "notFound"});
+                if (!cancelled) setState(step !== undefined ? {status: "loaded", step} : {status: "notFound"});
             })
             .catch((err: unknown) => {
                 console.error(err);
@@ -41,9 +41,9 @@ export default function RoomScreen() {
     }, [code]);
 
     // Save the scan and confirm the result from the database before allowing completion.
-    const stepId = state.status === "loaded" ? state.step.id : null;
+    const stepId = state.status === "loaded" ? state.step.id : undefined;
     useEffect(() => {
-        if (stepId === null) return;
+        if (stepId === undefined) return;
         const visitStepId = stepId;
         let cancelled = false;
         setVisitState({status: "saving"});
@@ -80,10 +80,10 @@ export default function RoomScreen() {
         }
     }
 
-    const step = state.status === "loaded" ? state.step : null;
+    const step = state.status === "loaded" ? state.step : undefined;
 
     // Without a loaded stop there is no visit to save, so scanning stays possible.
-    const actionState: RoomVisitState = step !== null ? visitState : {status: "incomplete"};
+    const actionState: RoomVisitState = step !== undefined ? visitState : {status: "incomplete"};
 
     function handleNext() {
         if (actionState.status === "complete") {
@@ -95,7 +95,7 @@ export default function RoomScreen() {
 
     return (
         <DetailPageContainer
-            header={<RoomHero onBack={goBack} scanned={step !== null} />}
+            header={<RoomHero onBack={goBack} scanned={step !== undefined} />}
             action={<RoomVisitActions state={actionState} onNext={handleNext} onRetry={retryVisit} />}
             footer={<Footer activeTab="tour" />}
         >
@@ -108,7 +108,7 @@ export default function RoomScreen() {
             {state.status === "error" && (
                 <StatusMessage message="De stop kon niet geladen worden. Controleer je internetverbinding en probeer opnieuw." />
             )}
-            {step !== null && (
+            {step !== undefined && (
                 <RoomDetails
                     title={step.title}
                     location={step.location}

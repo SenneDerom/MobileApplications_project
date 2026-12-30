@@ -10,18 +10,18 @@ import {useAuthStore} from "@/state/useAuthStore";
 
 const MIN_PASSWORD_LENGTH = 6;
 
-function validate(name: string, email: string, password: string): string | null {
+function validate(name: string, email: string, password: string): string | undefined {
     if (name.trim() === "") return "Vul je volledige naam in.";
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return "Vul een geldig e-mailadres in.";
     if (password.length < MIN_PASSWORD_LENGTH) return `Je wachtwoord moet minstens ${MIN_PASSWORD_LENGTH} tekens lang zijn.`;
-    return null;
+    return undefined;
 }
 
 export default function RegisterScreen() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState<string>();
     const register = useAuthStore((state) => state.register);
     const isLoading = useAuthStore((state) => state.isLoading);
     const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
@@ -31,7 +31,7 @@ export default function RegisterScreen() {
     async function handleRegister() {
         const invalid = validate(name, email, password);
         setError(invalid);
-        if (invalid !== null) return;
+        if (invalid !== undefined) return;
 
         try {
             await register(name, email, password);
@@ -81,7 +81,7 @@ export default function RegisterScreen() {
                 onSubmitEditing={() => void handleRegister()}
                 testID="password-input"
             />
-            {error !== null && <FormError message={error} />}
+            {error !== undefined && <FormError message={error} />}
             <Button
                 label="Registreren"
                 onPress={() => void handleRegister()}

@@ -69,6 +69,7 @@ Rules that already apply:
 - For text, use `Text` from `src/components/primitives/Text.tsx`, not the one from React Native. Its `weight` prop picks the Work Sans font, which `app/_layout.tsx` loads.
 - Text that visitors see is in Dutch, in the "je" form. Code, comments and documentation are in English.
 - Import with the `@/` alias for `src/`.
+- Use `undefined` for a missing value, never `null`. Convert a `null` from Supabase in `src/services/`. Compare with `null` only where React Native, Expo or a storage API returns it.
 - Handle loading, empty and error states. Show the visitor a clear Dutch message and never the raw error.
 - Give interactive elements an `accessibilityRole` and an `accessibilityLabel`. Touch targets are at least 48 high.
 - Text has a contrast of at least 4.5:1. On the red background, use only `COLORS.onPrimary`. For small red text on a light background, use `COLORS.primaryDark`.

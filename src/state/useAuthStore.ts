@@ -12,7 +12,7 @@ import {
 import type { User } from '../types/User';
 
 interface AuthState {
-  user: User | null;
+  user: User | undefined;
   isAuthenticated: boolean;
   // True once the saved session has been checked at app start.
   isInitialized: boolean;
@@ -29,7 +29,7 @@ interface AuthState {
 let initializeStarted = false;
 
 export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
+  user: undefined,
   isAuthenticated: false,
   isInitialized: false,
   isLoading: false,
@@ -40,14 +40,14 @@ export const useAuthStore = create<AuthState>((set) => ({
 
     try {
       const user = await getCurrentUser();
-      set({ user, isAuthenticated: user !== null });
+      set({ user, isAuthenticated: user !== undefined });
     } catch (error) {
       console.error(error);
     }
     set({ isInitialized: true });
 
     // Keeps the store in sync when the token refreshes or the session ends.
-    onAuthChange((user) => set({ user, isAuthenticated: user !== null }));
+    onAuthChange((user) => set({ user, isAuthenticated: user !== undefined }));
   },
 
   register: async (name, email, password) => {
@@ -82,11 +82,11 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   logout: async () => {
     await logoutService();
-    set({ user: null, isAuthenticated: false });
+    set({ user: undefined, isAuthenticated: false });
   },
 
   deleteAccount: async () => {
     await deleteAccountService();
-    set({ user: null, isAuthenticated: false });
+    set({ user: undefined, isAuthenticated: false });
   },
 }));

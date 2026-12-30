@@ -7,14 +7,14 @@ import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 type ScanSheetProps = {
     title: string;
     body: string;
-    error?: string | null;
+    error?: string;
     children?: React.ReactNode;
 }
 
 // White sheet at the bottom of the scan screen.
 export function ScanSheet({title, body, error, children}: ScanSheetProps) {
     const insets = useSafeAreaInsets();
-    useIosAnnouncement(error ?? null);
+    useIosAnnouncement(error);
 
     return (
         <ScrollView
@@ -24,7 +24,7 @@ export function ScanSheet({title, body, error, children}: ScanSheetProps) {
         >
             <Text weight="bold" style={styles.title}>{title}</Text>
             <Text style={styles.body}>{body}</Text>
-            {error ? <Text weight="medium" style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="assertive">{error}</Text> : null}
+            {error !== undefined && <Text weight="medium" style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="assertive">{error}</Text>}
             {children}
         </ScrollView>
     );

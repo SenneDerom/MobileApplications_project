@@ -18,7 +18,7 @@ type RoomVisitActionsProps = {
 }
 
 export function RoomVisitActions({state, onNext, onRetry}: RoomVisitActionsProps) {
-    useIosAnnouncement(state.status === "error" ? SAVE_ERROR : null);
+    useIosAnnouncement(state.status === "error" ? SAVE_ERROR : undefined);
 
     if (state.status === "error") {
         return (
