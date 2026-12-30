@@ -60,6 +60,14 @@ export async function login(email: string, password: string): Promise<User> {
   return toUser(data.user);
 }
 
+export async function updateProfileName(name: string): Promise<User> {
+  const { data, error } = await supabase.auth.updateUser({
+    data: { full_name: name.trim() },
+  });
+  if (error) throw toError(error);
+  return toUser(data.user);
+}
+
 // Revokes the refresh token on the server and removes the tokens from secure storage.
 export async function logout(): Promise<void> {
   const { error } = await supabase.auth.signOut();

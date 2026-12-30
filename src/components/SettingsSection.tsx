@@ -4,7 +4,7 @@ import {COLORS} from "@/constants/colors";
 type SettingsSectionProps = {
     title: string;
     description?: string;
-    children: React.ReactNode;
+    children?: React.ReactNode;
 }
 
 // White card with a title and a short explanation, for one group of settings.
