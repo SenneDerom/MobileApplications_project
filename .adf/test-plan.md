@@ -427,18 +427,19 @@ Critical path: log in, open a stop, confirm its visit is saved, and use the next
 | --- | --- | --- | --- | --- |
 | iOS phone | Not provided | Physical device | Open | |
 | iPad | Not provided | Physical device | Open | |
-| Android | Not provided | Physical device or emulator | Open | |
+| Android | OnePlus Nord CE3 Lite, Android 15 | Physical device | Scanning a stop and staying logged in passed; see the checks below | 30 December 2026 |
 
-Device availability is unknown; native verification remains an open risk.
+The Android checks were done by hand on the app built with `npm run android`. The app has not been checked on iOS yet, so that remains an open risk.
 
-| Check on each platform | Result |
+| Check | Result |
 | --- | --- |
-| Camera permission: allow, refuse, and refuse permanently | Open |
-| Scanning a real QR code and the torch | Open |
-| Offline, slow connection, and switching between Wi-Fi and mobile data | Open |
-| App to background and back, and full restart: still logged in and saved visit retained | Open |
-| Small phone, large phone, tablet and enlarged system text | Open |
-| Android: back button | Open |
+| Camera permission: allow, refuse, and refuse permanently | Android: refuse and then allow passed. Refusing permanently: open. iOS: open |
+| Scanning a real QR code and the torch | Android: passed. iOS: open |
+| Offline, slow connection, and switching between Wi-Fi and mobile data | Android: opening the tour offline and “Opnieuw proberen” after reconnecting passed. Slow connection and switching: open. iOS: open |
+| App to background and back, and full restart: still logged in and saved visit retained | Android: still logged in after a full restart passed. The rest: open. iOS: open |
+| Small phone, large phone, tablet and enlarged system text | Android: tour and settings with enlarged text passed after restarting the app (see the known limitation). Other screen sizes: open. iOS: open |
+| Status bar icons are readable on the scanner in light mode | Android: passed. iOS: open |
+| Android: back button | Passed on a stop page and in the settings |
 | iOS: swipe back | Open |
 | Room progress: interrupt the save, retry, then confirm the saved completion action | Open |
 | Completed-tour deep link, stop rereading, and scan-block message | Open |
@@ -446,9 +447,13 @@ Device availability is unknown; native verification remains an open risk.
 | Story_001: settings name field with enlarged text and the keyboard open | Open |
 | Story_001: profile name remains visible after restart; focus and activation keep the page usable | Open |
 | Story_002: password fields with enlarged text and the keyboard open | Open |
-| Story_003: vibration switch defaults, persistence, accessibility and enlarged text | Open |
-| Story_003: real-phone scan vibration on valid camera stop, unknown/manual code, and browser no-support behavior | Open |
+| Story_003: vibration switch defaults, persistence, accessibility and enlarged text | Android: settings with enlarged text passed. The rest: open. iOS: open |
+| Story_003: real-phone scan vibration on valid camera stop, unknown/manual code, and browser no-support behavior | Android: vibrates on a valid stop, and not when the switch is off: passed. The rest: open. iOS: open |
 | Story_002: successful password change remains logged in and rejects the old password | Open |
+
+Known limitation: when the visitor changes the text size of the phone while the app is open, Android
+shows text that is cut off until the app is closed and opened again. This is a bug in React Native
+with the new architecture: https://github.com/facebook/react-native/issues/52895.
 
 ## 4. User test
 
