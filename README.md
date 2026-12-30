@@ -118,11 +118,11 @@ Screens:
    ```sh
    npm install
    ```
-3. Create a `.env` file in the project root with the values of your Supabase project
+3. Copy the example settings to a `.env` file
    ```sh
-   EXPO_PUBLIC_SUPABASE_URL=your-project-url
-   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+   cp .env.example .env
    ```
+   The file already holds the URL and the public key of the Supabase project of this app, so you do not need your own project.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
