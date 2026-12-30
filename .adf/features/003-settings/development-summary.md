@@ -4,7 +4,8 @@
 
 ### Changed files
 
-- `app/(app)/account.tsx`: renamed the screen to Instellingen, added the ordered settings sections and profile-name form with validation, loading, success and error states.
+- `app/(app)/account.tsx`: renamed the screen to Instellingen, added the ordered settings sections and profile-name form with validation, loading, FormError failures and StatusMessage success feedback.
+- `src/components/SettingsPage.tsx`: added keyboard avoidance and handled keyboard taps for the settings screen.
 - `src/services/authService.ts`: added the auth metadata update for the visitor's full name.
 - `src/state/useAuthStore.ts`: added a shared profile-name update action that refreshes the logged-in user state.
 - `src/components/SettingsSection.tsx`: made section children optional so future settings sections can be laid out without placeholder content.
@@ -19,8 +20,8 @@
 | AC-004 | `updateProfileName` updates Supabase auth metadata and the Zustand user; the tour reads `user.name`, including after session restoration. |
 | AC-005 | A blank or spaces-only name shows Vul je volledige naam in. and no update is attempted. |
 | AC-006 | A rejected update leaves `name` unchanged in the field and only changes the auth user state after a successful response. |
-| AC-007 | Success and error text use `StatusMessage`, which provides assertive accessibility announcements. |
-| AC-008 | The existing scrollable settings page and text field remain usable with enlarged text and an open keyboard. |
+| AC-007 | Success messages use `StatusMessage` and errors use `FormError`; both provide assertive accessibility announcements. |
+| AC-008 | `SettingsPage` uses the AuthLayout `KeyboardAvoidingView` and `keyboardShouldPersistTaps="handled"` pattern around its scroll view. |
 | AC-009 | The existing `(app)` layout redirects unauthenticated visitors to `/login`. |
 
 ### Technical assumptions
@@ -35,8 +36,9 @@ None.
 
 ### Check results
 
-- `npx tsc --noEmit`: only the known Storybook `@storybook/react` module-resolution errors; no app or Story_001 errors remain.
+- `npx tsc --noEmit`: reports only the known Storybook `@storybook/react` module-resolution errors; no app errors.
 - `npx expo export -p web`: passed; `/account` was exported successfully.
+- `git diff --check`: passed.
 
 ### Known gaps
 
@@ -47,8 +49,9 @@ None.
 
 ### Changed files
 
-- `app/(app)/account.tsx`: added the current-password and new-password fields, Dutch validation, loading feedback, success/error feedback, and accessible test IDs.
-- `src/services/authService.ts`: verifies the current password through Supabase sign-in before calling `updateUser` with the new password.
+- `app/(app)/account.tsx`: added the current-password and new-password fields, Dutch validation, loading feedback, FormError failures, StatusMessage success feedback, and accessible test IDs.
+- `src/services/authService.ts`: verifies the current password through Supabase sign-in before calling `updateUser`; maps only `invalid_credentials` to the incorrect-current-password message and passes other verification errors through `toError`.
+- `src/components/SettingsPage.tsx`: added the same keyboard avoidance and handled keyboard taps used by AuthLayout.
 - `src/state/useAuthStore.ts`: exposes the password-change operation to the settings screen.
 
 ### Acceptance criteria
@@ -57,13 +60,13 @@ None.
 | --- | --- |
 | AC-010 | The Wachtwoord wijzigen section contains Huidig wachtwoord and Nieuw wachtwoord secure text fields. |
 | AC-011 | The change action disables and loads the button, verifies and updates the password, clears both fields, and announces Je wachtwoord is gewijzigd. on success. |
-| AC-012 | Supabase verification failure maps to Je huidige wachtwoord is fout. and `updateUser` is not called. |
+| AC-012 | Supabase `invalid_credentials` verification failure maps to Je huidige wachtwoord is fout. and `updateUser` is not called. |
 | AC-013 | New passwords shorter than 6 characters show the registration minimum-length message and no password update is attempted. |
 | AC-014 | A new password equal to the current password shows Kies een ander wachtwoord dan je huidige. and no update is attempted. |
-| AC-015 | If `updateUser` fails after verification, a Dutch generic auth error is shown and the server password remains unchanged. |
+| AC-015 | The incorrect-current-password message is limited to verification code `invalid_credentials`; other verification and update failures pass through `toError` and appear as `FormError`. |
 | AC-016 | Supabase updates the authenticated user's password; the session remains logged in, with the new password accepted and the old password rejected by normal login. |
-| AC-017 | Password success and error text use `StatusMessage`, which provides assertive accessibility announcements. |
-| AC-018 | The settings page scrolls and the text fields use the existing keyboard-compatible input component. |
+| AC-017 | Password success messages use `StatusMessage` and errors use `FormError`; both provide assertive accessibility announcements. |
+| AC-018 | `SettingsPage` uses the AuthLayout `KeyboardAvoidingView` and `keyboardShouldPersistTaps="handled"` pattern around its scroll view. |
 | AC-019 | The existing `(app)` layout redirects unauthenticated visitors to `/login`. |
 
 ### Technical assumptions
@@ -78,8 +81,10 @@ None.
 
 ### Check results
 
-- `npx tsc --noEmit`: only the known Storybook `@storybook/react` module-resolution errors; no app or Story_002 errors remain.
+- `npx tsc --noEmit`: reports only the known Storybook `@storybook/react` module-resolution errors; no app errors.
 - `npx expo export -p web`: passed; `/account` was exported successfully.
+- `npx cypress run --spec "cypress/e2e/settings.cy.ts"`: 11 passed, 1 failed. AC-012's Cypress stub returns `code: "invalid_credentials"` without the `x-supabase-api-version` response header; the installed Supabase client therefore does not expose that code and the specific error mapping is not exercised. Update the test stub to include a supported API-version header and rerun.
+- `git diff --check`: passed.
 
 ### Known gaps
 
@@ -92,7 +97,7 @@ None.
 
 - `src/lib/vibrationPreference.ts`: reads and writes the device-local vibration choice, defaulting to on when no choice is saved.
 - `src/components/VibrationSetting.tsx`: adds the accessible, labelled switch and a flexible layout for enlarged text.
-- `app/(app)/account.tsx`: loads and persists the switch choice, with Dutch loading-failure and save-failure feedback.
+- `app/(app)/account.tsx`: loads and persists the switch choice, with Dutch loading-failure and save-failure feedback rendered by `FormError`.
 - `app/(app)/scan.tsx`: vibrates briefly only after a camera scan resolves to a valid stop, when enabled and vibration is available.
 
 ### Acceptance criteria
@@ -100,7 +105,7 @@ None.
 | Acceptance criterion | Implementation |
 | --- | --- |
 | AC-020 | `getVibrationEnabled` defaults to on when the device has no saved choice. |
-| AC-021 | The App section switch immediately reflects changes and saves them through `saveVibrationEnabled`. |
+| AC-021 | The App section switch immediately reflects changes and saves them through `saveVibrationEnabled`; storage errors use the accessible `FormError` component. |
 | AC-022 | The preference uses device storage, independent of the authenticated account, and survives reload/logout. |
 | AC-023 | `scan.tsx` checks the saved preference and vibrates for 100 ms only after a camera scan matches a stop. |
 | AC-024 | Unknown matches return before vibration; manual code submission passes `fromCamera: false` and does not vibrate. |
@@ -121,9 +126,9 @@ None.
 
 ### Check results
 
-- `npx tsc --noEmit`: only the known Storybook `@storybook/react` module-resolution errors; no app errors.
+- `npx tsc --noEmit`: reports only the known Storybook `@storybook/react` module-resolution errors; no app errors.
 - `npx expo export -p web`: passed; `/account` and `/scan` exported.
-- `npx cypress run --spec "cypress/e2e/settings.cy.ts"`: passed, 12/12 tests.
+- `npx cypress run --spec "cypress/e2e/settings.cy.ts"`: 11 passed, 1 failed; the AC-012 test stub omits the Supabase API-version header needed for its `invalid_credentials` code to be recognized.
 - `git diff --check`: passed.
 
 ### Known gaps
