@@ -20,6 +20,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   validation_failed: 'Controleer je e-mailadres en wachtwoord.',
   over_request_rate_limit: 'Te veel pogingen. Wacht even en probeer opnieuw.',
   over_email_send_rate_limit: 'Te veel pogingen. Wacht even en probeer opnieuw.',
+  current_password_incorrect: 'Je huidige wachtwoord is fout.',
+  password_same_as_current: 'Kies een ander wachtwoord dan je huidige.',
 };
 
 const GENERIC_ERROR = 'Er ging iets mis. Controleer je internetverbinding en probeer opnieuw.';
@@ -66,6 +68,17 @@ export async function updateProfileName(name: string): Promise<User> {
   });
   if (error) throw toError(error);
   return toUser(data.user);
+}
+
+export async function changePassword(email: string, currentPassword: string, newPassword: string): Promise<void> {
+  const { error: verificationError } = await supabase.auth.signInWithPassword({
+    email: email.trim(),
+    password: currentPassword,
+  });
+  if (verificationError) throw new Error(ERROR_MESSAGES.current_password_incorrect);
+
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  if (error) throw toError(error);
 }
 
 // Revokes the refresh token on the server and removes the tokens from secure storage.

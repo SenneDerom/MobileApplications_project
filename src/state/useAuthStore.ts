@@ -6,6 +6,7 @@ import {
   logout as logoutService,
   onAuthChange,
   register as registerService,
+  changePassword as changePasswordService,
   updateProfileName as updateProfileNameService,
 } from '../services/authService';
 import type { User } from '../types/User';
@@ -20,6 +21,7 @@ interface AuthState {
   register: (name: string, email: string, password: string) => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
   updateProfileName: (name: string) => Promise<void>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<void>;
   logout: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 }
@@ -71,6 +73,11 @@ export const useAuthStore = create<AuthState>((set) => ({
   updateProfileName: async (name) => {
     const user = await updateProfileNameService(name);
     set({ user, isAuthenticated: true });
+  },
+
+  changePassword: async (currentPassword, newPassword) => {
+    const email = (useAuthStore.getState().user?.email ?? '').trim();
+    await changePasswordService(email, currentPassword, newPassword);
   },
 
   logout: async () => {

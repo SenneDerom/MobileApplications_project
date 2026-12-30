@@ -32,7 +32,7 @@ Logged-in visitors can change their profile name and password, and control wheth
 | Story | Title | Depends on | Status |
 | --- | --- | --- | --- |
 | Story_001 | Change my name | None | Developed |
-| Story_002 | Change my password | Story_001 | ToDo |
+| Story_002 | Change my password | Story_001 | Developed |
 | Story_003 | Vibrate on scan | Story_001 | ToDo |
 
 ### Story_001: Change my name
