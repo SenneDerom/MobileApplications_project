@@ -1,4 +1,5 @@
-import {Pressable, StyleSheet, Text, View} from "react-native";
+import {Pressable, StyleSheet, View} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type VibrationSettingProps = {
@@ -11,7 +12,7 @@ export function VibrationSetting({enabled, disabled, onChange}: VibrationSetting
     return (
         <View style={styles.row}>
             <View style={styles.textContainer}>
-                <Text style={styles.label}>Trillen bij scannen</Text>
+                <Text weight="medium" style={styles.label}>Trillen bij scannen</Text>
                 <Text style={styles.description}>Je telefoon trilt kort als de camera een stop herkent.</Text>
             </View>
             <Pressable
@@ -45,13 +46,11 @@ const styles = StyleSheet.create({
     label: {
         color: COLORS.onCard,
         fontSize: 16,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 24,
     },
     description: {
         color: COLORS.onCardMuted,
         fontSize: 14,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 20,
     },
     switchTarget: {

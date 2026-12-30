@@ -1,6 +1,7 @@
-import {View, Text, StyleSheet} from "react-native";
+import {View, StyleSheet} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
 import {ProgressBar} from "@/components/ProgressBar";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type TourProgressCardProps = {
@@ -15,7 +16,7 @@ export function TourProgressCard({visited, total, remainingMinutes}: TourProgres
     return (
         <View style={styles.card}>
             <View style={styles.row}>
-                <Text style={styles.title}>{progressLabel}</Text>
+                <Text weight="medium" style={styles.title}>{progressLabel}</Text>
                 {remainingMinutes !== undefined && (
                     <View style={styles.time} accessible accessibilityLabel={`Nog ongeveer ${remainingMinutes} minuten`}>
                         <Icon name="time-outline" size={16} color={COLORS.onCardMuted} />
@@ -50,7 +51,6 @@ const styles = StyleSheet.create({
         flex: 1,
         color: COLORS.onCard,
         fontSize: 16,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 22,
     },
     time: {
@@ -61,7 +61,6 @@ const styles = StyleSheet.create({
     timeText: {
         color: COLORS.onCardMuted,
         fontSize: 14,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 20,
     },
 });

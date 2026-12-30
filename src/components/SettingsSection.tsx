@@ -1,4 +1,5 @@
-import {StyleSheet, Text, View} from "react-native";
+import {StyleSheet, View} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type SettingsSectionProps = {
@@ -12,7 +13,7 @@ export function SettingsSection({title, description, children}: SettingsSectionP
     return (
         <View style={styles.card}>
             <View style={styles.header}>
-                <Text style={styles.title} accessibilityRole="header">{title}</Text>
+                <Text weight="bold" style={styles.title} accessibilityRole="header">{title}</Text>
                 {description !== undefined && <Text style={styles.description}>{description}</Text>}
             </View>
             {children}
@@ -33,13 +34,11 @@ const styles = StyleSheet.create({
     title: {
         color: COLORS.onCard,
         fontSize: 18,
-        fontFamily: "WorkSans_700Bold",
         lineHeight: 24,
     },
     description: {
         color: COLORS.onCardMuted,
         fontSize: 14,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 20,
     },
 });

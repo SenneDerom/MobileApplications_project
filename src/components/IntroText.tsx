@@ -1,4 +1,5 @@
-import {View, Text, StyleSheet} from "react-native";
+import {View, StyleSheet} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import {MAX_HEADING_SCALE} from "@/constants/typography";
 
@@ -10,7 +11,7 @@ type IntroTextProps = {
 export function IntroText({title, body}: IntroTextProps) {
     return (
         <View style={styles.content}>
-            <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE}>{title}</Text>
+            <Text weight="bold" style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE}>{title}</Text>
             <Text style={styles.body}>{body}</Text>
         </View>
     );
@@ -26,7 +27,6 @@ const styles = StyleSheet.create({
     title: {
         color: COLORS.onPrimary,
         fontSize: 32,
-        fontFamily: "WorkSans_700Bold",
         lineHeight: 38,
         textAlign: "center",
         marginBottom: 12,
@@ -34,7 +34,6 @@ const styles = StyleSheet.create({
     body: {
         color: COLORS.onPrimary,
         fontSize: 15,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 22,
         textAlign: "center",
     },

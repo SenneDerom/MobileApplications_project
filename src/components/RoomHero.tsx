@@ -1,7 +1,8 @@
-import {StyleSheet, Text, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {RoundIconButton} from "@/components/RoundIconButton";
 import {Icon} from "@/components/primitives/Icon";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type RoomHeroProps = {
@@ -27,7 +28,7 @@ export function RoomHero({onBack, scanned}: RoomHeroProps) {
             {scanned && (
                 <View style={styles.badge}>
                     <Icon name="checkmark-circle" size={16} color={COLORS.onPrimary} />
-                    <Text style={styles.badgeLabel}>Gescand</Text>
+                    <Text weight="medium" style={styles.badgeLabel}>Gescand</Text>
                 </View>
             )}
         </View>
@@ -60,6 +61,5 @@ const styles = StyleSheet.create({
     badgeLabel: {
         color: COLORS.onPrimary,
         fontSize: 13,
-        fontFamily: "WorkSans_600SemiBold",
     },
 });

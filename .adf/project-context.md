@@ -65,7 +65,8 @@ Rules that already apply:
 
 - Styles go only in components, never in files under `app/`. Screens do not pass colours either: use a prop such as `variant` on `Button`.
 - Reuse an existing component before making a new one.
-- Take colours from `COLORS`. Use the Work Sans fonts, which `app/_layout.tsx` loads. Load a new weight there first.
+- Take colours from `COLORS`.
+- For text, use `Text` from `src/components/primitives/Text.tsx`, not the one from React Native. Its `weight` prop picks the Work Sans font, which `app/_layout.tsx` loads.
 - Text that visitors see is in Dutch, in the "je" form. Code, comments and documentation are in English.
 - Import with the `@/` alias for `src/`.
 - Handle loading, empty and error states. Show the visitor a clear Dutch message and never the raw error.

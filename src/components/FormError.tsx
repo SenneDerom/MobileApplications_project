@@ -1,5 +1,6 @@
-import {StyleSheet, Text, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 
@@ -14,7 +15,7 @@ export function FormError({message}: FormErrorProps) {
     return (
         <View style={styles.box} accessibilityRole="alert" accessibilityLiveRegion="assertive">
             <Icon name="alert-circle" size={20} color={COLORS.error} />
-            <Text style={styles.message}>{message}</Text>
+            <Text weight="medium" style={styles.message}>{message}</Text>
         </View>
     );
 }
@@ -35,7 +36,6 @@ const styles = StyleSheet.create({
         flex: 1,
         color: COLORS.error,
         fontSize: 15,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 20,
     },
 });

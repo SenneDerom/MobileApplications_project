@@ -1,4 +1,5 @@
-import {Pressable, StyleSheet, Text} from "react-native";
+import {Pressable, StyleSheet} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type TextLinkProps = {
@@ -11,7 +12,7 @@ type TextLinkProps = {
 export function TextLink({label, onPress, testID}: TextLinkProps) {
     return (
         <Pressable onPress={onPress} style={styles.link} accessibilityRole="link" accessibilityLabel={label} testID={testID}>
-            <Text style={styles.label}>{label}</Text>
+            <Text weight="medium" style={styles.label}>{label}</Text>
         </Pressable>
     );
 }
@@ -26,7 +27,6 @@ const styles = StyleSheet.create({
         textAlign: "center",
         color: COLORS.onPrimary,
         fontSize: 15,
-        fontFamily: "WorkSans_600SemiBold",
         textDecorationLine: "underline",
     },
 });

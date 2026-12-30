@@ -1,4 +1,5 @@
-import {ActivityIndicator, Pressable, StyleSheet, Text, View} from "react-native";
+import {ActivityIndicator, Pressable, StyleSheet, View} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 
@@ -22,7 +23,7 @@ export function RoomVisitActions({state, onNext, onRetry}: RoomVisitActionsProps
     if (state.status === "error") {
         return (
             <View style={styles.error}>
-                <Text style={styles.errorText} accessibilityRole="alert" accessibilityLiveRegion="assertive">
+                <Text weight="medium" style={styles.errorText} accessibilityRole="alert" accessibilityLiveRegion="assertive">
                     {SAVE_ERROR}
                 </Text>
                 <Pressable
@@ -32,7 +33,7 @@ export function RoomVisitActions({state, onNext, onRetry}: RoomVisitActionsProps
                     accessibilityLabel="Voortgang opnieuw proberen"
                     testID="retry-visit-button"
                 >
-                    <Text style={styles.retryLabel}>Opnieuw proberen</Text>
+                    <Text weight="medium" style={styles.retryLabel}>Opnieuw proberen</Text>
                 </Pressable>
             </View>
         );
@@ -53,7 +54,7 @@ export function RoomVisitActions({state, onNext, onRetry}: RoomVisitActionsProps
             {state.status === "saving" ? (
                 <ActivityIndicator size="small" color={COLORS.onPrimary} accessibilityLabel="Voortgang opslaan" />
             ) : (
-                <Text style={styles.nextLabel}>
+                <Text weight="medium" style={styles.nextLabel}>
                     {complete ? "Rondleiding afronden" : "Scan volgende QR-code"}
                 </Text>
             )}
@@ -68,7 +69,6 @@ const styles = StyleSheet.create({
     errorText: {
         color: COLORS.error,
         fontSize: 14,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 20,
     },
     retryButton: {
@@ -85,7 +85,6 @@ const styles = StyleSheet.create({
         textAlign: "center",
         color: COLORS.primary,
         fontSize: 15,
-        fontFamily: "WorkSans_600SemiBold",
     },
     nextButton: {
         minHeight: 52,
@@ -103,6 +102,5 @@ const styles = StyleSheet.create({
         textAlign: "center",
         color: COLORS.onPrimary,
         fontSize: 16,
-        fontFamily: "WorkSans_600SemiBold",
     },
 });

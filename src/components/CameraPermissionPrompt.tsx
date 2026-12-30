@@ -1,5 +1,6 @@
-import {StyleSheet, Text, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {Button} from "@/components/Button";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type CameraPermissionPromptProps = {
@@ -31,7 +32,6 @@ const styles = StyleSheet.create({
     text: {
         color: COLORS.onPrimary,
         fontSize: 15,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 22,
         textAlign: "center",
     },

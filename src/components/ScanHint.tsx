@@ -1,4 +1,5 @@
-import {ActivityIndicator, StyleSheet, Text} from "react-native";
+import {ActivityIndicator, StyleSheet} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type ScanHintProps = {
@@ -18,7 +19,6 @@ const styles = StyleSheet.create({
     hint: {
         color: COLORS.onPrimary,
         fontSize: 13,
-        fontFamily: "WorkSans_400Regular",
         textAlign: "center",
     },
 });

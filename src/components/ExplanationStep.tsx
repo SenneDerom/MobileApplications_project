@@ -1,4 +1,5 @@
-import {View, Text, StyleSheet} from "react-native";
+import {View, StyleSheet} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import {MAX_FIXED_SPACE_SCALE} from "@/constants/typography";
 
@@ -19,10 +20,10 @@ export function ExplanationStep({number, title, description}: ExplanationStepPro
             accessibilityLabel={`Stap ${number}: ${title}. ${description}`}
         >
             <View style={styles.badge} aria-hidden>
-                <Text style={styles.badgeText} maxFontSizeMultiplier={MAX_FIXED_SPACE_SCALE}>{number}</Text>
+                <Text weight="bold" style={styles.badgeText} maxFontSizeMultiplier={MAX_FIXED_SPACE_SCALE}>{number}</Text>
             </View>
             <View style={styles.textContainer}>
-                <Text style={styles.title}>{title}</Text>
+                <Text weight="medium" style={styles.title}>{title}</Text>
                 <Text style={styles.description}>{description}</Text>
             </View>
         </View>
@@ -54,7 +55,6 @@ const styles = StyleSheet.create({
     badgeText: {
         color: COLORS.onPrimary,
         fontSize: 15,
-        fontFamily: "WorkSans_700Bold",
     },
     textContainer: {
         flex: 1,
@@ -62,14 +62,12 @@ const styles = StyleSheet.create({
     title: {
         color: COLORS.onCard,
         fontSize: 16,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 22,
         marginBottom: 2,
     },
     description: {
         color: COLORS.onCardMuted,
         fontSize: 14,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 20,
     },
 });

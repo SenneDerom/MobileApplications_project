@@ -1,4 +1,5 @@
-import {ActivityIndicator, Pressable, Text, StyleSheet} from "react-native";
+import {ActivityIndicator, Pressable, StyleSheet} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 // light: white button. primary: red button. outline: red button with a white border. soft: pale red button.
@@ -48,7 +49,7 @@ export function Button({
             {isLoading ? (
                 <ActivityIndicator color={labelColor} />
             ) : (
-                <Text style={[styles.label, {color: labelColor}]}>
+                <Text weight="medium" style={[styles.label, {color: labelColor}]}>
                     {label}
                 </Text>
             )}
@@ -99,7 +100,6 @@ const styles = StyleSheet.create({
     label: {
         textAlign: "center",
         fontSize: 15,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 22,
     },
 });

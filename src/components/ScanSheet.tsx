@@ -1,5 +1,6 @@
-import {ScrollView, StyleSheet, Text} from "react-native";
+import {ScrollView, StyleSheet} from "react-native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 
@@ -21,9 +22,9 @@ export function ScanSheet({title, body, error, children}: ScanSheetProps) {
             contentContainerStyle={[styles.content, {paddingBottom: insets.bottom + 24}]}
             keyboardShouldPersistTaps="handled"
         >
-            <Text style={styles.title}>{title}</Text>
+            <Text weight="bold" style={styles.title}>{title}</Text>
             <Text style={styles.body}>{body}</Text>
-            {error ? <Text style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="assertive">{error}</Text> : null}
+            {error ? <Text weight="medium" style={styles.error} accessibilityRole="alert" accessibilityLiveRegion="assertive">{error}</Text> : null}
             {children}
         </ScrollView>
     );
@@ -46,19 +47,16 @@ const styles = StyleSheet.create({
     title: {
         color: COLORS.onCard,
         fontSize: 18,
-        fontFamily: "WorkSans_700Bold",
         lineHeight: 24,
     },
     body: {
         color: COLORS.onCardMuted,
         fontSize: 14,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 21,
     },
     error: {
         color: COLORS.primary,
         fontSize: 14,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 20,
     },
 });

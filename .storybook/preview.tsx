@@ -1,3 +1,4 @@
+import './fonts.css';
 import React from 'react';
 import type { Preview } from '@storybook/react';
 import { View } from 'react-native';

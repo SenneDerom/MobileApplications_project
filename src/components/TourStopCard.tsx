@@ -1,6 +1,7 @@
-import {Pressable, View, Text, StyleSheet} from "react-native";
+import {Pressable, View, StyleSheet} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
 import {TourStopBadge} from "@/components/TourStopBadge";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import type {Step} from "@/types/Step";
 
@@ -25,7 +26,7 @@ export function TourStopCard({number, stop, onPress}: TourStopCardProps) {
                 <TourStopBadge number={number} visited={stop.visited} />
             </View>
             <View style={styles.textContainer}>
-                <Text style={styles.title}>{stop.title}</Text>
+                <Text weight="medium" style={styles.title}>{stop.title}</Text>
                 {subtitle !== null && <Text style={styles.subtitle}>{subtitle}</Text>}
             </View>
             {onPress !== undefined && (
@@ -87,13 +88,11 @@ const styles = StyleSheet.create({
     title: {
         color: COLORS.onCard,
         fontSize: 16,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 22,
     },
     subtitle: {
         color: COLORS.onCardMuted,
         fontSize: 13,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 18,
     },
 });

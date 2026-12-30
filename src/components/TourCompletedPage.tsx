@@ -1,6 +1,7 @@
-import {StyleSheet, Text, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
 import {PageContainer} from "@/components/PageContainer";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import {MAX_HEADING_SCALE} from "@/constants/typography";
 
@@ -16,7 +17,7 @@ export function TourCompletedPage({visited, total}: TourCompletedPageProps) {
                 <View style={styles.checkCircle} testID="tour-completed-check">
                     <Icon name="checkmark" size={56} color={COLORS.primary} />
                 </View>
-                <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE} testID="tour-completed-title">
+                <Text weight="bold" style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE} testID="tour-completed-title">
                     Proficiat, rondleiding voltooid!
                 </Text>
                 <Text
@@ -51,14 +52,12 @@ const styles = StyleSheet.create({
     title: {
         color: COLORS.onPrimary,
         fontSize: 28,
-        fontFamily: "WorkSans_700Bold",
         lineHeight: 36,
         textAlign: "center",
     },
     count: {
         color: COLORS.onPrimary,
         fontSize: 16,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 24,
         textAlign: "center",
     },

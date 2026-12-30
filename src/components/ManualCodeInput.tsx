@@ -1,4 +1,5 @@
-import {Pressable, StyleSheet, Text, TextInput, View} from "react-native";
+import {Pressable, StyleSheet, TextInput, View} from "react-native";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type ManualCodeInputProps = {
@@ -34,7 +35,7 @@ export function ManualCodeInput({value, onChange, onSubmit, disabled}: ManualCod
                 accessibilityLabel="Open stop"
                 accessibilityState={{disabled: submitDisabled}}
             >
-                <Text style={styles.label}>Open</Text>
+                <Text weight="medium" style={styles.label}>Open</Text>
             </Pressable>
         </View>
     );
@@ -71,6 +72,5 @@ const styles = StyleSheet.create({
     label: {
         color: COLORS.onPrimary,
         fontSize: 15,
-        fontFamily: "WorkSans_600SemiBold",
     },
 });

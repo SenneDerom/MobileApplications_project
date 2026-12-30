@@ -1,6 +1,7 @@
 import {useState} from "react";
-import {Pressable, StyleSheet, Text, TextInput, View, type TextInputProps} from "react-native";
+import {Pressable, StyleSheet, TextInput, View, type TextInputProps} from "react-native";
 import {Icon} from "@/components/primitives/Icon";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type TextFieldProps = {
@@ -24,7 +25,7 @@ export function TextField({label, autoCapitalize = "none", secureTextEntry = fal
 
     return (
         <View style={styles.field}>
-            <Text style={styles.label}>{label}</Text>
+            <Text weight="medium" style={styles.label}>{label}</Text>
             <View style={styles.inputRow}>
                 <TextInput
                     {...inputProps}
@@ -59,7 +60,6 @@ const styles = StyleSheet.create({
     label: {
         color: COLORS.onCard,
         fontSize: 14,
-        fontFamily: "WorkSans_600SemiBold",
     },
     inputRow: {
         flexDirection: "row",

@@ -1,6 +1,7 @@
-import {StyleSheet, Text, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import {RoundIconButton} from "@/components/RoundIconButton";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 
 type ScannerTopBarProps = {
@@ -23,7 +24,7 @@ export function ScannerTopBar({title, onClose, showTorch, torchOn, onToggleTorch
                 backgroundColor={COLORS.scannerButton}
                 iconColor={COLORS.onPrimary}
             />
-            <Text style={styles.title} accessibilityRole="header">{title}</Text>
+            <Text weight="medium" style={styles.title} accessibilityRole="header">{title}</Text>
             {showTorch ? (
                 <RoundIconButton
                     icon={torchOn ? "flash" : "flash-outline"}
@@ -52,7 +53,6 @@ const styles = StyleSheet.create({
         textAlign: "center",
         color: COLORS.onPrimary,
         fontSize: 16,
-        fontFamily: "WorkSans_600SemiBold",
     },
     // Keeps the title centred when the torch button is hidden.
     spacer: {

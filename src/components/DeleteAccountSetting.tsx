@@ -1,7 +1,8 @@
 import {useState} from "react";
-import {StyleSheet, Text} from "react-native";
+import {StyleSheet} from "react-native";
 import {Button} from "@/components/Button";
 import {FormError} from "@/components/FormError";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import {useIosAnnouncement} from "@/lib/useIosAnnouncement";
 
@@ -23,7 +24,7 @@ export function DeleteAccountSetting({onDelete, isDeleting, error}: DeleteAccoun
             {error !== null && <FormError message={error} />}
             {confirming ? (
                 <>
-                    <Text style={styles.warning} accessibilityRole="alert" accessibilityLiveRegion="polite">Weet je het zeker?</Text>
+                    <Text weight="medium" style={styles.warning} accessibilityRole="alert" accessibilityLiveRegion="polite">Weet je het zeker?</Text>
                     <Button
                         label="Ja, verwijder mijn account"
                         onPress={onDelete}
@@ -55,6 +56,5 @@ const styles = StyleSheet.create({
     warning: {
         color: COLORS.error,
         fontSize: 15,
-        fontFamily: "WorkSans_600SemiBold",
     },
 });

@@ -1,5 +1,6 @@
-import {ScrollView, Text, StyleSheet, View} from "react-native";
+import {ScrollView, StyleSheet, View} from "react-native";
 import {ExplanationStep} from "@/components/ExplanationStep";
+import {Text} from "@/components/primitives/Text";
 import {COLORS} from "@/constants/colors";
 import {MAX_HEADING_SCALE} from "@/constants/typography";
 
@@ -19,7 +20,7 @@ type StepListProps = {
 export function StepList({title, intro, steps, footer, children}: StepListProps) {
     return (
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-            <Text style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE}>{title}</Text>
+            <Text weight="bold" style={styles.title} accessibilityRole="header" maxFontSizeMultiplier={MAX_HEADING_SCALE}>{title}</Text>
             {intro !== undefined && <Text style={styles.intro}>{intro}</Text>}
 
             <View style={styles.list} role="list">
@@ -28,7 +29,7 @@ export function StepList({title, intro, steps, footer, children}: StepListProps)
                 ))}
             </View>
 
-            {footer !== undefined && <Text style={styles.footer}>{footer}</Text>}
+            {footer !== undefined && <Text weight="medium" style={styles.footer}>{footer}</Text>}
 
             {children}
         </ScrollView>
@@ -52,14 +53,12 @@ const styles = StyleSheet.create({
     title: {
         color: COLORS.onPrimary,
         fontSize: 36,
-        fontFamily: "WorkSans_700Bold",
         lineHeight: 42,
         textAlign: "center",
     },
     intro: {
         color: COLORS.onPrimary,
         fontSize: 15,
-        fontFamily: "WorkSans_400Regular",
         lineHeight: 22,
         textAlign: "center",
         marginBottom: 16,
@@ -67,7 +66,6 @@ const styles = StyleSheet.create({
     footer: {
         color: COLORS.onPrimary,
         fontSize: 18,
-        fontFamily: "WorkSans_600SemiBold",
         lineHeight: 24,
         textAlign: "center",
         marginTop: 8,

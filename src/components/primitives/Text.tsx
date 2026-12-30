@@ -1,32 +1,34 @@
-import { Text as RNText, StyleSheet } from 'react-native';
+import { Text as RNText, StyleSheet, type TextProps as RNTextProps } from 'react-native';
 
-interface TextProps {
-  children: React.ReactNode;
+// Accepts every prop of the React Native Text, such as accessibilityRole and numberOfLines.
+interface TextProps extends RNTextProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   weight?: 'normal' | 'medium' | 'bold';
   color?: string;
   align?: 'left' | 'center' | 'right';
-  numberOfLines?: number;
 }
 
 export function Text({
   children,
-  size = 'md',
+  style,
+  // A component with its own style also sets its own text size there.
+  size = style === undefined ? 'md' : undefined,
   weight = 'normal',
   color,
-  align = 'left',
-  numberOfLines,
+  align,
+  ...textProps
 }: TextProps) {
   return (
     <RNText
+      {...textProps}
       style={[
         styles.base,
-        styles[size],
+        size !== undefined && styles[size],
         styles[weight],
-        { textAlign: align },
+        align !== undefined && { textAlign: align },
         color !== undefined && { color },
+        style,
       ]}
-      numberOfLines={numberOfLines}
     >
       {children}
     </RNText>
@@ -41,7 +43,9 @@ const styles = StyleSheet.create({
   md: { fontSize: 14, lineHeight: 20 },
   lg: { fontSize: 16, lineHeight: 24 },
   xl: { fontSize: 20, lineHeight: 28 },
-  normal: { fontWeight: '400' },
-  medium: { fontWeight: '500' },
-  bold: { fontWeight: '700' },
+  // Work Sans has one font file per weight, loaded in app/_layout.tsx. Do not add a fontWeight:
+  // iOS can then pick another file than the one named here.
+  normal: { fontFamily: 'WorkSans_400Regular' },
+  medium: { fontFamily: 'WorkSans_600SemiBold' },
+  bold: { fontFamily: 'WorkSans_700Bold' },
 });
