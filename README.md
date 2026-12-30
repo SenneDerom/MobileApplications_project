@@ -44,6 +44,10 @@
       </ul>
     </li>
     <li><a href="#usage">Usage</a></li>
+    <li><a href="#test-account">Test Account</a></li>
+    <li><a href="#native-feature-camera">Native Feature: Camera</a></li>
+    <li><a href="#settings-screen">Settings Screen</a></li>
+    <li><a href="#adf-and-agents">ADF and Agents</a></li>
     <li><a href="#project-structure">Project Structure</a></li>
     <li><a href="#roadmap">Roadmap</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -70,7 +74,7 @@ Screens:
 | `/tour` | `app/(app)/tour.tsx` | All stops and the progress of the visitor (login needed) |
 | `/scan` | `app/(app)/scan.tsx` | Scan a QR code or type the code by hand (login needed) |
 | `/room/[code]` | `app/(app)/room/[code].tsx` | Information about one stop (login needed) |
-| `/account` | `app/(app)/account.tsx` | Delete your account and progress (login needed) |
+| `/account` | `app/(app)/account.tsx` | Settings: change your name, password and vibration, or delete your account (login needed) |
 | `/tour-completed` | `app/(app)/tour-completed.tsx` | End of the tour, when all stops are visited (login needed) |
 
 📄 **App idea:** see [IDEA.md](IDEA.md) for the target audience, roadmap and competitors.
@@ -101,7 +105,7 @@ Screens:
 ### Prerequisites
 
 * [Node.js](https://nodejs.org/) (LTS) with npm
-* *Optional:* the [Expo Go](https://expo.dev/go) app on your phone to run the app on a real device
+* *Optional, to run the app on a phone:* Android Studio with the Android SDK for `npm run android`, or the [Expo Go](https://expo.dev/go) version for SDK 52
 
 ### Installation
 
@@ -131,6 +135,7 @@ Screens:
 |---------|--------------|
 | `npm start` | Starts the Expo dev server. Press `w` for web, `a` for Android, `i` for iOS, or scan the QR code with Expo Go |
 | `npm run web` | Starts the dev server and opens the web version (http://localhost:8081) |
+| `npm run android` | Builds the Android app and opens it on a connected phone or emulator |
 | `npm run tunnel` | Starts the dev server through a tunnel (when your phone is not on the same network) |
 | `npm run storybook` | Starts Storybook on http://localhost:6006 to browse the UI components |
 | `npm run build-storybook` | Builds a static Storybook into `storybook-static/` |
@@ -152,22 +157,111 @@ The app is available at https://sennederom.github.io/MobileApplications_project/
 
 
 
+<!-- TEST ACCOUNT -->
+## Test Account
+
+Log in with this account to test the app:
+
+| Email | Password |
+|-------|----------|
+| `test@connect.be` | `#Test123#` |
+
+You can also create your own account with **Registreren**. No email confirmation is needed.
+
+> The scanner is closed once all 16 stops are visited. If that happened with the test account, register a new account to scan again.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+
+<!-- NATIVE FEATURE -->
+## Native Feature: Camera
+
+The app uses the **camera** of the phone (`expo-camera`) to scan the QR codes on the signs around the campus. It asks for camera permission, recognises a QR code automatically and can turn on the torch in the dark. The phone vibrates briefly when it recognises a stop.
+
+The code is in `app/(app)/scan.tsx` and `src/components/ScannerCamera.tsx`.
+
+**How to test it**
+
+Show this page on a computer screen and use the app on a phone.
+
+1. Log in with the [test account](#test-account).
+2. Press the scan button in the middle of the footer.
+3. Press **Geef toegang tot camera** and allow the camera.
+4. Point the camera at the QR code on one of the signs below.
+5. The phone vibrates and the page of that stop opens by itself.
+6. Go to **Rondleiding** in the footer. The stop is now marked as visited.
+
+These are the signs of all 16 stops. Click a sign to open it at full size, so that the camera sees only one QR code. The text below each sign is the code to type by hand.
+
+| | | | |
+|:-:|:-:|:-:|:-:|
+| <img src="public/qr-codes/onthaal.png" alt="Sign with the QR code of the stop Onthaal" width="200"><br>`onthaal` | <img src="public/qr-codes/aula_D026.png" alt="Sign with the QR code of the stop Aula D026" width="200"><br>`aula_D026` | <img src="public/qr-codes/hemisfeer.png" alt="Sign with the QR code of the stop Hemisfeer" width="200"><br>`hemisfeer` | <img src="public/qr-codes/aula_D080.png" alt="Sign with the QR code of the stop Aula D080" width="200"><br>`aula_D080` |
+| <img src="public/qr-codes/aula_D140.png" alt="Sign with the QR code of the stop Aula D140" width="200"><br>`aula_D140` | <img src="public/qr-codes/leslokaal_D132.png" alt="Sign with the QR code of the stop Leslokaal D132" width="200"><br>`leslokaal_D132` | <img src="public/qr-codes/restaurant.png" alt="Sign with the QR code of the stop Restaurant" width="200"><br>`restaurant` | <img src="public/qr-codes/aula_D180.png" alt="Sign with the QR code of the stop Aula D180" width="200"><br>`aula_D180` |
+| <img src="public/qr-codes/coffee_lounge.png" alt="Sign with the QR code of the stop Coffee lounge" width="200"><br>`coffee_lounge` | <img src="public/qr-codes/rivierlokaal_D154.png" alt="Sign with the QR code of the stop Rivierlokaal D154" width="200"><br>`rivierlokaal_D154` | <img src="public/qr-codes/rivierlokalen_D220.png" alt="Sign with the QR code of the stop Rivierlokalen D220" width="200"><br>`rivierlokalen_D220` | <img src="public/qr-codes/bibliotheek.png" alt="Sign with the QR code of the stop Bibliotheek" width="200"><br>`bibliotheek` |
+| <img src="public/qr-codes/leslokaal_C004.png" alt="Sign with the QR code of the stop Leslokaal C004" width="200"><br>`leslokaal_C004` | <img src="public/qr-codes/leslokaal_C104.png" alt="Sign with the QR code of the stop Leslokaal C104" width="200"><br>`leslokaal_C104` | <img src="public/qr-codes/atrium.png" alt="Sign with the QR code of the stop Atrium" width="200"><br>`atrium` | <img src="public/qr-codes/leslokaal_C204.png" alt="Sign with the QR code of the stop Leslokaal C204" width="200"><br>`leslokaal_C204` |
+
+Also try:
+
+- **Unknown code:** scan any other QR code. The app says that it does not belong to the tour, and the phone does not vibrate.
+- **Torch:** press the torch button at the top of the scanner (not available in a browser).
+- **No permission:** refuse the camera. The app explains why it needs the camera, and **Code manueel invoeren** still works: type the code of a sign, for example `atrium`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+
+<!-- SETTINGS SCREEN -->
+## Settings Screen
+
+Go to **Rondleiding** and press your name at the top to open **Instellingen**. There you can:
+
+- change your full name
+- change your password, after entering your current password
+- turn **Trillen bij scannen** (vibrate on scan) on or off; this choice is saved on the device
+- delete your account and your progress
+
+> Please do not change the password of the test account or delete it. Register your own account to test those two.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+
+<!-- ADF AND AGENTS -->
+## ADF and Agents
+
+Features are built with three AI agents, based on ADF Core v1.3. Each agent does one step and writes down its result.
+
+| Agent | What it does | Output in `.adf/features/{feature-id}/` |
+|-------|--------------|--------|
+| [`features`](.github/agents/features.agent.md) | Describes a feature as small stories with acceptance criteria | `feature.md` |
+| [`develop`](.github/agents/develop.agent.md) | Builds one approved story | `development-summary.md` |
+| [`test`](.github/agents/test.agent.md) | Tests the story with Cypress | `test-results.md` |
+
+See [HowToUse.md](.adf/HowToUse.md) for the workflow, [project-context.md](.adf/project-context.md) for the project rules and [test-plan.md](.adf/test-plan.md) for the test plan.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+
 <!-- PROJECT STRUCTURE -->
 ## Project Structure
 
 ```
+.adf/                 # Project context, features and test plan of the agents
+.github/agents/       # The features, develop and test agents
 app/                  # Screens & routing (expo-router, file-based)
   (app)/              # Screens that require login
 src/
   components/         # App components (Button, Footer, StepList, ...)
     primitives/       # Reusable UI primitives + Storybook stories
   constants/          # Colors and other constants
-  lib/                # Supabase client and secure storage
-  services/           # All Supabase calls (login, stops and visits)
+  lib/                # Supabase client, secure storage and vibration setting
+  services/           # All Supabase calls (account, stops and visits)
   state/              # Zustand stores
   types/              # TypeScript types
 cypress/              # End-to-end tests
-public/               # Static web assets (icons, manifest, service worker)
+public/               # Static web assets (icons, signs with the QR codes, manifest, service worker)
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -186,6 +280,7 @@ public/               # Static web assets (icons, manifest, service worker)
 - [x] Progress per visitor and tour completion page
 - [x] Reopening visited stops
 - [x] Account deletion
+- [x] Settings screen: change name and password, vibrate on scan
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
