@@ -10,7 +10,10 @@ type VibrationSettingProps = {
 export function VibrationSetting({enabled, disabled, onChange}: VibrationSettingProps) {
     return (
         <View style={styles.row}>
-            <Text style={styles.label}>Trillen bij scannen</Text>
+            <View style={styles.textContainer}>
+                <Text style={styles.label}>Trillen bij scannen</Text>
+                <Text style={styles.description}>Je telefoon trilt kort als de camera een stop herkent.</Text>
+            </View>
             <Pressable
                 onPress={() => onChange(!enabled)}
                 disabled={disabled}
@@ -36,12 +39,20 @@ const styles = StyleSheet.create({
         alignItems: "center",
         gap: 12,
     },
-    label: {
+    textContainer: {
         flex: 1,
+    },
+    label: {
         color: COLORS.onCard,
         fontSize: 16,
         fontFamily: "WorkSans_600SemiBold",
         lineHeight: 24,
+    },
+    description: {
+        color: COLORS.onCardMuted,
+        fontSize: 14,
+        fontFamily: "WorkSans_400Regular",
+        lineHeight: 20,
     },
     switchTarget: {
         minWidth: 48,
@@ -62,7 +73,7 @@ const styles = StyleSheet.create({
     },
     trackOff: {
         alignItems: "flex-start",
-        backgroundColor: COLORS.badgeBorder,
+        backgroundColor: COLORS.inputBorder,
     },
     thumb: {
         width: 26,
