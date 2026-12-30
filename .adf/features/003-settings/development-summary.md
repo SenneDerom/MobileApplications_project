@@ -85,3 +85,48 @@ None.
 
 - Automated password verification/update scenarios are not set up in this repository.
 - Check password entry, enlarged-text layout, keyboard behavior, screen-reader announcements, login with the new password, and rejection of the old password on a phone or in the configured test environment.
+
+## Story_003: Vibrate on scan
+
+### Changed files
+
+- `src/lib/vibrationPreference.ts`: reads and writes the device-local vibration choice, defaulting to on when no choice is saved.
+- `src/components/VibrationSetting.tsx`: adds the accessible, labelled switch and a flexible layout for enlarged text.
+- `app/(app)/account.tsx`: loads and persists the switch choice, with Dutch loading-failure and save-failure feedback.
+- `app/(app)/scan.tsx`: vibrates briefly only after a camera scan resolves to a valid stop, when enabled and vibration is available.
+
+### Acceptance criteria
+
+| Acceptance criterion | Implementation |
+| --- | --- |
+| AC-020 | `getVibrationEnabled` defaults to on when the device has no saved choice. |
+| AC-021 | The App section switch immediately reflects changes and saves them through `saveVibrationEnabled`. |
+| AC-022 | The preference uses device storage, independent of the authenticated account, and survives reload/logout. |
+| AC-023 | `scan.tsx` checks the saved preference and vibrates for 100 ms only after a camera scan matches a stop. |
+| AC-024 | Unknown matches return before vibration; manual code submission passes `fromCamera: false` and does not vibrate. |
+| AC-025 | Browser vibration is called only when `navigator.vibrate` exists; otherwise scan navigation continues. |
+| AC-026 | `VibrationSetting` exposes the “Trillen bij scannen” label, switch role, and checked state to assistive technology. |
+| AC-027 | The setting row can grow with text, and its label wraps beside a 48-point minimum touch target. |
+| AC-028 | The existing authenticated route guard is unchanged. |
+
+### Technical assumptions
+
+- `secureStorage` provides native device storage and browser `localStorage`; the preference is separate from authentication and is not cleared on logout.
+- Native iOS and Android vibration is provided by React Native’s `Vibration` API; browser vibration is optional.
+- Storage failures are logged and shown as Dutch feedback; a scan continues if vibration preference retrieval or vibration itself fails.
+
+### SQL
+
+None.
+
+### Check results
+
+- `npx tsc --noEmit`: only the known Storybook `@storybook/react` module-resolution errors; no app errors.
+- `npx expo export -p web`: passed; `/account` and `/scan` exported.
+- `npx cypress run --spec "cypress/e2e/settings.cy.ts"`: passed, 12/12 tests.
+- `git diff --check`: passed.
+
+### Known gaps
+
+- Confirm valid-stop vibration on an iPhone and Android phone, and confirm the disabled setting suppresses it.
+- Confirm the switch with a physical screen reader and enlarged text on a phone. Cypress verifies the web accessibility attributes and saved switch state, but does not exercise a real camera scan.
