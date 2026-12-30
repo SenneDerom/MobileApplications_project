@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet} from "react-native";
+import {KeyboardAvoidingView, Platform, ScrollView, StyleSheet} from "react-native";
 import {Footer} from "@/components/Footer";
 import {PageContainer} from "@/components/PageContainer";
 import {PageHeader} from "@/components/PageHeader";
@@ -13,15 +13,24 @@ type SettingsPageProps = {
 export function SettingsPage({title, intro, children}: SettingsPageProps) {
     return (
         <PageContainer footer={<Footer />}>
-            <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-                <PageHeader title={title} intro={intro} />
-                {children}
-            </ScrollView>
+            <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+                <ScrollView
+                    contentContainerStyle={styles.content}
+                    keyboardShouldPersistTaps="handled"
+                    showsVerticalScrollIndicator={false}
+                >
+                    <PageHeader title={title} intro={intro} />
+                    {children}
+                </ScrollView>
+            </KeyboardAvoidingView>
         </PageContainer>
     );
 }
 
 const styles = StyleSheet.create({
+    flex: {
+        flex: 1,
+    },
     content: {
         gap: 16,
         paddingTop: 40,
