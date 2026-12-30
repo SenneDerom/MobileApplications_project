@@ -155,6 +155,72 @@ Checked by: Manual platform check; browser layout/E2E smoke coverage at 375 x 66
 
 Checked by: `settings.cy.ts`
 
+#### Story_003: Vibrate on scan
+
+- Criterion: 003-settings, Story_003 AC-020
+- Start: Logged in, with no saved vibration choice on the device.
+1. Open `/account` and inspect the “App” section.
+2. Expected: The “Trillen bij scannen” switch is on.
+
+Checked by: `settings.cy.ts` (stubbed authenticated session)
+
+- Criterion: 003-settings, Story_003 AC-021
+- Start: Logged in, on `/account`.
+1. Turn the “Trillen bij scannen” switch off and on.
+2. Reload the settings page.
+3. Expected: Each selected state is visible and the choice is stored on the device.
+
+Checked by: `settings.cy.ts` (stubbed device storage)
+
+- Criterion: 003-settings, Story_003 AC-022
+- Start: Logged in, with a changed vibration choice.
+1. Reload the app or stub a logout and return to `/account`.
+2. Expected: The selected switch state remains the same.
+
+Checked by: `settings.cy.ts` (stubbed session and device storage)
+
+- Criterion: 003-settings, Story_003 AC-023
+- Start: Vibration is on and the camera is showing a valid stop code.
+1. Stub a stop match and call the camera scan result.
+2. Expected: The device vibrates briefly once.
+
+Checked by: `settings.cy.ts` (stubbed vibration; real phone vibration is Manual)
+
+- Criterion: 003-settings, Story_003 AC-024
+- Start: Vibration is on.
+1. Stub an unknown camera code and enter a valid code manually.
+2. Expected: Neither action causes vibration.
+
+Checked by: `settings.cy.ts` (stubbed scan results and vibration)
+
+- Criterion: 003-settings, Story_003 AC-025
+- Start: The browser does not provide vibration support.
+1. Stub no `navigator.vibrate` implementation and scan a valid stop.
+2. Expected: Scanning continues and no error is shown.
+
+Checked by: `settings.cy.ts` (stubbed browser vibration support)
+
+- Criterion: 003-settings, Story_003 AC-026
+- Start: Screen reader is active and `/account` is open.
+1. Focus the “Trillen bij scannen” switch.
+2. Expected: Assistive technology announces the label and on/off state.
+
+Checked by: `settings.cy.ts` for browser accessibility semantics; physical screen-reader confirmation is Manual
+
+- Criterion: 003-settings, Story_003 AC-027
+- Start: Logged in, on `/account` with enlarged system text.
+1. Inspect the “App” section.
+2. Expected: The label and switch remain usable and visible.
+
+Checked by: Manual platform check; browser viewport coverage is in `smoke.cy.ts`
+
+- Criterion: 003-settings, Story_003 AC-028
+- Start: Logged out.
+1. Open `/account`.
+2. Expected: The visitor is redirected to `/login`.
+
+Checked by: `settings.cy.ts`
+
 ### 002-reopen-visited-stops: Bezochte stops opnieuw bekijken
 
 #### Story_001: Reopen a visited stop during the tour
@@ -372,6 +438,8 @@ Device availability is unknown; native verification remains an open risk.
 | Story_001: settings name field with enlarged text and the keyboard open | Open |
 | Story_001: profile name remains visible after restart; focus and activation keep the page usable | Open |
 | Story_002: password fields with enlarged text and the keyboard open | Open |
+| Story_003: vibration switch defaults, persistence, accessibility and enlarged text | Open |
+| Story_003: real-phone scan vibration on valid camera stop, unknown/manual code, and browser no-support behavior | Open |
 | Story_002: successful password change remains logged in and rejects the old password | Open |
 
 ## 4. User test

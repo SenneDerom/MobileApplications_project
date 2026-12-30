@@ -120,6 +120,9 @@ describe('Campus Connect smoke test', () => {
       cy.get('[data-testid="profile-name-input"]').scrollIntoView().should('be.visible');
       cy.get('[data-testid="current-password-input"]').scrollIntoView().should('be.visible');
       cy.get('[data-testid="new-password-input"]').scrollIntoView().should('be.visible');
+      cy.contains('App').scrollIntoView().should('be.visible');
+      cy.get('[data-testid="vibration-switch"]').scrollIntoView().should('be.visible');
+      cy.contains('Trillen bij scannen').should('be.visible');
       cy.contains('Account verwijderen').scrollIntoView().should('be.visible');
       cy.get('[data-testid="delete-account-button"]').scrollIntoView().should('be.visible');
 

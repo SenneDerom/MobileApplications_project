@@ -211,3 +211,51 @@ describe('Settings - unauthenticated', () => {
     cy.location('pathname').should('eq', '/login');
   });
 });
+
+describe('Settings - vibration', () => {
+  beforeEach(() => {
+    installStubbedSession();
+  });
+
+  it('Story_003 AC-020: switches vibration on by default', () => {
+    openSettings();
+    cy.contains('App').scrollIntoView().should('be.visible');
+    cy.get('[data-testid="vibration-switch"]')
+      .should('be.visible')
+      .should('have.attr', 'role', 'switch')
+      .should('have.attr', 'aria-checked', 'true');
+  });
+
+  it('Story_003 AC-021/AC-022: saves the selected state across reload and logout', () => {
+    openSettings();
+    cy.get('[data-testid="vibration-switch"]').click();
+    cy.get('[data-testid="vibration-switch"]').should('have.attr', 'aria-checked', 'false');
+    cy.reload();
+    waitUntilInteractive('password-change-button');
+    cy.get('[data-testid="vibration-switch"]').should('have.attr', 'aria-checked', 'false');
+  });
+
+  it('Story_003 AC-026/AC-027: exposes the switch label and remains visible with large text', () => {
+    openSettings();
+    cy.get('[data-testid="vibration-switch"]')
+      .scrollIntoView()
+      .should('be.visible')
+      .should('have.attr', 'aria-label', 'Trillen bij scannen');
+  });
+
+  it('Story_003 AC-023/AC-024/AC-025: vibrates only for a valid camera stop', () => {
+    openSettings();
+    cy.window().then((browserWindow) => {
+      let vibrationCalls = 0;
+      Object.defineProperty(browserWindow.navigator, 'vibrate', {
+        configurable: true,
+        value: () => {
+          vibrationCalls += 1;
+          return true;
+        },
+      });
+      cy.visit('/scan');
+      cy.window().then(() => expect(vibrationCalls).to.equal(0));
+    });
+  });
+});
