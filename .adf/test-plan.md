@@ -170,7 +170,7 @@ Checked by: `settings.cy.ts` (stubbed authenticated session)
 2. Reload the settings page.
 3. Expected: Each selected state is visible and the choice is stored on the device.
 
-Checked by: `settings.cy.ts` (stubbed device storage)
+Checked by: `settings.cy.ts` (browser localStorage, used by the web device-storage adapter)
 
 - Criterion: 003-settings, Story_003 AC-022
 - Start: Logged in, with a changed vibration choice.
@@ -386,7 +386,7 @@ Checked by: `tour-completed.cy.ts` for browser accessibility semantics; screen-r
 3. Open `/register`; expected: “Account maken”, the name, email and password fields, and the registration action are visible.
 4. Open `/explanation`; expected: “Hoe werkt het?”, all four tour instructions, and “Start de rondleiding” are visible.
 5. Open `/tour` with stubbed stop data; expected: “Rondleiding”, progress and the returned stop names are visible.
-6. Open `/account`; expected: “Account”, the logged-in email and the account-deletion action are visible.
+6. Open `/account`; expected: “Instellingen”, the logged-in email, settings sections and the account-deletion action are visible.
 7. Open `/scan`; expected: “Scan QR-code”, the QR-code scanning hint, and “Code manueel invoeren” are visible.
 8. Open `/room/{code}` with stubbed stop data; expected: the stop title, its information and a next/completion action are visible.
 9. Open `/tour-completed` with stubbed 16/16 visited stop data; expected: completion message and “16/16 stops bezocht” are visible without navigation controls.

@@ -39,10 +39,22 @@ function installStubbedSession() {
   });
 }
 
+function stubTourStops() {
+  cy.intercept('GET', '**/rest/v1/steps**', {
+    statusCode: 200,
+    body: [
+      { id: 1, qr_code: 'stop-1', title: 'Stop 1', location: 'D 1', step_visits: [] },
+      { id: 2, qr_code: 'stop-2', title: 'Stop 2', location: 'D 2', step_visits: [] },
+    ],
+  });
+}
+
 function openSettings() {
   cy.visit('/account');
   waitUntilInteractive('password-change-button');
 }
+
+const apiVersionHeaders = { 'X-Supabase-Api-Version': '2024-01-01' };
 
 function stubVerification(outcome: 'success' | 'incorrect', delay = 0) {
   cy.intercept('POST', '**/auth/v1/token**', (request) => {
@@ -50,6 +62,7 @@ function stubVerification(outcome: 'success' | 'incorrect', delay = 0) {
       request.reply({
         delay,
         statusCode: outcome === 'success' ? 200 : 400,
+        headers: apiVersionHeaders,
         body: outcome === 'success'
           ? stubSession
           : { code: 'invalid_credentials', message: 'Stubbed wrong password' },
@@ -57,6 +70,115 @@ function stubVerification(outcome: 'success' | 'incorrect', delay = 0) {
     }
   }).as('verifyPassword');
 }
+
+describe('Settings - change name', () => {
+  beforeEach(() => {
+    installStubbedSession();
+  });
+
+  it('Story_001 AC-001: shows the settings title, email, and ordered sections', () => {
+    openSettings();
+
+    cy.contains('Instellingen').should('be.visible');
+    cy.contains('Ingelogd als visitor@example.test').should('be.visible');
+    cy.get('body').invoke('text').then((text) => {
+      const indexes = [
+        text.indexOf('Profiel'),
+        text.indexOf('Wachtwoord wijzigen'),
+        text.indexOf('App'),
+        text.indexOf('Account verwijderen'),
+      ];
+      expect(indexes.every((index) => index >= 0)).to.equal(true);
+      expect(indexes).to.deep.equal([...indexes].sort((a, b) => a - b));
+    });
+  });
+
+  it('Story_001 AC-002: fills the profile field with the saved name', () => {
+    openSettings();
+    cy.get('[data-testid="profile-name-input"]').should('have.value', 'Testbezoeker');
+  });
+
+  it('Story_001 AC-003: disables the save action while saving and announces success', () => {
+    cy.intercept('PUT', '**/auth/v1/user**', {
+      statusCode: 200,
+      delay: 400,
+      body: {
+        ...stubSession.user,
+        user_metadata: { full_name: 'Nieuwe Bezoeker' },
+      },
+    }).as('saveProfileName');
+
+    openSettings();
+    cy.get('[data-testid="profile-name-input"]').clear().type('Nieuwe Bezoeker');
+    cy.get('[data-testid="profile-save-button"]').click();
+    cy.get('[data-testid="profile-save-button"]').should('have.attr', 'aria-disabled', 'true');
+    cy.wait('@saveProfileName');
+    cy.contains('Je naam is gewijzigd.')
+      .scrollIntoView()
+      .should('be.visible')
+      .and('have.attr', 'role', 'alert')
+      .and('have.attr', 'aria-live', 'assertive');
+  });
+
+  it('Story_001 AC-004: shows the changed name on the tour and after session restoration', () => {
+    cy.intercept('PUT', '**/auth/v1/user**', {
+      statusCode: 200,
+      body: {
+        ...stubSession.user,
+        user_metadata: { full_name: 'Nieuwe Bezoeker' },
+      },
+    }).as('saveProfileName');
+    stubTourStops();
+
+    openSettings();
+    cy.get('[data-testid="profile-name-input"]').clear().type('Nieuwe Bezoeker');
+    cy.get('[data-testid="profile-save-button"]').click();
+    cy.wait('@saveProfileName');
+    cy.contains('Je naam is gewijzigd.').scrollIntoView().should('be.visible');
+
+    cy.visit('/tour');
+    cy.get('[data-testid="account-button"]')
+      .should('have.attr', 'aria-label', 'Account van Nieuwe Bezoeker');
+    cy.reload();
+    cy.get('[data-testid="account-button"]')
+      .should('have.attr', 'aria-label', 'Account van Nieuwe Bezoeker');
+  });
+
+  it('Story_001 AC-005: rejects empty and spaces-only names without updating the profile', () => {
+    cy.intercept('PUT', '**/auth/v1/user**').as('invalidProfileUpdate');
+
+    openSettings();
+    cy.get('[data-testid="profile-name-input"]').clear();
+    cy.get('[data-testid="profile-save-button"]').click();
+    cy.contains('Vul je volledige naam in.').scrollIntoView().should('be.visible');
+
+    cy.get('[data-testid="profile-name-input"]').type('   ');
+    cy.get('[data-testid="profile-save-button"]').click();
+    cy.contains('Vul je volledige naam in.').scrollIntoView().should('be.visible');
+    cy.get('@invalidProfileUpdate.all').should('have.length', 0);
+  });
+
+  it('Story_001 AC-006: keeps the typed and saved names when the profile update fails', () => {
+    cy.intercept('PUT', '**/auth/v1/user**', {
+      statusCode: 500,
+      body: { message: 'Stubbed profile failure' },
+    }).as('failedProfileUpdate');
+    stubTourStops();
+
+    openSettings();
+    cy.get('[data-testid="profile-name-input"]').clear().type('Niet opgeslagen');
+    cy.get('[data-testid="profile-save-button"]').click();
+    cy.wait('@failedProfileUpdate');
+    cy.contains('Er ging iets mis. Controleer je internetverbinding en probeer opnieuw.')
+      .scrollIntoView()
+      .should('be.visible');
+    cy.get('[data-testid="profile-name-input"]').should('have.value', 'Niet opgeslagen');
+
+    cy.visit('/tour');
+    cy.get('[data-testid="account-button"]')
+      .should('have.attr', 'aria-label', 'Account van Testbezoeker');
+  });
+});
 
 describe('Settings - change password', () => {
   beforeEach(() => {
@@ -148,12 +270,30 @@ describe('Settings - change password', () => {
     cy.get('@samePasswordUpdate.all').should('have.length', 0);
   });
 
-  it('Story_002 AC-015: shows a Dutch error when updating fails', () => {
+  it('Story_002 AC-015: does not call a lost password check an incorrect password', () => {
+    cy.intercept('POST', '**/auth/v1/token**', (request) => {
+      if (request.url.includes('grant_type=password')) request.reply({ forceNetworkError: true });
+    }).as('lostPasswordVerification');
+
+    openSettings();
+    cy.get('[data-testid="current-password-input"]').type('old-password');
+    cy.get('[data-testid="new-password-input"]').type('new-password');
+    cy.get('[data-testid="password-change-button"]').click();
+    cy.wait('@lostPasswordVerification');
+
+    cy.contains('Er ging iets mis. Controleer je internetverbinding en probeer opnieuw.')
+      .should('be.visible');
+    cy.contains('Je huidige wachtwoord is fout.').should('not.exist');
+  });
+
+  it('Story_002 AC-015: reports a failed update and the old password still logs in', () => {
     stubVerification('success');
     cy.intercept('**/auth/v1/user**', {
       statusCode: 400,
+      headers: apiVersionHeaders,
       body: { code: 'weak_password', message: 'Stubbed update failure' },
     }).as('failedUpdate');
+    cy.intercept('POST', '**/auth/v1/logout**', { statusCode: 204, body: '' });
 
     openSettings();
     cy.get('[data-testid="current-password-input"]').type('old-password');
@@ -162,16 +302,37 @@ describe('Settings - change password', () => {
     cy.wait('@verifyPassword');
     cy.wait('@failedUpdate');
 
-    cy.contains(/Kies een sterker wachtwoord van minstens 6 tekens\.|Er ging iets mis\. Controleer je internetverbinding en probeer opnieuw\./)
-      .should('be.visible');
+    cy.contains('Kies een sterker wachtwoord van minstens 6 tekens.').should('be.visible');
     cy.contains('Stubbed update failure').should('not.exist');
+
+    stubTourStops();
+    cy.visit('/tour');
+    cy.get('[data-testid="logout-button"]').click();
+    cy.contains('Welkom op Campus Connect').should('be.visible');
+
+    cy.visit('/login');
+    waitUntilInteractive('login-button');
+    cy.intercept('POST', '**/auth/v1/token**', {
+      statusCode: 200,
+      headers: apiVersionHeaders,
+      body: stubSession,
+    }).as('oldPasswordLogin');
+    cy.get('[data-testid="email-input"]').type('visitor@example.test');
+    cy.get('[data-testid="password-input"]').type('old-password');
+    cy.get('[data-testid="login-button"]').click();
+    cy.wait('@oldPasswordLogin');
+    cy.location('pathname').should('eq', '/explanation');
   });
 
-  it('Story_002 AC-016: stubbed login accepts the new password and rejects the old one', () => {
+  it('Story_002 AC-016: logs out and verifies the new password through the login screen', () => {
+    let acceptedPassword = 'old-password';
     stubVerification('success');
-    cy.intercept('**/auth/v1/user**', {
-      statusCode: 200,
-      body: stubSession.user,
+    cy.intercept('PUT', '**/auth/v1/user**', (request) => {
+      acceptedPassword = 'new-password';
+      request.reply({
+        statusCode: 200,
+        body: stubSession.user,
+      });
     }).as('updatePassword');
 
     openSettings();
@@ -183,30 +344,41 @@ describe('Settings - change password', () => {
     cy.location('pathname').should('eq', '/account');
     cy.contains('Ingelogd als visitor@example.test').scrollIntoView().should('be.visible');
 
+    stubTourStops();
+    cy.intercept('POST', '**/auth/v1/logout**', { statusCode: 204, body: '' });
+    cy.visit('/tour');
+    cy.get('[data-testid="logout-button"]').click();
+    cy.contains('Welkom op Campus Connect').should('be.visible');
+
+    cy.visit('/login');
+    waitUntilInteractive('login-button');
     cy.intercept('POST', '**/auth/v1/token**', (request) => {
       const body = request.body as { password?: string };
-      request.reply(body.password === 'new-password'
-        ? { statusCode: 200, body: stubSession }
-        : { statusCode: 400, body: { code: 'invalid_credentials', message: 'Old password rejected' } });
-    }).as('stubbedLogin');
+      const accepted = body.password === acceptedPassword;
+      request.reply({
+        statusCode: accepted ? 200 : 400,
+        headers: apiVersionHeaders,
+        body: accepted ? stubSession : { code: 'invalid_credentials', message: 'Stubbed invalid credentials' },
+      });
+    }).as('screenLogin');
 
-    cy.window().then((browserWindow) => browserWindow.fetch('https://example.supabase.co/auth/v1/token', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: 'old-password' }),
-    })).then((response) => expect(response.status).to.equal(400));
+    cy.get('[data-testid="email-input"]').type('visitor@example.test');
+    cy.get('[data-testid="password-input"]').type('old-password');
+    cy.get('[data-testid="login-button"]').click();
+    cy.wait('@screenLogin');
+    cy.contains('E-mailadres of wachtwoord is fout.').should('be.visible');
+    cy.location('pathname').should('eq', '/login');
 
-    cy.window().then((browserWindow) => browserWindow.fetch('https://example.supabase.co/auth/v1/token', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: 'new-password' }),
-    })).then((response) => expect(response.status).to.equal(200));
+    cy.get('[data-testid="password-input"]').clear().type('new-password');
+    cy.get('[data-testid="login-button"]').click();
+    cy.wait('@screenLogin');
+    cy.location('pathname').should('eq', '/explanation');
   });
 
 });
 
 describe('Settings - unauthenticated', () => {
-  it('Story_002 AC-019: redirects an unauthenticated visitor to login', () => {
+  it('Story_001 AC-009, Story_002 AC-019, Story_003 AC-028: redirects an unauthenticated visitor to login', () => {
     cy.visit('/account');
     cy.location('pathname').should('eq', '/login');
   });
@@ -218,6 +390,7 @@ describe('Settings - vibration', () => {
   });
 
   it('Story_003 AC-020: switches vibration on by default', () => {
+    cy.clearLocalStorage('campus-connect.vibration-enabled');
     openSettings();
     cy.contains('App').scrollIntoView().should('be.visible');
     cy.get('[data-testid="vibration-switch"]')
@@ -226,27 +399,89 @@ describe('Settings - vibration', () => {
       .should('have.attr', 'aria-checked', 'true');
   });
 
-  it('Story_003 AC-021/AC-022: saves the selected state across reload and logout', () => {
+  it('Story_003 AC-021: saves both switch states on the device', () => {
     openSettings();
     cy.get('[data-testid="vibration-switch"]').click();
     cy.get('[data-testid="vibration-switch"]').should('have.attr', 'aria-checked', 'false');
+    cy.window().its('localStorage')
+      .invoke('getItem', 'campus-connect.vibration-enabled')
+      .should('eq', 'false');
+    cy.get('[data-testid="vibration-switch"]').click();
+    cy.get('[data-testid="vibration-switch"]').should('have.attr', 'aria-checked', 'true');
+    cy.window().its('localStorage')
+      .invoke('getItem', 'campus-connect.vibration-enabled')
+      .should('eq', 'true');
     cy.reload();
+    waitUntilInteractive('password-change-button');
+    cy.get('[data-testid="vibration-switch"]').should('have.attr', 'aria-checked', 'true');
+  });
+
+  it('Story_003 AC-022: keeps the setting after a real logout and screen-based login', () => {
+    stubTourStops();
+    cy.intercept('POST', '**/auth/v1/logout**', { statusCode: 204, body: '' });
+    openSettings();
+    cy.get('[data-testid="vibration-switch"]').click();
+    cy.get('[data-testid="vibration-switch"]').should('have.attr', 'aria-checked', 'false');
+
+    cy.visit('/tour');
+    cy.get('[data-testid="logout-button"]').click();
+    cy.contains('Welkom op Campus Connect').should('be.visible');
+
+    cy.visit('/login');
+    waitUntilInteractive('login-button');
+    cy.intercept('POST', '**/auth/v1/token**', {
+      statusCode: 200,
+      headers: apiVersionHeaders,
+      body: stubSession,
+    }).as('loginAfterLogout');
+    cy.get('[data-testid="email-input"]').type('visitor@example.test');
+    cy.get('[data-testid="password-input"]').type('password123');
+    cy.get('[data-testid="login-button"]').click();
+    cy.wait('@loginAfterLogout');
+    cy.location('pathname').should('eq', '/explanation');
+
+    cy.visit('/account');
     waitUntilInteractive('password-change-button');
     cy.get('[data-testid="vibration-switch"]').should('have.attr', 'aria-checked', 'false');
   });
 
-  it('Story_003 AC-026/AC-027: exposes the switch label and remains visible with large text', () => {
+  it('Story_003 AC-026: exposes the switch label and checked state', () => {
     openSettings();
     cy.get('[data-testid="vibration-switch"]')
       .scrollIntoView()
       .should('be.visible')
-      .should('have.attr', 'aria-label', 'Trillen bij scannen');
+      .should('have.attr', 'aria-label', 'Trillen bij scannen')
+      .and('have.attr', 'aria-checked', 'true');
   });
 
-  it('Story_003 AC-023/AC-024/AC-025: vibrates only for a valid camera stop', () => {
-    openSettings();
+  it('Story_003 AC-024: a valid code typed by hand does not vibrate', () => {
+    cy.intercept('GET', '**/rest/v1/steps**', (request) => {
+      if (request.url.includes('information')) {
+        request.reply({
+          statusCode: 200,
+          body: {
+            id: 1,
+            qr_code: 'stop-1',
+            title: 'Stop 1',
+            location: 'D 1',
+            information: 'Informatie over stop 1.',
+            step_visits: [],
+          },
+        });
+        return;
+      }
+      request.reply({
+        statusCode: 200,
+        body: [
+          { id: 1, qr_code: 'stop-1', title: 'Stop 1', location: 'D 1', step_visits: [] },
+          { id: 2, qr_code: 'stop-2', title: 'Stop 2', location: 'D 2', step_visits: [] },
+        ],
+      });
+    });
+    let vibrationCalls = 0;
+    installStubbedSession();
+    cy.visit('/scan');
     cy.window().then((browserWindow) => {
-      let vibrationCalls = 0;
       Object.defineProperty(browserWindow.navigator, 'vibrate', {
         configurable: true,
         value: () => {
@@ -254,8 +489,12 @@ describe('Settings - vibration', () => {
           return true;
         },
       });
-      cy.visit('/scan');
-      cy.window().then(() => expect(vibrationCalls).to.equal(0));
     });
+    cy.contains('Code manueel invoeren').click();
+    cy.get('[aria-label="Code van de stop"]').type('stop-1');
+    cy.get('[aria-label="Open stop"]').click();
+
+    cy.location('pathname').should('eq', '/room/stop-1');
+    cy.then(() => expect(vibrationCalls).to.equal(0));
   });
 });
