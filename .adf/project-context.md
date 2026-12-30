@@ -90,12 +90,11 @@ Rules that already apply:
 | Types of the tests | `npx tsc --noEmit -p cypress/tsconfig.json --moduleResolution node` |
 | Web build | `npx expo export -p web` |
 | End-to-end tests | `npm run web` in one terminal, then `npm run cypress:run` in another |
-| Component tests, after the setup | `npx cypress run --component` |
 
 Known issues:
 
 - `npx tsc --noEmit` reports `Cannot find module '@storybook/react'` in every `*.stories.tsx` file. Ignore exactly that error. Every other error counts.
 - The login in `cypress/e2e/login.cy.ts` is stubbed. It does not prove that login works with the real Supabase project.
 - The web pages are visible before React makes them interactive. In a Cypress test, wait for that before the first click or typing after `cy.visit`. See `waitUntilInteractive` in `cypress/e2e/login.cy.ts`.
-- Unit tests are Cypress component tests. They are not set up yet; the `test` agent does this once, with approval.
+- There are no unit or component tests. The Cypress end-to-end tests cover the behaviour.
 - The camera cannot be tested in Cypress. Use the manual code input instead, and check the camera on a phone.

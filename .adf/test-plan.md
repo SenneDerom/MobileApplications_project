@@ -30,7 +30,7 @@ Checked by: `settings.cy.ts` (stubbed authenticated session)
 2. Inspect the button while the stubbed profile update is in progress.
 3. Expected: The button shows a busy/loading state and cannot be pressed again; after success “Je naam is gewijzigd.” appears.
 
-Checked by: `SettingsPage`/`AccountScreen` component coverage and `settings.cy.ts` (stubbed Supabase auth update)
+Checked by: `settings.cy.ts` (stubbed Supabase profile update)
 
 - Criterion: 003-settings, Story_001 AC-004
 - Start: Logged in, after saving a new name.
@@ -60,14 +60,14 @@ Checked by: `settings.cy.ts` (stubbed failed Supabase auth update)
 2. Inspect the success/error message semantics.
 3. Expected: The `StatusMessage` announces each message to a screen reader.
 
-Checked by: `StatusMessage` component coverage and `settings.cy.ts` browser semantics; physical screen-reader confirmation is manual
+Checked by: Manual screen-reader check; no automated announcement test currently exists
 
 - Criterion: 003-settings, Story_001 AC-008
 - Start: Logged in, on `/account` with enlarged system text or the software keyboard open.
 1. Focus and edit “Volledige naam”.
 2. Expected: The page remains scrollable and usable, and the keyboard does not cover the field in use.
 
-Checked by: Manual platform check; browser layout/E2E smoke coverage at 375 x 667 and enlarged text is Manual
+Checked by: Manual platform check; `smoke.cy.ts` covers page visibility at three viewport sizes but not keyboard or enlarged system text
 
 - Criterion: 003-settings, Story_001 AC-009
 - Start: Logged out.
@@ -123,15 +123,15 @@ Checked by: `settings.cy.ts` (stubbed authenticated session)
 2. Press “Wachtwoord wijzigen” and wait for the failed update.
 3. Expected: A Dutch error appears and the old password remains working in the stubbed login.
 
-Checked by: `settings.cy.ts` (stubbed Supabase verification and update failure)
+Checked by: `settings.cy.ts` (stubbed lost verification connection and exact Dutch error; a separate update failure checks the old password through the login screen)
 
 - Criterion: 003-settings, Story_002 AC-016
 - Start: Stubbed session with a known old password.
 1. Change the password successfully.
-2. Stub logout and login with the new password, then stub login with the old password.
+2. Use the tour's logout control, then try the old password and the new password through the login screen.
 3. Expected: The visitor remains logged in after the change; the stub accepts the new password and rejects the old password.
 
-Checked by: `settings.cy.ts` (stubbed auth; not real Supabase)
+Checked by: `settings.cy.ts` (stubbed Supabase responses through the logout control and login screen; not real Supabase)
 
 - Criterion: 003-settings, Story_002 AC-017
 - Start: Logged in, on `/account`.
@@ -139,14 +139,14 @@ Checked by: `settings.cy.ts` (stubbed auth; not real Supabase)
 2. Inspect the success/error message semantics.
 3. Expected: The `StatusMessage` announces each message with assertive live-region semantics.
 
-Checked by: `settings.cy.ts` browser semantics and `StatusMessage` component coverage; physical screen-reader confirmation is manual
+Checked by: Manual screen-reader check; no automated announcement test currently exists
 
 - Criterion: 003-settings, Story_002 AC-018
 - Start: Logged in, on `/account` with enlarged system text or the software keyboard open.
 1. Focus and edit both password fields.
 2. Expected: The page remains scrollable and usable, and the keyboard does not cover the field in use.
 
-Checked by: Manual platform check; browser layout/E2E smoke coverage at 375 x 667 and enlarged text is Manual
+Checked by: Manual platform check; `smoke.cy.ts` covers page visibility at three viewport sizes but not keyboard or enlarged system text
 
 - Criterion: 003-settings, Story_002 AC-019
 - Start: Logged out.
@@ -174,31 +174,31 @@ Checked by: `settings.cy.ts` (stubbed device storage)
 
 - Criterion: 003-settings, Story_003 AC-022
 - Start: Logged in, with a changed vibration choice.
-1. Reload the app or stub a logout and return to `/account`.
+1. Use the tour's logout control, log in again through `/login`, and return to `/account`.
 2. Expected: The selected switch state remains the same.
 
-Checked by: `settings.cy.ts` (stubbed session and device storage)
+Checked by: `settings.cy.ts` (stubbed logout and login through the screens; device-local preference persists)
 
 - Criterion: 003-settings, Story_003 AC-023
 - Start: Vibration is on and the camera is showing a valid stop code.
-1. Stub a stop match and call the camera scan result.
+1. Scan a valid stop code with the camera on a physical device.
 2. Expected: The device vibrates briefly once.
 
-Checked by: `settings.cy.ts` (stubbed vibration; real phone vibration is Manual)
+Checked by: Manual camera/platform check; Cypress cannot exercise the camera or device vibration
 
 - Criterion: 003-settings, Story_003 AC-024
 - Start: Vibration is on.
-1. Stub an unknown camera code and enter a valid code manually.
+1. Enter a valid code by hand in the app; then scan an unknown code with the camera on a physical device.
 2. Expected: Neither action causes vibration.
 
-Checked by: `settings.cy.ts` (stubbed scan results and vibration)
+Checked by: `settings.cy.ts` verifies a manually typed valid code does not vibrate; unknown camera code is Manual
 
 - Criterion: 003-settings, Story_003 AC-025
 - Start: The browser does not provide vibration support.
-1. Stub no `navigator.vibrate` implementation and scan a valid stop.
+1. Use a browser without vibration support and scan a valid stop with the camera.
 2. Expected: Scanning continues and no error is shown.
 
-Checked by: `settings.cy.ts` (stubbed browser vibration support)
+Checked by: Manual browser/camera check; the E2E tests do not drive camera scans
 
 - Criterion: 003-settings, Story_003 AC-026
 - Start: Screen reader is active and `/account` is open.
@@ -212,7 +212,7 @@ Checked by: `settings.cy.ts` for browser accessibility semantics; physical scree
 1. Inspect the “App” section.
 2. Expected: The label and switch remain usable and visible.
 
-Checked by: Manual platform check; browser viewport coverage is in `smoke.cy.ts`
+Checked by: Manual enlarged-system-text check; `smoke.cy.ts` checks page visibility at standard viewport sizes only
 
 - Criterion: 003-settings, Story_003 AC-028
 - Start: Logged out.

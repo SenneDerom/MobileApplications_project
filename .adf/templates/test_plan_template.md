@@ -14,7 +14,7 @@ It describes what must work. Results are in `.adf/features/{feature-id}/test-res
 2. {One action.}
 3. Expected: {exactly what the tester sees: text, icon, colour or page}
 
-Checked by: {name of the component test, name of the E2E test, or manual}
+Checked by: {name of the E2E test, or manual}
 
 ## 2. Smoke test
 
