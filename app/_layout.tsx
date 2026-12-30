@@ -31,7 +31,8 @@ export default function RootLayout() {
           <title>Campus Connect</title>
         </Head>
       )}
-      <StatusBar style="auto" />
+      {/* Every page is red or dark at the top, so the status bar icons are always white. */}
+      <StatusBar style="light" />
       {/* If the fonts cannot load, show the app in the default font instead of blocking it. */}
       {fontsLoaded || fontError !== null ? <Slot /> : <LoadingScreen />}
     </SafeAreaProvider>
