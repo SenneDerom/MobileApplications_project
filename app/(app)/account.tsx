@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import {router} from "expo-router";
 import {Button} from "@/components/Button";
 import {DeleteAccountSetting} from "@/components/DeleteAccountSetting";
+import {FormError} from "@/components/FormError";
 import {SettingsPage} from "@/components/SettingsPage";
 import {SettingsSection} from "@/components/SettingsSection";
 import {StatusMessage} from "@/components/StatusMessage";
@@ -11,17 +12,22 @@ import {authErrorMessage} from "@/services/authService";
 import {useAuthStore} from "@/state/useAuthStore";
 import {getVibrationEnabled, saveVibrationEnabled} from "@/lib/vibrationPreference";
 
+type SettingsFeedback = {
+    message: string;
+    type: "error" | "success";
+};
+
 export default function AccountScreen() {
     const user = useAuthStore((state) => state.user);
     const deleteAccount = useAuthStore((state) => state.deleteAccount);
     const updateProfileName = useAuthStore((state) => state.updateProfileName);
     const changePassword = useAuthStore((state) => state.changePassword);
     const [name, setName] = useState(user?.name ?? "");
-    const [profileMessage, setProfileMessage] = useState<string | null>(null);
+    const [profileMessage, setProfileMessage] = useState<SettingsFeedback | null>(null);
     const [savingName, setSavingName] = useState(false);
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
-    const [passwordMessage, setPasswordMessage] = useState<string | null>(null);
+    const [passwordMessage, setPasswordMessage] = useState<SettingsFeedback | null>(null);
     const [savingPassword, setSavingPassword] = useState(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
     const [deleting, setDeleting] = useState(false);
@@ -76,7 +82,7 @@ export default function AccountScreen() {
 
     async function handleSaveName() {
         if (name.trim().length === 0) {
-            setProfileMessage("Vul je volledige naam in.");
+            setProfileMessage({message: "Vul je volledige naam in.", type: "error"});
             return;
         }
 
@@ -85,9 +91,9 @@ export default function AccountScreen() {
         try {
             await updateProfileName(name);
             setName(name.trim());
-            setProfileMessage("Je naam is gewijzigd.");
+            setProfileMessage({message: "Je naam is gewijzigd.", type: "success"});
         } catch (err: unknown) {
-            setProfileMessage(authErrorMessage(err));
+            setProfileMessage({message: authErrorMessage(err), type: "error"});
         } finally {
             setSavingName(false);
         }
@@ -95,11 +101,11 @@ export default function AccountScreen() {
 
     async function handleChangePassword() {
         if (newPassword.length < 6) {
-            setPasswordMessage("Je wachtwoord moet minstens 6 tekens lang zijn.");
+            setPasswordMessage({message: "Je wachtwoord moet minstens 6 tekens lang zijn.", type: "error"});
             return;
         }
         if (newPassword === currentPassword) {
-            setPasswordMessage("Kies een ander wachtwoord dan je huidige.");
+            setPasswordMessage({message: "Kies een ander wachtwoord dan je huidige.", type: "error"});
             return;
         }
 
@@ -109,9 +115,9 @@ export default function AccountScreen() {
             await changePassword(currentPassword, newPassword);
             setCurrentPassword("");
             setNewPassword("");
-            setPasswordMessage("Je wachtwoord is gewijzigd.");
+            setPasswordMessage({message: "Je wachtwoord is gewijzigd.", type: "success"});
         } catch (err: unknown) {
-            setPasswordMessage(authErrorMessage(err));
+            setPasswordMessage({message: authErrorMessage(err), type: "error"});
         } finally {
             setSavingPassword(false);
         }
@@ -142,7 +148,9 @@ export default function AccountScreen() {
                     onSubmitEditing={() => void handleSaveName()}
                     testID="profile-name-input"
                 />
-                {profileMessage !== null && <StatusMessage message={profileMessage} />}
+                {profileMessage !== null && (profileMessage.type === "error"
+                    ? <FormError message={profileMessage.message} />
+                    : <StatusMessage message={profileMessage.message} />)}
                 <Button
                     label="Opslaan"
                     variant="neutral"
@@ -173,7 +181,9 @@ export default function AccountScreen() {
                     onSubmitEditing={() => void handleChangePassword()}
                     testID="new-password-input"
                 />
-                {passwordMessage !== null && <StatusMessage message={passwordMessage} />}
+                {passwordMessage !== null && (passwordMessage.type === "error"
+                    ? <FormError message={passwordMessage.message} />
+                    : <StatusMessage message={passwordMessage.message} />)}
                 <Button
                     label="Wachtwoord wijzigen"
                     variant="neutral"
@@ -188,7 +198,7 @@ export default function AccountScreen() {
                     disabled={!vibrationReady || savingVibration}
                     onChange={(enabled) => void handleVibrationChange(enabled)}
                 />
-                {vibrationMessage !== null && <StatusMessage message={vibrationMessage} />}
+                {vibrationMessage !== null && <FormError message={vibrationMessage} />}
             </SettingsSection>
             <SettingsSection
                 title="Account verwijderen"

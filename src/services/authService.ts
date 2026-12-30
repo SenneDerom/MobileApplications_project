@@ -75,7 +75,12 @@ export async function changePassword(email: string, currentPassword: string, new
     email: email.trim(),
     password: currentPassword,
   });
-  if (verificationError) throw new Error(ERROR_MESSAGES.current_password_incorrect);
+  if (verificationError) {
+    if (verificationError.code === 'invalid_credentials') {
+      throw new Error(ERROR_MESSAGES.current_password_incorrect);
+    }
+    throw toError(verificationError);
+  }
 
   const { error } = await supabase.auth.updateUser({ password: newPassword });
   if (error) throw toError(error);
