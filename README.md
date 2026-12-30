@@ -214,7 +214,7 @@ Also try:
 <!-- SETTINGS SCREEN -->
 ## Settings Screen
 
-Go to **Rondleiding** and press your name at the top to open **Instellingen**. There you can:
+Go to **Rondleiding** and press your name or the gear icon at the top to open **Instellingen**. There you can:
 
 - change your full name
 - change your password, after entering your current password

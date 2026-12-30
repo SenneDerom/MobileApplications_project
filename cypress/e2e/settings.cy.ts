@@ -93,6 +93,16 @@ describe('Settings - change name', () => {
     });
   });
 
+  it('opens from the tour and goes back to the tour', () => {
+    stubTourStops();
+    cy.visit('/tour');
+    waitUntilInteractive('account-button');
+    cy.get('[data-testid="account-button"]').click();
+    cy.location('pathname').should('eq', '/account');
+    cy.get('[aria-label="Terug"]').click();
+    cy.location('pathname').should('eq', '/tour');
+  });
+
   it('Story_001 AC-002: fills the profile field with the saved name', () => {
     openSettings();
     cy.get('[data-testid="profile-name-input"]').should('have.value', 'Testbezoeker');
@@ -138,10 +148,10 @@ describe('Settings - change name', () => {
 
     cy.visit('/tour');
     cy.get('[data-testid="account-button"]')
-      .should('have.attr', 'aria-label', 'Account van Nieuwe Bezoeker');
+      .should('have.attr', 'aria-label', 'Instellingen van Nieuwe Bezoeker');
     cy.reload();
     cy.get('[data-testid="account-button"]')
-      .should('have.attr', 'aria-label', 'Account van Nieuwe Bezoeker');
+      .should('have.attr', 'aria-label', 'Instellingen van Nieuwe Bezoeker');
   });
 
   it('Story_001 AC-005: rejects empty and spaces-only names without updating the profile', () => {
@@ -176,7 +186,7 @@ describe('Settings - change name', () => {
 
     cy.visit('/tour');
     cy.get('[data-testid="account-button"]')
-      .should('have.attr', 'aria-label', 'Account van Testbezoeker');
+      .should('have.attr', 'aria-label', 'Instellingen van Testbezoeker');
   });
 });
 

@@ -135,8 +135,16 @@ export default function AccountScreen() {
         }
     }
 
+    function goBack() {
+        if (router.canGoBack()) {
+            router.back();
+        } else {
+            router.replace("/tour");
+        }
+    }
+
     return (
-        <SettingsPage title="Instellingen" intro={`Ingelogd als ${user?.email ?? ""}`}>
+        <SettingsPage title="Instellingen" intro={`Ingelogd als ${user?.email ?? ""}`} onBack={goBack}>
             <SettingsSection title="Profiel">
                 <TextField
                     label="Volledige naam"

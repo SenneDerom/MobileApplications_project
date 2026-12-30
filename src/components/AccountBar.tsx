@@ -8,7 +8,7 @@ type AccountBarProps = {
     onLogout: () => void;
 }
 
-// Shows who is logged in. The name opens the account page; next to it is a logout button.
+// Shows who is logged in. The name and the gear open the settings; next to them is a logout button.
 export function AccountBar({name, onOpenAccount, onLogout}: AccountBarProps) {
     return (
         <View style={styles.bar}>
@@ -16,12 +16,12 @@ export function AccountBar({name, onOpenAccount, onLogout}: AccountBarProps) {
                 onPress={onOpenAccount}
                 style={styles.account}
                 accessibilityRole="button"
-                accessibilityLabel={`Account van ${name}`}
+                accessibilityLabel={`Instellingen van ${name}`}
                 testID="account-button"
             >
                 <Icon name="person-circle-outline" size={22} color={COLORS.onPrimary} />
                 <Text style={styles.name} numberOfLines={1}>{name}</Text>
-                <Icon name="chevron-forward" size={18} color={COLORS.onPrimary} />
+                <Icon name="settings-outline" size={22} color={COLORS.onPrimary} />
             </Pressable>
             <Pressable onPress={onLogout} style={styles.logout} accessibilityRole="button" accessibilityLabel="Uitloggen" testID="logout-button">
                 <Text style={styles.logoutLabel}>Uitloggen</Text>
