@@ -5,6 +5,77 @@ The bundle of validation criteria for all features. Results are in
 
 ## 1. Validation criteria
 
+### 003-settings: Instellingen
+
+#### Story_001: Change my name
+
+- Criterion: 003-settings, Story_001 AC-001
+- Start: Logged in, on `/account`.
+1. Wait until the settings screen has loaded.
+2. Inspect the title, logged-in email and section headings.
+3. Expected: The title is “Instellingen”, “Ingelogd als {email}” remains visible, and the sections appear in this order: “Profiel”, “Wachtwoord wijzigen”, “App”, “Account verwijderen”.
+
+Checked by: `settings.cy.ts` (stubbed authenticated session)
+
+- Criterion: 003-settings, Story_001 AC-002
+- Start: Logged in, with a saved full name in the profile.
+1. Open `/account` and inspect the “Profiel” section.
+2. Expected: “Volledige naam” is filled with the saved name.
+
+Checked by: `settings.cy.ts` (stubbed authenticated session)
+
+- Criterion: 003-settings, Story_001 AC-003
+- Start: Logged in, on `/account`.
+1. Enter a non-empty full name and press “Opslaan”.
+2. Inspect the button while the stubbed profile update is in progress.
+3. Expected: The button shows a busy/loading state and cannot be pressed again; after success “Je naam is gewijzigd.” appears.
+
+Checked by: `SettingsPage`/`AccountScreen` component coverage and `settings.cy.ts` (stubbed Supabase auth update)
+
+- Criterion: 003-settings, Story_001 AC-004
+- Start: Logged in, after saving a new name.
+1. Open `/tour` without logging in again, reload or otherwise simulate a restart, and return to `/tour`.
+2. Expected: The new name is shown on the tour after the update and after session restoration.
+
+Checked by: `settings.cy.ts` (stubbed auth and tour data)
+
+- Criterion: 003-settings, Story_001 AC-005
+- Start: Logged in, on `/account`.
+1. Clear the name field and press “Opslaan”.
+2. Fill the field with only spaces and press “Opslaan”.
+3. Expected: “Vul je volledige naam in.” appears for both cases and no profile update is attempted.
+
+Checked by: `settings.cy.ts` (stubbed authenticated session)
+
+- Criterion: 003-settings, Story_001 AC-006
+- Start: Logged in, with a saved name, then enter a different name and stub profile-update failure.
+1. Press “Opslaan” and wait until the request fails.
+2. Expected: A Dutch error appears, the typed name remains visible, and the previously saved name remains unchanged.
+
+Checked by: `settings.cy.ts` (stubbed failed Supabase auth update)
+
+- Criterion: 003-settings, Story_001 AC-007
+- Start: Logged in, on `/account`.
+1. Cause a validation or update error and then cause a successful update.
+2. Inspect the success/error message semantics.
+3. Expected: The `StatusMessage` announces each message to a screen reader.
+
+Checked by: `StatusMessage` component coverage and `settings.cy.ts` browser semantics; physical screen-reader confirmation is manual
+
+- Criterion: 003-settings, Story_001 AC-008
+- Start: Logged in, on `/account` with enlarged system text or the software keyboard open.
+1. Focus and edit “Volledige naam”.
+2. Expected: The page remains scrollable and usable, and the keyboard does not cover the field in use.
+
+Checked by: Manual platform check; browser layout/E2E smoke coverage at 375 x 667 and enlarged text is Manual
+
+- Criterion: 003-settings, Story_001 AC-009
+- Start: Logged out.
+1. Open `/account`.
+2. Expected: The visitor is redirected to `/login`.
+
+Checked by: `settings.cy.ts`
+
 ### 002-reopen-visited-stops: Bezochte stops opnieuw bekijken
 
 #### Story_001: Reopen a visited stop during the tour
@@ -174,6 +245,7 @@ Checked by: `tour-completed.cy.ts` for browser accessibility semantics; screen-r
 7. Open `/scan`; expected: “Scan QR-code”, the QR-code scanning hint, and “Code manueel invoeren” are visible.
 8. Open `/room/{code}` with stubbed stop data; expected: the stop title, its information and a next/completion action are visible.
 9. Open `/tour-completed` with stubbed 16/16 visited stop data; expected: completion message and “16/16 stops bezocht” are visible without navigation controls.
+10. Open `/account` with a stubbed authenticated session; expected: “Instellingen”, “Ingelogd als visitor@example.test”, and the “Profiel”, “Wachtwoord wijzigen”, “App”, and “Account verwijderen” sections are visible.
 
 Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 
@@ -190,6 +262,7 @@ Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 | `/scan` | Scanner title, QR-code scanning hint and manual-code action |
 | `/room/{code}` | Stubbed stop title, information and next/completion action |
 | `/tour-completed` | Completion message and stubbed 16/16 count, without navigation controls |
+| `/account` | Settings title, logged-in email, ordered settings sections and profile-name field |
 
 Run the smoke checks at 375 x 667, 430 x 932, and 768 x 1024.
 
@@ -217,6 +290,8 @@ Device availability is unknown; native verification remains an open risk.
 | Room progress: interrupt the save, retry, then confirm the saved completion action | Open |
 | Completed-tour deep link, stop rereading, and scan-block message | Open |
 | Completion screen reading order with a screen reader | Open |
+| Story_001: settings name field with enlarged text and the keyboard open | Open |
+| Story_001: profile name remains visible after restart; focus and activation keep the page usable | Open |
 
 ## 4. User test
 
