@@ -12,24 +12,55 @@ continue later that day.
   the open days.
 - **Parents and companions** who come along to the open day.
 
+## Personas
+
+These are fictional visitors. They are based on the target audience above, not on interviews.
+
+### Lotte, 17, final-year secondary school pupil
+
+- **Situation:** visits the open day with two friends and is choosing between two programmes.
+- **Goals:** see the classrooms she would use, and find out quickly what happens there.
+- **Frustrations:** a guided tour goes too slowly and she cannot skip what does not interest her.
+- **Phone use:** always has her phone in her hand and scans QR codes without thinking.
+- **What the app gives her:** a tour in any order, short texts for each room and an overview of
+  what she has already seen.
+
+### Marc, 49, father of a future student
+
+- **Situation:** comes along with his son, who walks ahead to an info session.
+- **Goals:** get to know the campus on his own, and take a break without losing his progress.
+- **Frustrations:** apps that do not explain what to do, and buttons that are hard to find.
+- **Phone use:** uses his phone for messages, email and maps.
+- **What the app gives him:** a page that explains the tour in four steps, one clear scan button
+  and progress that is saved in his account.
+
+### Samira, 19, wants to change to another programme
+
+- **Situation:** visits the open day alone. She has low vision and uses enlarged text on her phone.
+- **Goals:** visit the campus independently, without asking for help at every sign.
+- **Frustrations:** small grey text, and apps that break when the text is larger.
+- **Phone use:** uses large text and sometimes a screen reader.
+- **What the app gives her:** clear contrast, a layout that works with enlarged text, screen reader
+  labels, a vibration when a stop is recognised and a way to type the code by hand.
+
 ## What am I going to build? (roadmap)
 
-- [x] Landing page with intro and buttons to start the tour or read the explanation
-- [x] Explanation page ("Hoe werkt het?") with footer navigation
-- [x] Supabase database setup: have a running Supabase instance
-- [x] Supabase setup: store the rooms and their QR codes in a database
-- [x] QR code scanning with the phone camera ("Start de rondleiding")
-- [x] Room pages: the information shown after scanning a QR code
-- [x] Progress tracking: show which QR codes have already been scanned, so the tour can be
-      paused and continued later
-- [x] Style guide: document the colours, typography (Work Sans), spacing and how buttons,
-      cards, icons and the footer look and behave (default, pressed, disabled), so every new
-      page follows the same patterns
-- [x] Accessibility pass: screen reader labels and roles on all interactive elements, enough
-      colour contrast on the red background, and check that the layout still works with
-      enlarged system text
-- [ ] User testing: let a few real users (parents and fellow students) try the tour, note the pain
-      points and iterate on the design
+| Done | Feature | Deadline |
+| :-: | --- | --- |
+| ✅ | Landing page with intro and buttons to register or log in | 30 October 2026 |
+| ✅ | Explanation page ("Hoe werkt het?") with footer navigation | 3 November 2026 |
+| ✅ | Style guide: colours, typography (Work Sans), spacing and how buttons, cards, icons and the footer look and behave, so every new page follows the same patterns | 6 November 2026 |
+| ✅ | PWA version online | 10 November 2026 |
+| ✅ | Supabase setup: a running database with the rooms and their QR codes | 27 November 2026 |
+| ✅ | QR code scanning with the phone camera | 6 December 2026 |
+| ✅ | Room pages: the information shown after scanning a QR code | 9 December 2026 |
+| ✅ | Login and registration | 16 December 2026 |
+| ✅ | Progress tracking: show which stops are visited, so the tour can be paused and continued later | 23 December 2026 |
+| ✅ | Completion page and reopening visited stops | 28 December 2026 |
+| ✅ | Accessibility: screen reader labels, enough colour contrast and support for enlarged text | 29 December 2026 |
+| ✅ | Settings screen: change name and password, vibrate on scan, delete the account | 30 December 2026 |
+| ⏳ | User testing: let a few real users (parents and fellow students) try the tour, note the pain points and improve the design | 2 January 2027 |
+| ⏳ | Final version submitted | 3 January 2027 |
 
 ## Competitors
 

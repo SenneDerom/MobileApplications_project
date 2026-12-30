@@ -77,7 +77,7 @@ Screens:
 | `/account` | `app/(app)/account.tsx` | Settings: change your name, password and vibration, or delete your account (login needed) |
 | `/tour-completed` | `app/(app)/tour-completed.tsx` | End of the tour, when all stops are visited (login needed) |
 
-📄 **App idea:** see [IDEA.md](IDEA.md) for the target audience, roadmap and competitors.
+📄 **App idea:** see [IDEA.md](IDEA.md) for the target audience, personas, roadmap and competitors.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -270,6 +270,8 @@ public/               # Static web assets (icons, signs with the QR codes, manif
 
 <!-- ROADMAP -->
 ## Roadmap
+
+The deadlines are in [IDEA.md](IDEA.md).
 
 - [x] Landing page
 - [x] Explanation page with footer navigation
