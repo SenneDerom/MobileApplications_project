@@ -76,6 +76,16 @@ Checked by: Manual platform check; `smoke.cy.ts` covers page visibility at three
 
 Checked by: `settings.cy.ts`
 
+#### Navigation: find and leave the settings
+
+- Criterion: 003-settings, navigation (no acceptance criterion in `feature.md`)
+- Start: Logged in, on `/tour`.
+1. Inspect the bar at the top, then press the name or the gear icon next to it.
+2. Press the back button on the settings page.
+3. Expected: The bar shows the name and a gear icon. “Instellingen” opens with a back button, and “Rondleiding” is marked in the footer. The back button returns to `/tour`.
+
+Checked by: `settings.cy.ts` (opening the settings and going back); the gear icon and the marked footer tab are Manual
+
 #### Story_002: Change my password
 
 - Criterion: 003-settings, Story_002 AC-010
@@ -386,11 +396,10 @@ Checked by: `tour-completed.cy.ts` for browser accessibility semantics; screen-r
 3. Open `/register`; expected: “Account maken”, the name, email and password fields, and the registration action are visible.
 4. Open `/explanation`; expected: “Hoe werkt het?”, all four tour instructions, and “Start de rondleiding” are visible.
 5. Open `/tour` with stubbed stop data; expected: “Rondleiding”, progress and the returned stop names are visible.
-6. Open `/account`; expected: “Instellingen”, the logged-in email, settings sections and the account-deletion action are visible.
+6. Open `/account`; expected: “Instellingen”, “Ingelogd als visitor@example.test”, the “Profiel”, “Wachtwoord wijzigen”, “App” and “Account verwijderen” sections and the account-deletion action are visible.
 7. Open `/scan`; expected: “Scan QR-code”, the QR-code scanning hint, and “Code manueel invoeren” are visible.
 8. Open `/room/{code}` with stubbed stop data; expected: the stop title, its information and a next/completion action are visible.
 9. Open `/tour-completed` with stubbed 16/16 visited stop data; expected: completion message and “16/16 stops bezocht” are visible without navigation controls.
-10. Open `/account` with a stubbed authenticated session; expected: “Instellingen”, “Ingelogd als visitor@example.test”, and the “Profiel”, “Wachtwoord wijzigen”, “App”, and “Account verwijderen” sections are visible.
 
 Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 
@@ -407,7 +416,6 @@ Checked by: `smoke.cy.ts` (stubbed auth and Supabase data)
 | `/scan` | Scanner title, QR-code scanning hint and manual-code action |
 | `/room/{code}` | Stubbed stop title, information and next/completion action |
 | `/tour-completed` | Completion message and stubbed 16/16 count, without navigation controls |
-| `/account` | Settings title, logged-in email, ordered settings sections and profile-name field |
 
 Run the smoke checks at 375 x 667, 430 x 932, and 768 x 1024.
 
@@ -444,4 +452,4 @@ Device availability is unknown; native verification remains an open risk.
 
 ## 4. User test
 
-Story_002 is not complete, so a user test for the finished-tour experience is not scheduled yet.
+All features are built. The user test is planned for 2 January 2027 (see the roadmap in `IDEA.md`).

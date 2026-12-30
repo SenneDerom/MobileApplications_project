@@ -49,13 +49,13 @@ These are fictional visitors. They are based on the target audience above, not o
 | :-: | --- | --- |
 | ✅ | Landing page with intro and buttons to register or log in | 30 October 2026 |
 | ✅ | Explanation page ("Hoe werkt het?") with footer navigation | 3 November 2026 |
-| ✅ | Style guide: colours, typography (Work Sans), spacing and how buttons, cards, icons and the footer look and behave, so every new page follows the same patterns | 6 November 2026 |
 | ✅ | PWA version online | 10 November 2026 |
 | ✅ | Supabase setup: a running database with the rooms and their QR codes | 27 November 2026 |
 | ✅ | QR code scanning with the phone camera | 6 December 2026 |
 | ✅ | Room pages: the information shown after scanning a QR code | 9 December 2026 |
 | ✅ | Login and registration | 16 December 2026 |
 | ✅ | Progress tracking: show which stops are visited, so the tour can be paused and continued later | 23 December 2026 |
+| ✅ | Style rules: colours, Work Sans fonts and layout rules in [project-context.md](.adf/project-context.md) and `src/constants/`, so every new page follows the same patterns | 26 December 2026 |
 | ✅ | Completion page and reopening visited stops | 28 December 2026 |
 | ✅ | Accessibility: screen reader labels, enough colour contrast and support for enlarged text | 29 December 2026 |
 | ✅ | Settings screen: change name and password, vibrate on scan, delete the account | 30 December 2026 |

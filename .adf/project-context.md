@@ -8,7 +8,7 @@ Every agent reads this file first. Update it when the scope, stack or convention
 - Signs around the campus have QR codes. Scanning one shows information about that room.
 - Visitors choose their own order. They can pause the tour and continue later.
 - School project for the course Mobile Applications.
-- See `IDEA.md` for the audience, roadmap and competitors. Its checkboxes and those in `README.md` can lag behind the code: the code is the truth.
+- See `IDEA.md` for the audience, personas, roadmap and competitors. Its roadmap and the one in `README.md` can lag behind the code: the code is the truth.
 
 ## Functional context
 
@@ -21,7 +21,7 @@ Every agent reads this file first. Update it when the scope, stack or convention
 | `/tour` | `app/(app)/tour.tsx` | Yes | All stops and the progress of the visitor |
 | `/scan` | `app/(app)/scan.tsx` | Yes | Scan a QR code, or type the code by hand |
 | `/room/[code]` | `app/(app)/room/[code].tsx` | Yes | Information about one stop. Opening it marks the stop as visited |
-| `/account` | `app/(app)/account.tsx` | Yes | Delete the account and its progress. Opened from the name on `/tour` |
+| `/account` | `app/(app)/account.tsx` | Yes | Settings: change the name, password and vibration, or delete the account and its progress. Opened from the name or the gear on `/tour` |
 | `/tour-completed` | `app/(app)/tour-completed.tsx` | Yes | End of the tour, only when all stops are visited |
 
 `app/(app)/details/[id].tsx` and `src/services/itemService.ts` are leftovers of the starter project.
@@ -52,7 +52,7 @@ Rules that already apply:
 | `src/state/` | Zustand stores |
 | `src/types/` | Shared types |
 | `src/constants/colors.ts` | All colours |
-| `src/lib/` | Supabase client and secure storage |
+| `src/lib/` | Supabase client, secure storage, vibration setting and iOS announcements |
 
 ### Data
 
