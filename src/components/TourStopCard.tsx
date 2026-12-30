@@ -26,7 +26,7 @@ export function TourStopCard({number, stop, onPress}: TourStopCardProps) {
             </View>
             <View style={styles.textContainer}>
                 <Text style={styles.title}>{stop.title}</Text>
-                <Text style={styles.subtitle}>{subtitle}</Text>
+                {subtitle !== null && <Text style={styles.subtitle}>{subtitle}</Text>}
             </View>
             {onPress !== undefined && (
                 <View testID={`tour-stop-arrow-${stop.id}`}>

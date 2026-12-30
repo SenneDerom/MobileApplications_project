@@ -2,7 +2,8 @@ export interface Step {
   id: number;
   qr_code: string;
   title: string;
-  location: string;
+  // null for stops without a room number, such as the restaurant.
+  location: string | null;
   visited: boolean;
 }
 

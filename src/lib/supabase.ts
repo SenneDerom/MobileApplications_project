@@ -1,6 +1,7 @@
 import 'react-native-url-polyfill/auto';
 import { AppState, Platform } from 'react-native';
 import { createClient } from '@supabase/supabase-js';
+import type { Database } from '../types/Database';
 import { secureStorage } from './secureStorage';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
@@ -10,7 +11,7 @@ if (!supabaseUrl || !supabasePublishableKey) {
   throw new Error('Missing EXPO_PUBLIC_SUPABASE_URL or EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env');
 }
 
-export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
+export const supabase = createClient<Database>(supabaseUrl, supabasePublishableKey, {
   auth: {
     // The session (JWT access token + refresh token) is kept in the Keychain / Keystore,
     // so the user stays logged in after closing the app.
