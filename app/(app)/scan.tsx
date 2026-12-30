@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from "react";
-import {Linking, Platform} from "react-native";
+import {Linking, Platform, Vibration} from "react-native";
 import {router} from "expo-router";
 import {useCameraPermissions} from "expo-camera";
 import {Button} from "@/components/Button";
@@ -14,6 +14,7 @@ import {ScannerCamera} from "@/components/ScannerCamera";
 import {ScannerLayout} from "@/components/ScannerLayout";
 import {ScannerTopBar} from "@/components/ScannerTopBar";
 import {getStepByCode, getSteps} from "@/services/stepService";
+import {getVibrationEnabled} from "@/lib/vibrationPreference";
 
 const UNKNOWN_CODE = "Deze QR-code hoort niet bij de rondleiding. Zoek een rood bord met een QR-code.";
 const LOAD_ERROR = "De stop kon niet geladen worden. Controleer je internetverbinding en probeer opnieuw.";
@@ -21,6 +22,17 @@ const RETRY_DELAY_MS = 2000;
 
 // The torch is not available in the browser.
 const TORCH_SUPPORTED = Platform.OS !== "web";
+
+function vibrateBriefly() {
+    if (Platform.OS === "web") {
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate(100);
+        }
+        return;
+    }
+
+    Vibration.vibrate(100);
+}
 
 export default function ScanScreen() {
     const [permission, requestPermission] = useCameraPermissions();
@@ -63,6 +75,13 @@ export default function ScanScreen() {
         try {
             const step = await getStepByCode(code);
             if (step !== null) {
+                if (fromCamera) {
+                    try {
+                        if (await getVibrationEnabled()) vibrateBriefly();
+                    } catch (err: unknown) {
+                        console.error("Could not provide scan vibration.", err);
+                    }
+                }
                 router.replace({pathname: "/room/[code]", params: {code: step.qr_code}});
                 return;
             }
