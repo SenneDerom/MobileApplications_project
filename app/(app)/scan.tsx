@@ -10,15 +10,19 @@ import {ManualCodeInput} from "@/components/ManualCodeInput";
 import {ScanFrame} from "@/components/ScanFrame";
 import {ScanHint} from "@/components/ScanHint";
 import {ScanSheet} from "@/components/ScanSheet";
+import {ScanSuccess} from "@/components/ScanSuccess";
 import {ScannerCamera} from "@/components/ScannerCamera";
 import {ScannerLayout} from "@/components/ScannerLayout";
 import {ScannerTopBar} from "@/components/ScannerTopBar";
 import {getStepByCode, getSteps} from "@/services/stepService";
 import {getVibrationEnabled} from "@/lib/vibrationPreference";
+import type {StepInfo} from "@/types/Step";
 
 const UNKNOWN_CODE = "Deze QR-code hoort niet bij de rondleiding. Zoek een rood bord met een QR-code.";
 const LOAD_ERROR = "De stop kon niet geladen worden. Controleer je internetverbinding en probeer opnieuw.";
 const RETRY_DELAY_MS = 2000;
+// Long enough to read the confirmation, short enough not to slow down the tour.
+const SUCCESS_DELAY_MS = 1200;
 
 // The torch is not available in the browser.
 const TORCH_SUPPORTED = Platform.OS !== "web";
@@ -40,6 +44,7 @@ export default function ScanScreen() {
     const [torchOn, setTorchOn] = useState(false);
     const [checking, setChecking] = useState(false);
     const [error, setError] = useState<string>();
+    const [scannedStep, setScannedStep] = useState<StepInfo>();
     const [manualOpen, setManualOpen] = useState(false);
     const [manualCode, setManualCode] = useState("");
 
@@ -66,6 +71,19 @@ export default function ScanScreen() {
         };
     }, []);
 
+    // Show the confirmation for a moment, then open the stop.
+    // The cleanup stops this when the visitor closes the scanner in the meantime.
+    useEffect(() => {
+        if (scannedStep === undefined) return;
+
+        const timer = setTimeout(() => openRoom(scannedStep), SUCCESS_DELAY_MS);
+        return () => clearTimeout(timer);
+    }, [scannedStep]);
+
+    function openRoom(step: StepInfo) {
+        router.replace({pathname: "/room/[code]", params: {code: step.qr_code}});
+    }
+
     async function openStep(code: string, fromCamera: boolean) {
         if (busy.current || code.trim() === "") return;
         busy.current = true;
@@ -81,8 +99,10 @@ export default function ScanScreen() {
                     } catch (err: unknown) {
                         console.error("Could not provide scan vibration.", err);
                     }
+                    setScannedStep(step);
+                } else {
+                    openRoom(step);
                 }
-                router.replace({pathname: "/room/[code]", params: {code: step.qr_code}});
                 return;
             }
             setError(UNKNOWN_CODE);
@@ -186,7 +206,9 @@ export default function ScanScreen() {
                 </ScanSheet>
             }
         >
-            {permission === null ? (
+            {scannedStep !== undefined ? (
+                <ScanSuccess stopTitle={scannedStep.title} />
+            ) : permission === null ? (
                 <LoadingIndicator label="Camera laden" />
             ) : granted ? (
                 <>
