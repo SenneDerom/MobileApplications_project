@@ -105,7 +105,8 @@ Screens:
 ### Prerequisites
 
 * [Node.js](https://nodejs.org/) (LTS) with npm
-* *Optional, to run the app on a phone:* Android Studio with the Android SDK and Java 17 or 21 for `npm run android` (see [Android build](#android-build)), or the [Expo Go](https://expo.dev/go) version for SDK 52
+* *Optional, to run the app on a phone:* Android Studio with the Android SDK and Java 17 or 21 for `npm run android` (see [Android build](#android-build)), or the [Expo Go](https://expo.dev/go) version for SDK 52 (Android only)
+* *On an iPhone:* open the [web version](https://sennederom.github.io/MobileApplications_project/) in Safari. Expo Go for SDK 52 cannot be installed on an iPhone. The web version has no vibration and no torch there
 
 ### Installation
 
@@ -133,7 +134,7 @@ Screens:
 
 | Command | What it does |
 |---------|--------------|
-| `npm start` | Starts the Expo dev server. Press `w` for web, `a` for Android, `i` for iOS, or scan the QR code with Expo Go |
+| `npm start` | Starts the Expo dev server. Press `w` for web, `a` for Android, `i` for iOS, or scan the QR code with Expo Go on an Android phone |
 | `npm run web` | Starts the dev server and opens the web version (http://localhost:8081) |
 | `npm run android` | Builds the Android app and opens it on a connected phone or emulator |
 | `npm run tunnel` | Starts the dev server through a tunnel (when your phone is not on the same network) |
