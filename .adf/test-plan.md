@@ -425,11 +425,11 @@ Critical path: log in, open a stop, confirm its visit is saved, and use the next
 
 | Platform | Device and OS version | Type | Critical path | Checked on |
 | --- | --- | --- | --- | --- |
-| iOS phone | Not provided | Physical device | Open | |
+| iOS phone, web version only | iPhone 17 Pro, iOS version not noted | Physical device | Passed, except vibration and the torch, which are not available in the web version | 31 December 2026 |
 | iPad | Not provided | Physical device | Open | |
 | Android | OnePlus Nord CE3 Lite, Android 15 | Physical device | Scanning a stop and staying logged in passed; see the checks below | 30 December 2026 |
 
-The Android checks were done by hand on the app built with `npm run android`. The app has not been checked on iOS yet, so that remains an open risk.
+The Android checks were done by hand on the app built with `npm run android`. On the iPhone, a tester used the web version (https://sennederom.github.io/MobileApplications_project/), so “iOS: open” below means the iOS app itself. That app has not been checked, because installing it needs a Mac or a paid Apple Developer account. This remains an open risk.
 
 | Check | Result |
 | --- | --- |
@@ -438,6 +438,7 @@ The Android checks were done by hand on the app built with `npm run android`. Th
 | Offline, slow connection, and switching between Wi-Fi and mobile data | Android: opening the tour offline and “Opnieuw proberen” after reconnecting passed. Slow connection and switching: open. iOS: open |
 | App to background and back, and full restart: still logged in and saved visit retained | Android: still logged in after a full restart passed. The rest: open. iOS: open |
 | Small phone, large phone, tablet and enlarged system text | Android: tour and settings with enlarged text passed after restarting the app (see the known limitation). Other screen sizes: open. iOS: open |
+| After a camera scan, “Code succesvol gescand” appears before the stop page opens | Open |
 | Status bar icons are readable on the scanner in light mode | Android: passed. iOS: open |
 | Android: back button | Passed on a stop page and in the settings |
 | iOS: swipe back | Open |
@@ -457,4 +458,8 @@ with the new architecture: https://github.com/facebook/react-native/issues/52895
 
 ## 4. User test
 
-All features are built. The user test is planned for 2 January 2027 (see the roadmap in `IDEA.md`).
+The user test runs until 2 January 2027 (see the roadmap in `IDEA.md`).
+
+| Tester | Device | Went well | Feedback | What changed |
+| --- | --- | --- | --- | --- |
+| 1: friend of the developer | iPhone 17 Pro, web version | Everything that the web version supports | Would like to see “Code succesvol gescand” before the page of the stop opens | The scanner now shows this message with the name of the stop for about one second |
