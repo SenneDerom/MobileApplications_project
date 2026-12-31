@@ -59,7 +59,7 @@ These are fictional visitors. They are based on the target audience above, not o
 | ✅ | Completion page and reopening visited stops | 28 December 2026 |
 | ✅ | Accessibility: screen reader labels, enough colour contrast and support for enlarged text | 29 December 2026 |
 | ✅ | Settings screen: change name and password, vibrate on scan, delete the account | 30 December 2026 |
-| ⏳ | User testing: let a few real users (parents and fellow students) try the tour, note the pain points and improve the design | 2 January 2027 |
+| ✅ | User testing: let a few real users (parents and fellow students) try the tour, note the pain points and improve the design | 2 January 2027 |
 | ⏳ | Final version submitted | 3 January 2027 |
 
 ## Competitors
