@@ -10,7 +10,7 @@ import {useAuthStore} from "@/state/useAuthStore";
 import type {Step} from "@/types/Step";
 
 const TITLE = "Rondleiding";
-const INTRO = "Volg de rode QR-borden over de campus. Scan bij elke stop om meer te ontdekken.";
+const INTRO = "Bij elke stop hangt een wit blad met een QR-code. Scan de code om meer te ontdekken.";
 const PROGRESS_ERROR = "De voortgang kon niet gecontroleerd worden. Probeer het opnieuw.";
 
 export default function TourScreen() {

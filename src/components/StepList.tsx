@@ -7,6 +7,8 @@ import {MAX_HEADING_SCALE} from "@/constants/typography";
 type Step = {
     title: string;
     description: string;
+    // Set this for a step that opens a page.
+    onPress?: () => void;
 }
 
 type StepListProps = {
@@ -25,7 +27,13 @@ export function StepList({title, intro, steps, footer, children}: StepListProps)
 
             <View style={styles.list} role="list">
                 {steps.map((step, index) => (
-                    <ExplanationStep key={step.title} number={index + 1} title={step.title} description={step.description} />
+                    <ExplanationStep
+                        key={step.title}
+                        number={index + 1}
+                        title={step.title}
+                        description={step.description}
+                        onPress={step.onPress}
+                    />
                 ))}
             </View>
 

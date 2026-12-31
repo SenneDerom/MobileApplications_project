@@ -26,7 +26,8 @@ export function Footer({activeTab}: FooterProps) {
 const styles = StyleSheet.create({
     footer: {
         flexDirection: "row",
-        alignItems: "center",
+        // Keeps the three labels on one line; the scan button is higher than the tabs.
+        alignItems: "flex-end",
         backgroundColor: COLORS.footer,
         paddingTop: 8,
         paddingHorizontal: 8,

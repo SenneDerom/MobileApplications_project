@@ -99,6 +99,7 @@ describe('Campus Connect smoke test', () => {
       cy.contains('Geen vaste volgorde').should('be.visible');
       cy.contains('Neem je tijd').should('be.visible');
       cy.contains('Start de rondleiding').scrollIntoView().should('be.visible');
+      cy.get('[data-testid="explanation-step-2"]').should('have.attr', 'role', 'button');
 
       installStubbedSession();
       stubSteps();
@@ -128,7 +129,7 @@ describe('Campus Connect smoke test', () => {
 
       cy.visit('/scan');
       cy.contains('Scan QR-code').should('be.visible');
-      cy.contains('Zoek het rode bord met de QR-code').should('be.visible');
+      cy.contains('Zoek het witte blad met de QR-code').should('be.visible');
       cy.contains('Code manueel invoeren').should('be.visible');
 
       cy.visit('/room/smoke-stop-1');

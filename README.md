@@ -17,7 +17,7 @@
 <h3 align="center">Campus Connect</h3>
 
   <p align="center">
-    Ontdek de UCLL-campus op je eigen tempo: scan de QR-codes op de borden en leer alles over je toekomstige opleiding.
+    Ontdek de UCLL-campus op je eigen tempo: scan de QR-codes en leer alles over je toekomstige opleiding.
     <br />
     <br />
     <a href="https://github.com/SenneDerom/MobileApplications_project"><strong>View the repo »</strong></a>

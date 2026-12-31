@@ -8,11 +8,12 @@ import {StepList} from "@/components/StepList";
 const STEPS = [
     {
         title: "Zoek de QR-codes",
-        description: "Op verschillende plaatsen in de campus hangen borden met QR-codes.",
+        description: "Op verschillende plaatsen in de campus hangen witte bladen met een QR-code.",
     },
     {
         title: "Scan met de app",
-        description: "Scan een QR-code met deze app en leer alles over je toekomstige opleiding.",
+        description: "Tik hier of op de rode knop onderaan. Scan een QR-code en leer alles over je toekomstige opleiding.",
+        onPress: () => router.push("/scan"),
     },
     {
         title: "Geen vaste volgorde",

@@ -23,7 +23,7 @@ export default function LandingScreen() {
 
             <IntroText
                 title="Welkom op Campus Connect"
-                body="Ontdek de campus op je eigen tempo. Scan de QR-codes op de borden en leer alles over je toekomstige opleiding."
+                body="Ontdek de campus op je eigen tempo. Scan de QR-codes en leer alles over je toekomstige opleiding."
             />
 
             <ButtonGroup>
