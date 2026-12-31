@@ -97,7 +97,7 @@ export default function RoomScreen() {
         <DetailPageContainer
             header={<RoomHero onBack={goBack} scanned={step !== undefined} />}
             action={<RoomVisitActions state={actionState} onNext={handleNext} onRetry={retryVisit} />}
-            footer={<Footer activeTab="tour" />}
+            footer={<Footer />}
         >
             {state.status === "loading" && (
                 <LoadingIndicator label="Stop laden" onLightBackground />

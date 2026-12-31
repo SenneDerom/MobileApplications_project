@@ -8,6 +8,7 @@ import {COLORS} from "@/constants/colors";
 export type FooterTabName = "explanation" | "tour";
 
 type FooterProps = {
+    // Only for the page of the tab itself. Leave it out on other pages, such as a stop or the settings.
     activeTab?: FooterTabName;
 }
 

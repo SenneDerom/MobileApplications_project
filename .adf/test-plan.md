@@ -82,9 +82,9 @@ Checked by: `settings.cy.ts`
 - Start: Logged in, on `/tour`.
 1. Inspect the bar at the top, then press the name or the gear icon next to it.
 2. Press the back button on the settings page.
-3. Expected: The bar shows the name and a gear icon. “Instellingen” opens with a back button, and “Rondleiding” is marked in the footer. The back button returns to `/tour`.
+3. Expected: The bar shows the name and a gear icon. “Instellingen” opens with a back button, and no tab is marked in the footer. The back button returns to `/tour`.
 
-Checked by: `settings.cy.ts` (opening the settings and going back); the gear icon and the marked footer tab are Manual
+Checked by: `settings.cy.ts` (opening the settings and going back); the gear icon and the unmarked footer tabs are Manual
 
 #### Story_002: Change my password
 

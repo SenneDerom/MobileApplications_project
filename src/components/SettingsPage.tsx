@@ -13,10 +13,9 @@ type SettingsPageProps = {
 }
 
 // Red page with a back button, a header and a scrolling list of settings cards.
-// The settings open from the tour, so the footer marks that tab, as on the page of a stop.
 export function SettingsPage({title, intro, onBack, children}: SettingsPageProps) {
     return (
-        <PageContainer footer={<Footer activeTab="tour" />}>
+        <PageContainer footer={<Footer />}>
             <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
                 <ScrollView
                     contentContainerStyle={styles.content}
