@@ -3,7 +3,7 @@ import {Linking, Platform, Vibration} from "react-native";
 import {router} from "expo-router";
 import {useCameraPermissions} from "expo-camera";
 import {Button} from "@/components/Button";
-import {CameraPermissionPrompt} from "@/components/CameraPermissionPrompt";
+import {CameraPermissionPrompt, type CameraProblem} from "@/components/CameraPermissionPrompt";
 import {LoadingIndicator} from "@/components/LoadingIndicator";
 import {LoadingScreen} from "@/components/LoadingScreen";
 import {ManualCodeInput} from "@/components/ManualCodeInput";
@@ -16,9 +16,10 @@ import {ScannerLayout} from "@/components/ScannerLayout";
 import {ScannerTopBar} from "@/components/ScannerTopBar";
 import {getStepByCode, getSteps} from "@/services/stepService";
 import {getVibrationEnabled} from "@/lib/vibrationPreference";
+import {requestWebCamera} from "@/lib/webCamera";
 import type {StepInfo} from "@/types/Step";
 
-const UNKNOWN_CODE = "Deze QR-code hoort niet bij de rondleiding. Zoek een rood bord met een QR-code.";
+const UNKNOWN_CODE = "Deze QR-code hoort niet bij de rondleiding. Zoek een QR-code van de rondleiding.";
 const LOAD_ERROR = "De stop kon niet geladen worden. Controleer je internetverbinding en probeer opnieuw.";
 const RETRY_DELAY_MS = 2000;
 // Long enough to read the confirmation, short enough not to slow down the tour.
@@ -40,6 +41,8 @@ function vibrateBriefly() {
 
 export default function ScanScreen() {
     const [permission, requestPermission] = useCameraPermissions();
+    const [webGranted, setWebGranted] = useState(false);
+    const [cameraProblem, setCameraProblem] = useState<CameraProblem>();
     const [progress, setProgress] = useState<"loading" | "ready" | "complete">("loading");
     const [torchOn, setTorchOn] = useState(false);
     const [checking, setChecking] = useState(false);
@@ -130,15 +133,27 @@ export default function ScanScreen() {
         }
     }
 
+    async function askWebPermission() {
+        const result = await requestWebCamera();
+        setWebGranted(result === "granted");
+        setCameraProblem(result === "blocked" || result === "failed" ? result : undefined);
+    }
+
     function askPermission() {
-        if (permission?.canAskAgain) {
+        if (granted) {
+            // The camera is allowed but did not start. Without a problem it is shown, and so started, again.
+            setCameraProblem(undefined);
+        } else if (Platform.OS === "web") {
+            void askWebPermission();
+        } else if (permission?.canAskAgain) {
             void requestPermission();
         } else {
             void Linking.openSettings();
         }
     }
 
-    const granted = permission?.granted === true;
+    const granted = permission?.granted === true || webGranted;
+    const cameraOn = granted && cameraProblem === undefined;
 
     if (progress === "loading") return <LoadingScreen />;
 
@@ -168,17 +183,18 @@ export default function ScanScreen() {
 
     return (
         <ScannerLayout
-            camera={granted ? (
+            camera={cameraOn ? (
                 <ScannerCamera
                     torchOn={TORCH_SUPPORTED && torchOn}
                     onScan={checking ? undefined : (code) => void openStep(code, true)}
+                    onError={() => setCameraProblem("failed")}
                 />
             ) : undefined}
             topBar={
                 <ScannerTopBar
                     title="Scan QR-code"
                     onClose={close}
-                    showTorch={TORCH_SUPPORTED && granted}
+                    showTorch={TORCH_SUPPORTED && cameraOn}
                     torchOn={torchOn}
                     onToggleTorch={() => setTorchOn((on) => !on)}
                 />
@@ -186,7 +202,7 @@ export default function ScanScreen() {
             sheet={
                 <ScanSheet
                     title="Richt je camera op de QR-code"
-                    body="Je vindt de codes op de rode borden bij elke stop van de rondleiding. Scannen gebeurt automatisch."
+                    body="Bij elke stop van de rondleiding hangt een wit blad met een QR-code. Scannen gebeurt automatisch."
                     error={error}
                 >
                     {manualOpen ? (
@@ -210,13 +226,13 @@ export default function ScanScreen() {
                 <ScanSuccess stopTitle={scannedStep.title} />
             ) : permission === null ? (
                 <LoadingIndicator label="Camera laden" />
-            ) : granted ? (
+            ) : cameraOn ? (
                 <>
                     <ScanFrame />
-                    <ScanHint text="Zoek het rode bord met de QR-code" checking={checking} />
+                    <ScanHint text="Zoek het witte blad met de QR-code" checking={checking} />
                 </>
             ) : (
-                <CameraPermissionPrompt canAskAgain={permission.canAskAgain} onPress={askPermission} />
+                <CameraPermissionPrompt canAskAgain={permission.canAskAgain} problem={cameraProblem} onPress={askPermission} />
             )}
         </ScannerLayout>
     );
