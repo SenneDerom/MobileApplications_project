@@ -208,7 +208,7 @@ Show this page on a computer screen and use the app on a phone.
 2. Press the scan button in the middle of the footer.
 3. Press **Geef toegang tot camera** and allow the camera.
 4. Point the camera at the QR code on one of the signs below.
-5. The phone vibrates and the page of that stop opens by itself.
+5. The phone vibrates and the app shows “Code succesvol gescand”. The page of that stop then opens by itself.
 6. Go to **Rondleiding** in the footer. The stop is now marked as visited.
 
 These are the signs of all 16 stops. Click a sign to open it at full size, so that the camera sees only one QR code. The text below each sign is the code to type by hand.
