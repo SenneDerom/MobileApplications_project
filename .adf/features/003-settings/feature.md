@@ -76,7 +76,7 @@ As a logged-in visitor, I want to change my password after confirming my current
 Business rules:
 
 - BR-006: The current password must be verified before the password changes.
-- BR-007: A new password must have at least 6 characters, matching registration.
+- BR-007: A new password must have at least 8 characters, matching registration.
 - BR-008: The new password must differ from the current password.
 - BR-009: A failed password change leaves the old password working.
 - BR-010: Only a logged-in visitor can use the settings screen; an unauthenticated visitor is sent to `/login`.
@@ -84,9 +84,9 @@ Business rules:
 Acceptance criteria:
 
 - AC-010: Given a logged-in visitor opens the “Wachtwoord wijzigen” section, when the section is displayed, then it contains “Huidig wachtwoord” and “Nieuw wachtwoord” fields.
-- AC-011: Given the visitor enters the correct current password and a different new password of at least 6 characters, when they save the change, then the button shows that it is busy and cannot be pressed again while saving, and after success both fields are empty and “Je wachtwoord is gewijzigd.” appears.
+- AC-011: Given the visitor enters the correct current password and a different new password of at least 8 characters, when they save the change, then the button shows that it is busy and cannot be pressed again while saving, and after success both fields are empty and “Je wachtwoord is gewijzigd.” appears.
 - AC-012: Given the visitor enters an incorrect current password, when they try to save a new password, then “Je huidige wachtwoord is fout.” appears and the password does not change.
-- AC-013: Given the visitor enters a new password shorter than 6 characters, when they try to save it, then the password does not change and the existing Dutch minimum-length validation message used at registration appears.
+- AC-013: Given the visitor enters a new password shorter than 8 characters, when they try to save it, then the password does not change and the existing Dutch minimum-length validation message used at registration appears.
 - AC-014: Given the visitor enters the current password as the new password, when they try to save it, then “Kies een ander wachtwoord dan je huidige.” appears and the password does not change.
 - AC-015: Given saving the password fails for another reason, when the save finishes, then a Dutch error appears and the old password still works.
 - AC-016: Given the password change succeeds, when the visitor uses the new password to log in, then login succeeds; when they use the old password, then login fails; the visitor who changed it remains logged in.

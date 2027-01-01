@@ -5,15 +5,14 @@ import {Button} from "@/components/Button";
 import {FormError} from "@/components/FormError";
 import {TextField} from "@/components/TextField";
 import {TextLink} from "@/components/TextLink";
+import {MIN_PASSWORD_LENGTH, PASSWORD_HINT, PASSWORD_TOO_SHORT} from "@/constants/password";
 import {authErrorMessage} from "@/services/authService";
 import {useAuthStore} from "@/state/useAuthStore";
-
-const MIN_PASSWORD_LENGTH = 6;
 
 function validate(name: string, email: string, password: string): string | undefined {
     if (name.trim() === "") return "Vul je volledige naam in.";
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return "Vul een geldig e-mailadres in.";
-    if (password.length < MIN_PASSWORD_LENGTH) return `Je wachtwoord moet minstens ${MIN_PASSWORD_LENGTH} tekens lang zijn.`;
+    if (password.length < MIN_PASSWORD_LENGTH) return PASSWORD_TOO_SHORT;
     return undefined;
 }
 
@@ -73,7 +72,7 @@ export default function RegisterScreen() {
                 label="Wachtwoord"
                 value={password}
                 onChangeText={setPassword}
-                placeholder={`Minstens ${MIN_PASSWORD_LENGTH} tekens`}
+                hint={PASSWORD_HINT}
                 secureTextEntry
                 autoComplete="new-password"
                 textContentType="newPassword"

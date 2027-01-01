@@ -8,6 +8,7 @@ import {SettingsSection} from "@/components/SettingsSection";
 import {StatusMessage} from "@/components/StatusMessage";
 import {TextField} from "@/components/TextField";
 import {VibrationSetting} from "@/components/VibrationSetting";
+import {MIN_PASSWORD_LENGTH, PASSWORD_HINT, PASSWORD_TOO_SHORT} from "@/constants/password";
 import {authErrorMessage} from "@/services/authService";
 import {useAuthStore} from "@/state/useAuthStore";
 import {getVibrationEnabled, saveVibrationEnabled} from "@/lib/vibrationPreference";
@@ -100,8 +101,8 @@ export default function AccountScreen() {
     }
 
     async function handleChangePassword() {
-        if (newPassword.length < 6) {
-            setPasswordMessage({message: "Je wachtwoord moet minstens 6 tekens lang zijn.", type: "error"});
+        if (newPassword.length < MIN_PASSWORD_LENGTH) {
+            setPasswordMessage({message: PASSWORD_TOO_SHORT, type: "error"});
             return;
         }
         if (newPassword === currentPassword) {
@@ -180,6 +181,7 @@ export default function AccountScreen() {
                 />
                 <TextField
                     label="Nieuw wachtwoord"
+                    hint={PASSWORD_HINT}
                     value={newPassword}
                     onChangeText={setNewPassword}
                     secureTextEntry

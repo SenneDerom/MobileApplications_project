@@ -9,6 +9,8 @@ type TextFieldProps = {
     value: string;
     onChangeText: (text: string) => void;
     placeholder?: string;
+    // Stays visible under the field, unlike the placeholder.
+    hint?: string;
     secureTextEntry?: boolean;
     keyboardType?: TextInputProps["keyboardType"];
     autoCapitalize?: TextInputProps["autoCapitalize"];
@@ -20,7 +22,7 @@ type TextFieldProps = {
 }
 
 // Labeled text input on a white card. Password fields get an eye button to show the password.
-export function TextField({label, autoCapitalize = "none", secureTextEntry = false, testID, ...inputProps}: TextFieldProps) {
+export function TextField({label, hint, autoCapitalize = "none", secureTextEntry = false, testID, ...inputProps}: TextFieldProps) {
     const [visible, setVisible] = useState(false);
 
     return (
@@ -49,6 +51,7 @@ export function TextField({label, autoCapitalize = "none", secureTextEntry = fal
                     </Pressable>
                 )}
             </View>
+            {hint !== undefined && <Text style={styles.hint}>{hint}</Text>}
         </View>
     );
 }
@@ -60,6 +63,11 @@ const styles = StyleSheet.create({
     label: {
         color: COLORS.onCard,
         fontSize: 14,
+    },
+    hint: {
+        color: COLORS.onCardMuted,
+        fontSize: 13,
+        lineHeight: 18,
     },
     inputRow: {
         flexDirection: "row",

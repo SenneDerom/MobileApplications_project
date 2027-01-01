@@ -1,4 +1,5 @@
 import type { AuthError, User as SupabaseUser } from '@supabase/supabase-js';
+import { MIN_PASSWORD_LENGTH } from '../constants/password';
 import { supabase } from '../lib/supabase';
 import type { User } from '../types/User';
 
@@ -15,7 +16,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   invalid_credentials: 'E-mailadres of wachtwoord is fout.',
   user_already_exists: 'Er bestaat al een account met dit e-mailadres. Log in.',
   email_exists: 'Er bestaat al een account met dit e-mailadres. Log in.',
-  weak_password: 'Kies een sterker wachtwoord van minstens 6 tekens.',
+  weak_password: `Kies een sterker wachtwoord van minstens ${MIN_PASSWORD_LENGTH} tekens.`,
   email_address_invalid: 'Dit e-mailadres is ongeldig.',
   validation_failed: 'Controleer je e-mailadres en wachtwoord.',
   over_request_rate_limit: 'Te veel pogingen. Wacht even en probeer opnieuw.',

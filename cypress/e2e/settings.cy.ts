@@ -258,10 +258,10 @@ describe('Settings - change password', () => {
 
     openSettings();
     cy.get('[data-testid="current-password-input"]').type('old-password');
-    cy.get('[data-testid="new-password-input"]').type('12345');
+    cy.get('[data-testid="new-password-input"]').type('1234567');
     cy.get('[data-testid="password-change-button"]').click();
 
-    cy.contains('Je wachtwoord moet minstens 6 tekens lang zijn.').should('be.visible');
+    cy.contains('Je wachtwoord moet minstens 8 tekens lang zijn.').should('be.visible');
     cy.get('@shortPasswordVerification.all').should('have.length', 0);
     cy.get('@shortPasswordUpdate.all').should('have.length', 0);
   });
@@ -312,7 +312,7 @@ describe('Settings - change password', () => {
     cy.wait('@verifyPassword');
     cy.wait('@failedUpdate');
 
-    cy.contains('Kies een sterker wachtwoord van minstens 6 tekens.').should('be.visible');
+    cy.contains('Kies een sterker wachtwoord van minstens 8 tekens.').should('be.visible');
     cy.contains('Stubbed update failure').should('not.exist');
 
     stubTourStops();

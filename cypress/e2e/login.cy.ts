@@ -61,6 +61,23 @@ describe('Login screen', () => {
   });
 });
 
+describe('Registration screen', () => {
+  it('explains the password rule and refuses 7 characters without a request', () => {
+    cy.intercept('POST', '**/auth/v1/signup**').as('signup');
+    cy.visit('/register');
+    waitUntilInteractive('register-button');
+
+    cy.contains('Gebruik minstens 8 tekens').should('be.visible');
+    cy.get('[data-testid="name-input"]').type('Testbezoeker');
+    cy.get('[data-testid="email-input"]').type('visitor@example.test');
+    cy.get('[data-testid="password-input"]').type('1234567');
+    cy.get('[data-testid="register-button"]').click();
+
+    cy.contains('Je wachtwoord moet minstens 8 tekens lang zijn.').should('be.visible');
+    cy.get('@signup.all').should('have.length', 0);
+  });
+});
+
 describe('Tour without login', () => {
   it('redirects to the login screen', () => {
     cy.visit('/tour');

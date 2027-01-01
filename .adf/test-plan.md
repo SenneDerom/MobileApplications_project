@@ -97,7 +97,7 @@ Checked by: `settings.cy.ts` (stubbed authenticated session)
 
 - Criterion: 003-settings, Story_002 AC-011
 - Start: Logged in, on `/account`.
-1. Enter the correct current password and a different new password of at least 6 characters.
+1. Enter the correct current password and a different new password of at least 8 characters.
 2. Press “Wachtwoord wijzigen” and inspect the button while the stubbed verification and update are in progress.
 3. Expected: The button shows a busy/loading state and cannot be pressed again; after success both fields are empty and “Je wachtwoord is gewijzigd.” appears.
 
@@ -113,9 +113,9 @@ Checked by: `settings.cy.ts` (stubbed failed Supabase verification)
 
 - Criterion: 003-settings, Story_002 AC-013
 - Start: Logged in, on `/account`.
-1. Enter a new password shorter than 6 characters.
+1. Enter a new password shorter than 8 characters.
 2. Press “Wachtwoord wijzigen”.
-3. Expected: “Je wachtwoord moet minstens 6 tekens lang zijn.” appears and no verification or update request is sent.
+3. Expected: “Je wachtwoord moet minstens 8 tekens lang zijn.” appears and no verification or update request is sent.
 
 Checked by: `settings.cy.ts` (stubbed authenticated session)
 
@@ -458,7 +458,7 @@ with the new architecture: https://github.com/facebook/react-native/issues/52895
 
 ## 4. User test
 
-The user test was done on 31 December 2026 with two testers. Both tested the web version again after the changes, and everything worked, including the camera.
+The user test was done on 31 December 2026 with three testers. Testers 1 and 2 tested the web version again after the changes, and everything worked, including the camera.
 
 | Tester | Device | Went well | Feedback | What changed |
 | --- | --- | --- | --- | --- |
@@ -466,3 +466,4 @@ The user test was done on 31 December 2026 with two testers. Both tested the web
 | 2: mother of the developer | Samsung Galaxy S23, Android 17 | Typing the codes by hand | The scanner asked her to look for red signs, but the QR codes are on white paper | All texts now mention a white sheet with a QR code |
 | 2 | | | The first time, the camera did not work and she had to type the codes | In the web version, the camera is now closed after the permission question, so the scanner can open it. If the camera is blocked or does not start, the app says so and offers “Opnieuw proberen” |
 | 2 | | | On “Uitleg”, she expected to be able to press step 2, “Scan met de app”. The icon in the footer was confusing | Step 2 opens the scanner, and the icon in the footer has the label “Scan” |
+| 3: father of the developer | OnePlus Nord CE3 Lite, Android 15, installed app | | The password rule was wrong: the app asked for 6 characters, but refused his password | Supabase requires 8 characters. The app now asks for 8 and keeps the rule visible under the password field |
