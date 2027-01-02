@@ -162,6 +162,44 @@ These settings only apply to that terminal window.
 
 Also on Windows: clone the project into a short folder, such as `C:\ma`. In a long folder path, files of the native build can pass the Windows limit of 260 characters.
 
+### Run the test APK
+
+The submitted `campus-connect-debug.apk` is a test build. It loads the code of the app from the Expo dev server, so the server must run on a computer while you use the app.
+
+1. Follow the [installation](#installation) steps on the computer.
+2. Start the dev server and leave this terminal open:
+   ```sh
+   npm start
+   ```
+3. Connect an Android phone with a USB cable and turn on USB debugging, or start an Android emulator. Allow USB debugging if the phone asks for it.
+4. Open a second PowerShell terminal in the folder with the APK. Install the app and give it access to the dev server:
+   ```powershell
+   $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+   & $adb devices
+   & $adb install -r campus-connect-debug.apk
+   & $adb reverse tcp:8081 tcp:8081
+   ```
+   The first command must show your phone with `device` behind it. The second must end with `Success`.
+5. Open **Campus Connect** on the phone. The first start takes longer, because the dev server prepares the code.
+
+If it does not work:
+
+- **The phone is not in the list, or shows `unauthorized`:** unlock the phone, allow USB debugging and run the commands again.
+- **The install fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`:** remove Campus Connect from the phone and run the commands again.
+- **The app shows "Unable to load script":** check that the dev server runs on port 8081, run the last command again and open the app again.
+
+Without a computer, use the [web version](https://sennederom.github.io/MobileApplications_project/).
+
+**Build the APK yourself:** choose the Java version and the Android SDK as in [Android build](#android-build), then run this in the same terminal:
+
+```powershell
+npx expo prebuild --platform android
+cd android
+./gradlew assembleDebug
+```
+
+The APK is then in `android/app/build/outputs/apk/debug/app-debug.apk`.
+
 ### Web build
 
 **Production web build:**
